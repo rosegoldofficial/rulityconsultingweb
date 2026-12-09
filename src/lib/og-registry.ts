@@ -1,6 +1,6 @@
 import 'server-only';
-import { getAbout, getArticles, getEpr, getHome, getPillars, getReferences, getRegulaminy, getServices } from './content';
-import { href, LOCALES, type Locale } from '@/i18n/config';
+import { ARTICLE_CATEGORIES, getAbout, getArticles, getEpr, getHome, getPillars, getReferences, getRegulaminy, getServices } from './content';
+import { EPR_CHECK_SLUG, href, LOCALES, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 
 /** Wpis obrazka do udostępniania (Open Graph) – jeden na podstronę i język. */
@@ -31,12 +31,14 @@ export function ogEntries(): Map<string, OgEntry> {
     add({ path: href(l, 'partners'), locale: l, kicker: pg.partners.kicker, title: strip(pg.partners.h1) });
     add({ path: href(l, 'contact'), locale: l, kicker: pg.contact.kicker, title: strip(pg.contact.h1) });
     add({ path: href(l, 'about'), locale: l, kicker: getAbout(l).kicker, title: strip(getAbout(l).title) });
+    add({ path: href(l, 'epr', EPR_CHECK_SLUG[l]), locale: l, kicker: pl ? 'Bezpłatne narzędzie' : 'Free tool', title: pl ? 'Sprawdź, jakie obowiązki EPR Cię dotyczą' : 'Check which EPR obligations apply to you' });
     add({ path: href(l, 'nis2'), locale: l, kicker: 'NIS2', title: pl ? 'NIS2 i cyberbezpieczeństwo dla firm' : 'NIS2 and cybersecurity for businesses' });
     for (const p of getPillars(l)) add({ path: href(l, 'offer', p.slug), locale: l, kicker: pl ? `Obszar ${p.number}` : `Practice area ${p.number}`, title: p.name });
     const pillarName = Object.fromEntries(getPillars(l).map((p) => [p.key, p.name]));
     for (const s of getServices(l)) add({ path: href(l, 'services', s.slug), locale: l, kicker: pillarName[s.pillar] ?? pg.services.kicker, title: s.name });
     for (const c of getEpr(l)) add({ path: href(l, 'epr', c.slug), locale: l, kicker: pl ? `Rejestracja EPR · ${c.country}` : `EPR registration · ${c.country}`, title: c.title, flag: c.flag });
     for (const c of getRegulaminy(l)) add({ path: href(l, 'terms', c.slug), locale: l, kicker: pl ? `Regulamin sklepu · ${c.country}` : `Store terms · ${c.country}`, title: c.title, flag: c.flag });
+    for (const c of ARTICLE_CATEGORIES) add({ path: href(l, 'insights', pl ? 'kategoria' : 'category', c.slug[l]), locale: l, kicker: pg.insights.kicker, title: pg.insights.topics[c.key] });
     for (const a of getArticles(l)) add({ path: href(l, 'insights', a.slug), locale: l, kicker: pg.insights.kicker, title: a.title });
     for (const r of getReferences(l)) add({ path: href(l, 'clients', r.slug), locale: l, kicker: pl ? 'Rekomendacja' : 'Reference', title: r.company });
   }

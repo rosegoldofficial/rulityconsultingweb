@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: E-commerce Store Terms and Conditions in 2026 – Unlawful Clauses That Most Frequently Cost Entrepreneurs Money
 description: Learn about the most common mistakes in online store regulations. Check which unlawful clauses risk UOKiK fines and how to legally secure your e-business.
 date: '2026-08-24'

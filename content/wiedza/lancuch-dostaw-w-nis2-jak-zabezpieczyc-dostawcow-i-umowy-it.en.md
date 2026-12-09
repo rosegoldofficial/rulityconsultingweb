@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: Supply Chain Risk Management under the NIS2 Directive. Obligations, Supplier Audits and Contractual Clauses
 description: Find out how the NIS2 Directive changes requirements for subcontractors, IT companies, and software providers. Learn about supplier audit principles and key contractual clauses.
 date: '2026-08-10'

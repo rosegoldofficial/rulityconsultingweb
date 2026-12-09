@@ -1,4 +1,5 @@
 ---
+category: epr
 title: Dokumentacja eMAG w skali europejskiej. Jak skutecznie zarządzać compliance w międzynarodowej sprzedaży?
 description: Planujesz paneuropejską sprzedaż przez eMAG Marketplace? Sprawdź, jaka dokumentacja eMAG jest niezbędna do weryfikacji konta i zapewnienia pełnej zgodności z prawem UE.
 date: '2026-07-20'

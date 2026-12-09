@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Ochrona własności intelektualnej e-commerce. Jak zabezpieczyć najcenniejsze aktywa Twojego e-sklepu?
 description: Jak skutecznie chronić markę, unikalny design i opisy produktów w sklepie online? Poznaj prawne narzędzia ochrony własności intelektualnej w e-commerce.
 date: '2026-07-15'

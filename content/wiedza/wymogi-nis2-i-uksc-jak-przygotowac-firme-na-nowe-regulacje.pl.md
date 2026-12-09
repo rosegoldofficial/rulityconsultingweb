@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: Wymogi NIS2 i nowelizacja UKSC. Jak zbudować realną cyberodporność i uniknąć odpowiedzialności zarządczej?
 description: Poznaj nowe zasady odpowiedzialności, rygory zgłaszania incydentów oraz wysokość kar finansowych w świetle NIS2 i UKSC. Dowiedz się, jak przeprowadzić audyt i wdrożenie.
 date: '2026-08-03'

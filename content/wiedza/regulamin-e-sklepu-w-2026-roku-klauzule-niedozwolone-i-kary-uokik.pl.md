@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: Regulamin e-sklepu w 2026 roku – klauzule niedozwolone, które najczęściej kosztują przedsiębiorców
 description: Poznaj najczęściej popełniane błędy w regulaminach sklepów internetowych. Sprawdź, które klauzule niedozwolone grożą karami UOKiK i jak legalnie zabezpieczyć e-biznes.
 date: '2026-08-24'

@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Fałszywe opinie o sklepie internetowym. Kiedy i na jakiej podstawie prawnej można żądać ich usunięcia?
 description: Poznaj podstawy prawne i procedurę usuwania nieprawdziwych lub krzywdzących opinii o sklepie internetowym. Sprawdź, jak działają procedury Notice and Action oraz dyrektywa Omnibus.
 date: '2026-08-17'

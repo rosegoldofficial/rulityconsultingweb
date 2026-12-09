@@ -1,4 +1,5 @@
 ---
+category: epr
 title: Sprzedaż w modelu Temu Local-to-Local – weryfikacja azjatyckich dostawców i bezpieczeństwo łańcucha dostaw w UE
 description: Wchodzisz w model Temu Local-to-Local w Europie? Sprawdź, jak przeprowadzić audyt dostawcy, weryfikację towaru i zabezpieczyć kontrakt z chińskim producentem.
 date: '2026-09-21'

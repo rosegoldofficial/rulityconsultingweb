@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Transformation of a sole proprietorship into a limited liability company under Estonian CIT – formal and legal requirements and operational continuity in e-commerce
 description: Planning to transform a sole proprietorship into a limited liability company and adopt Estonian CIT? Check the legal requirements, costs, and how to maintain the operational continuity of your online store.
 date: '2026-10-19'

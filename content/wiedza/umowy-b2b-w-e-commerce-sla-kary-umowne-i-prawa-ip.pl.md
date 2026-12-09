@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: SLA, Kary Umowne i IP – Jak Tworzyć i Negocjować Umowy z Software House’ami, Agencjami Performance i Fulfillmentem
 description: Jak bezpiecznie tworzyć umowy z software house'ami, agencjami i fulfillmentem? Sprawdź kluczowe zapisy SLA, prawa IP oraz kary umowne w e-commerce.
 date: '2026-10-05'

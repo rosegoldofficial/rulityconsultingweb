@@ -1,4 +1,5 @@
 ---
+category: firma
 title: B2B Debt Collection – How to Recover Money from a Business Partner?
 description: Has a business partner failed to pay an invoice? Learn how to recover B2B debts, calculate interest, send a payment demand, and take legal action.
 date: '2026-12-07'

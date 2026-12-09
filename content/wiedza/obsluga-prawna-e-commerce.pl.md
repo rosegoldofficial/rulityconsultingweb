@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Kompleksowa obsługa prawna e-commerce. Jak zabezpieczyć rozwój i skalowanie sklepu internetowego?
 description: Szukasz kompleksowego wsparcia prawnego dla sklepu internetowego? Sprawdź, czym jest profesjonalna obsługa prawna e-commerce i jak zabezpiecza Twój biznes.
 date: '2026-07-28'

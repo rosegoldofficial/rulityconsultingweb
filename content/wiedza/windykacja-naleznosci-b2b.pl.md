@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Windykacja należności B2B – jak odzyskać pieniądze od kontrahenta?
 description: Kontrahent nie płaci faktury? Sprawdź, jak odzyskać należności B2B, naliczyć odsetki, wysłać wezwanie do zapłaty i skierować sprawę do sądu.
 date: '2026-12-07'

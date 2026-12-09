@@ -1,4 +1,5 @@
 ---
+category: firma
 title: UG or GmbH in Germany – Which Legal Structure Should You Choose for E-Commerce Expansion?
 description: UG or GmbH in Germany? Learn about company formation costs, minimum share capital requirements, registration procedures, and key differences relevant to Polish e-commerce businesses.
 date: '2026-11-09'

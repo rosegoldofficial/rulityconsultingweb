@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Trademark Registration – How to Register Your Brand in Poland and the EU Before Expanding Your E-Commerce Business?
 description: Trademark registration in Poland and the EU. Learn how to register a brand name or logo, check trademark availability, and protect your brand on Amazon and Allegro.
 date: '2026-12-01'

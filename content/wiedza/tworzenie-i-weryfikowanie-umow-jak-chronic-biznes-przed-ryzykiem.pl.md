@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: Tworzenie i weryfikowanie umów biznesowych – jak skutecznie zabezpieczyć interesy firmy?
 description: Umowa nie jest na dobre, a na złe czasy. Sprawdź, dlaczego warto audytować i tworzyć dedykowane umowy handlowe, NDA, IP oraz dystrybucyjne z Rulity Consulting.
 date: '2026-08-31'

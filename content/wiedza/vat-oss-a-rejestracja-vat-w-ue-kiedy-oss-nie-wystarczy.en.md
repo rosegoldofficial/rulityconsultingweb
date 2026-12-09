@@ -1,4 +1,5 @@
 ---
+category: firma
 title: VAT OSS and VAT Registrations in the EU After Exceeding the EUR 10,000 Threshold – When Is the EU Procedure Not Enough?
 description: Exceeded the EUR 10,000 threshold in e-commerce? Check when the VAT OSS procedure is sufficient and when you must register for local VAT in the EU.
 date: '2026-10-12'

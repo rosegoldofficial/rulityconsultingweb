@@ -1,4 +1,5 @@
 ---
+category: epr
 title: Selling in the Temu Local-to-Local Model – Verification of Asian Suppliers and Supply Chain Security in the EU
 description: Entering the Temu Local-to-Local model in Europe? Check how to conduct a supplier audit, product verification, and secure a contract with a Chinese manufacturer.
 date: '2026-09-21'

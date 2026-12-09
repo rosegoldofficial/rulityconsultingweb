@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Trademark registration – jak zarejestrować markę w Polsce i UE przed ekspansją e-commerce?
 description: Trademark registration w Polsce i UE. Sprawdź, jak zarejestrować nazwę lub logo, zweryfikować dostępność marki i chronić ją na Amazon oraz Allegro.
 date: '2026-12-01'

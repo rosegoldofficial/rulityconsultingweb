@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Nieuczciwe wykorzystanie kodu EAN na Allegro – jak chronić własne oferty?
 description: Ktoś wykorzystuje Twój kod EAN na Allegro? Sprawdź, kiedy dochodzi do naruszenia, jak zgłosić błędne oferty i skutecznie chronić własną markę.
 date: '2026-11-16'

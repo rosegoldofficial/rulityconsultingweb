@@ -1,4 +1,5 @@
 ---
+category: firma
 title: VAT OSS a rejestracje VAT w UE po przekroczeniu progu 10 000 EUR – kiedy unijna procedura nie wystarczy?
 description: Przekroczyłeś próg 10 000 EUR w e-commerce? Sprawdź, kiedy procedura VAT OSS wystarczy, a kiedy musisz zarejestrować się do lokalnego VAT w UE.
 date: '2026-10-12'

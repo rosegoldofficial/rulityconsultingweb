@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: Dystrybucja wyłączna vs selektywna w Europie – jak legalnie chronić markę i kontrolować ceny
 description: Jak legalnie kontrolować ceny i chronić markę w Europie? Sprawdź różnice między dystrybucją wyłączną a selektywną i zablokuj nieuczciwą konkurencję.
 date: '2026-07-08'

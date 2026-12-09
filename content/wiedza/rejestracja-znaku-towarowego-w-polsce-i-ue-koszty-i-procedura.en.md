@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Trademark Registration in Poland and the EU – Costs, Procedure and Common Mistakes
 description: How much does trademark registration cost in Poland and the EU? Learn about the fees charged by the Polish Patent Office (UPRP) and the European Union Intellectual Property Office (EUIPO), the registration procedure, the duration of protection, and common mistakes to avoid.
 date: '2026-10-27'

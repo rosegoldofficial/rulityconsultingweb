@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { COMPANY, tel } from '@/lib/site';
-import { href, switchPath, type Locale } from '@/i18n/config';
+import { href, switchPath, type Locale, EPR_CHECK_SLUG } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 import { Logo } from '../ui/Logo';
 import { Icon, ArrowUpRight } from '../icons/Icon';
@@ -21,6 +21,7 @@ function buildNav(locale: Locale, pillars: NavPillar[]) {
       children: [
         ...pillars.map((p) => ({ label: p.name, href: href(locale, 'offer', p.slug), desc: t.mega.pillarDesc[p.key], icon: p.icon })),
         { label: t.mega.eprTitle, href: href(locale, 'epr'), desc: t.mega.eprDesc, icon: 'recykling' },
+        { label: locale === 'pl' ? 'Sprawdź obowiązki EPR' : 'Check EPR obligations', href: href(locale, 'epr', EPR_CHECK_SLUG[locale]), desc: locale === 'pl' ? 'Bezpłatne narzędzie: 3 pytania, 1 minuta' : 'Free tool: 3 questions, 1 minute', icon: 'checklista' },
         { label: t.mega.termsTitle, href: href(locale, 'terms'), desc: t.mega.termsDesc, icon: 'przepisy' },
         { label: t.mega.nis2Title, href: href(locale, 'nis2'), desc: t.mega.nis2Desc, icon: 'bezpieczenstwo' },
       ],

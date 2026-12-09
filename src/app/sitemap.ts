@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { getArticles, getEpr, getPillars, getReferences, getRegulaminy, getServices } from '@/lib/content';
+import { ARTICLE_CATEGORIES, getArticles, getEpr, getPillars, getReferences, getRegulaminy, getServices } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
-import { href, type RouteKey } from '@/i18n/config';
+import { EPR_CHECK_SLUG, href, type RouteKey } from '@/i18n/config';
 
 export const dynamic = 'force-static';
 
@@ -13,10 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pairs = [
     ...keys.map((k) => [href('pl', k), href('en', k)]),
     ...getPillars('pl').map((p) => [href('pl', 'offer', p.slug), href('en', 'offer', p.slug)]),
+    [href('pl', 'epr', EPR_CHECK_SLUG.pl), href('en', 'epr', EPR_CHECK_SLUG.en)],
     ...own(getServices('pl'), 'services'),
     ...own(getEpr('pl'), 'epr'),
     ...own(getRegulaminy('pl'), 'terms'),
     ...own(getArticles('pl'), 'insights'),
+    ...ARTICLE_CATEGORIES.map((c) => [href('pl', 'insights', 'kategoria', c.slug.pl), href('en', 'insights', 'category', c.slug.en)]),
     ...own(getReferences('pl'), 'clients'),
   ];
   const now = new Date();

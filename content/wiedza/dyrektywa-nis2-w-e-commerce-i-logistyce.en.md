@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: The NIS2 Directive and Large E-commerce and Logistics – New Cybersecurity Obligations, SOC Audits, and Board Responsibility
 description: Check how the NIS2 directive affects large e-commerce and logistics. SOC audits, incident reporting within 24 hours, and board liability.
 date: '2026-09-28'

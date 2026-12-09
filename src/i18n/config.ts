@@ -42,8 +42,27 @@ export function switchPath(pathname: string, to: Locale): string {
   if (!segs.length) return to === 'en' ? '/en/' : '/';
   const key = (Object.keys(ROUTES) as RouteKey[]).find((k) => ROUTES[k][from] === segs[0]);
   if (!key) return to === 'en' ? '/en/' : '/';
-  return href(to, key, ...segs.slice(1));
+  let rest = segs.slice(1);
+  // Kategorie publikacji mają tłumaczone segmenty: /wiedza/kategoria/<slug-pl>/ ↔ /en/insights/category/<slug-en>/
+  if (key === 'insights' && (rest[0] === 'kategoria' || rest[0] === 'category') && rest[1]) {
+    const c = CATEGORY_SLUGS.find((x) => x[from] === rest[1]);
+    rest = [to === 'pl' ? 'kategoria' : 'category', c ? c[to] : rest[1]];
+  }
+  if (key === 'epr' && rest[0] === EPR_CHECK_SLUG[from]) rest = [EPR_CHECK_SLUG[to]];
+  return href(to, key, ...rest);
 }
+
+/** Adres narzędzia „Sprawdź obowiązki EPR” w sekcji EPR. */
+export const EPR_CHECK_SLUG: Record<Locale, string> = { pl: 'sprawdz-obowiazki', en: 'check-obligations' };
+
+/** Slugi kategorii publikacji (lustro ARTICLE_CATEGORIES w lib/content – ten plik działa też w przeglądarce). */
+export const CATEGORY_SLUGS: Record<Locale, string>[] = [
+  { pl: 'marka-i-ip', en: 'brand-and-ip' },
+  { pl: 'epr-i-produkt', en: 'epr-and-product' },
+  { pl: 'umowy-i-regulaminy', en: 'contracts-and-terms' },
+  { pl: 'nis2', en: 'nis2' },
+  { pl: 'firma-i-podatki', en: 'company-and-tax' },
+];
 
 /** Zamiana adresów wewnętrznych w treściach Markdown (import z rulity.pl używa polskich segmentów). */
 export function localizeContentHref(path: string, locale: Locale): string {

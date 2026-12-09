@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Fake reviews about an online store. When and on what legal basis can their removal be demanded?
 description: Learn the legal basis and the procedure for removing untrue or harmful reviews about an online store. Check how the Notice and Action procedures and the Omnibus Directive work.
 date: '2026-08-17'

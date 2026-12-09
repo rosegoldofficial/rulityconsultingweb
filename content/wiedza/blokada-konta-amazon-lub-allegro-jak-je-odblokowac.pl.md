@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Blokada konta sprzedawcy na Amazon lub Allegro – jak odzyskać dostęp do sprzedaży?
 description: Zablokowano Twoje konto na Amazon lub Allegro? Sprawdź przyczyny blokady, procedury odwoławcze i możliwości odzyskania dostępu do sprzedaży.
 date: '2026-11-02'

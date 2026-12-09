@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: Drafting and verifying business contracts – how to effectively protect your company's interests?
 description: A contract is not for the good times, but for the bad. Find out why it is worth auditing and creating dedicated commercial, NDA, IP, and distribution agreements with Rulity Consulting.
 date: '2026-08-31'

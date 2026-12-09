@@ -1,3 +1,4 @@
+import { EprCheckTeaser } from '@/components/tools/EprCheckTeaser';
 import { Hero } from '@/components/home/Hero';
 import { ClientLogos, Ecosystem, FinalCta, KpiRow, Knowledge, MapSection, Problems, Process, mapCountries } from '@/components/home/Sections';
 import { PillarsTabs } from '@/components/home/PillarsTabs';
@@ -42,6 +43,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </div>
       </section>
       <MapSection locale={locale} />
+      <EprCheckTeaser locale={locale} />
       <Process locale={locale} />
       <section data-section="packages" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">

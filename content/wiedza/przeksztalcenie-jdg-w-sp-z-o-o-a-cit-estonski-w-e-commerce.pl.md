@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Przekształcenie JDG w Spółkę z o.o. pod CIT estoński – wymogi formalno-prawne i ciągłość operacyjna w e-commerce
 description: Planujesz przekształcenie JDG w sp. z o.o. i CIT estoński? Sprawdź wymogi prawne, koszty i jak zachować ciągłość operacyjną sklepu internetowego.
 date: '2026-10-19'

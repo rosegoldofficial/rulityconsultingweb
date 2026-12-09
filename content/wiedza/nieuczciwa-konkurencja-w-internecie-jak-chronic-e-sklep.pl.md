@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Nieuczciwa konkurencja w internecie. Jak skutecznie reagować na bezprawne działania rywali?
 description: Konkurent podkupuje Twoje reklamy lub kopiuje zdjęcia? Sprawdź, jak reagować na nieuczciwą konkurencję w internecie i skutecznie zabezpieczyć interesy firmy.
 date: '2026-07-10'

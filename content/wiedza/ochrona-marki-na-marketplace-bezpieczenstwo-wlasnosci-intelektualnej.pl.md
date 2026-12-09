@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Jak chronić własną markę na Amazon, Allegro i eBay? Bezpieczeństwo własności intelektualnej w e-commerce
 description: Jak chronić markę na Allegro, Amazonie i eBayu? Poznaj skuteczne metody walki z podszywaniem się pod oferty, kopiowaniem treści i blokadami sprzedaży.
 date: '2026-09-07'

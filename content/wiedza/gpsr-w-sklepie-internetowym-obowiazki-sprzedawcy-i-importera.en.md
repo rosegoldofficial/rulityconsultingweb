@@ -1,4 +1,5 @@
 ---
+category: epr
 title: GPSR in Online Stores – What Are the Obligations of Sellers and Importers?
 description: What are the GPSR obligations for online stores? Learn about the requirements for sellers and importers, product labelling, and the consequences of non-compliance.
 date: '2026-11-23'

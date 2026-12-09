@@ -1,4 +1,14 @@
-/** Płynne przejście między podstronami (CSS – treść jest widoczna także bez JS). */
+import { ViewTransition } from 'react';
+
+/**
+ * Przejście między podstronami (View Transitions API, React 19.3):
+ * stara treść odpływa w górę, nowa odsłania się kurtyną od dołu.
+ * Przeglądarki bez obsługi API po prostu podmieniają stronę.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="animate-[page-in_0.7s_var(--ease-out-expo)_both]">{children}</div>;
+  return (
+    <ViewTransition enter="page-enter" exit="page-exit" default="none">
+      <div>{children}</div>
+    </ViewTransition>
+  );
 }

@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: Zarządzanie ryzykiem łańcucha dostaw w dyrektywie NIS2. Obowiązki, audyty dostawców i klauzule umowne
 description: Dowiedz się, jak dyrektywa NIS2 zmienia wymogi wobec podwykonawców, firm IT i dostawców oprogramowania. Poznaj zasady audytu dostawców i kluczowe klauzule umowne.
 date: '2026-08-10'

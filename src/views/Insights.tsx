@@ -4,7 +4,7 @@ import { ArticleBody } from '@/components/page/ArticleBody';
 import { ArticleGrid } from '@/components/page/ArticleGrid';
 import { CtaBand } from '@/components/page/CtaBand';
 import Link from 'next/link';
-import { formatDate, getArticles, getTeam, readingTime, type Article } from '@/lib/content';
+import { ARTICLE_CATEGORIES, formatDate, getArticles, getTeam, readingTime, type Article, type ArticleCategory } from '@/lib/content';
 import { ShareButtons } from '@/components/page/ShareButtons';
 import { Sygnet } from '@/components/ui/Logo';
 import { asset, SITE_URL, COMPANY } from '@/lib/site';
@@ -17,16 +17,45 @@ export function insightsMeta(locale: Locale) {
   return pageMeta({ title: p.title, description: p.desc, path: href(locale, 'insights'), locale });
 }
 
-export function InsightsView({ locale }: { locale: Locale }) {
+function categoryLinks(locale: Locale) {
+  const topics = ui(locale).pages.insights.topics;
+  return [
+    { key: 'all', label: topics.all, href: href(locale, 'insights') },
+    ...ARTICLE_CATEGORIES.map((c) => ({ key: c.key, label: topics[c.key], href: href(locale, 'insights', locale === 'pl' ? 'kategoria' : 'category', c.slug[locale]) })),
+  ];
+}
+
+export function InsightsView({ locale, category }: { locale: Locale; category?: ArticleCategory }) {
   const p = ui(locale).pages.insights;
-  const cards = getArticles(locale).map((a) => ({ slug: a.slug, title: a.title, description: a.description, date: a.date, dateLabel: formatDate(a.date, locale), image: a.image, minutes: readingTime(a.body) }));
+  const cat = category ? ARTICLE_CATEGORIES.find((c) => c.key === category)! : undefined;
+  const cards = getArticles(locale)
+    .filter((a) => !category || a.category === category)
+    .map((a) => ({ slug: a.slug, title: a.title, description: a.description, date: a.date, dateLabel: formatDate(a.date, locale), image: a.image, minutes: readingTime(a.body), category: a.category }));
+  const crumbs = [{ name: ui(locale).nav.insights, path: href(locale, 'insights') }];
+  if (cat) crumbs.push({ name: p.topics[cat.key], path: href(locale, 'insights', locale === 'pl' ? 'kategoria' : 'category', cat.slug[locale]) });
   return (
     <>
-      <PageHero locale={locale} crumbs={[{ name: ui(locale).nav.insights, path: href(locale, 'insights') }]} kicker={p.kicker} title={p.h1} lead={p.lead} />
-      <ArticleGrid articles={cards} locale={locale} />
+      <PageHero locale={locale} crumbs={crumbs} kicker={cat ? p.kicker : p.kicker} title={cat ? `${p.topics[cat.key]}` : p.h1} lead={p.lead} />
+      <ArticleGrid articles={cards} locale={locale} categories={categoryLinks(locale)} active={category ?? 'all'} />
       <CtaBand locale={locale} />
     </>
   );
+}
+
+export const categoryParamsFor = (locale: Locale) => ARTICLE_CATEGORIES.map((c) => ({ cat: c.slug[locale] }));
+export const categoryKey = (locale: Locale, slug: string) => ARTICLE_CATEGORIES.find((c) => c.slug[locale] === slug)?.key;
+
+export function categoryMeta(locale: Locale, slug: string) {
+  const key = categoryKey(locale, slug);
+  if (!key) return {};
+  const p = ui(locale).pages.insights;
+  const name = p.topics[key];
+  return pageMeta({
+    title: locale === 'pl' ? `${name} – publikacje o prawie e-commerce` : `${name} – e-commerce law insights`,
+    description: locale === 'pl' ? `Publikacje Rulity Consulting w kategorii ${name}: praktyczne analizy i komentarze do przepisów dla sprzedawców online.` : `Rulity Consulting insights on ${name.toLowerCase()}: practical analysis and commentary for online sellers.`,
+    path: href(locale, 'insights', locale === 'pl' ? 'kategoria' : 'category', slug),
+    locale,
+  });
 }
 
 export const articleParams = (locale: Locale) => getArticles(locale).map((a) => ({ slug: a.slug }));

@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Unfair competition on the internet. How to effectively respond to unlawful actions by competitors?
 description: Is a competitor bidding on your brand in ads or copying your photos? Learn how to respond to online unfair competition and protect your business.
 date: '2026-07-10'

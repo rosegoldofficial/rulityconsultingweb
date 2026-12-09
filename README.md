@@ -98,13 +98,15 @@ Panel jest pod adresem **`/admin/`** (podgląd: https://rosegoldofficial.github.
 | `/oferta/` | Pakiety Start / Core / Pro i tabela porównania | 1 |
 | `/oferta/[obszar]/` | Obsługa prawna e-commerce, Doradztwo cross-border, Obsługa biznesu | 3 |
 | `/epr/`, `/epr/[kraj]/` | Rejestracja EPR – mapa i przewodniki krajowe | 1 + 27 |
+| `/epr/sprawdz-obowiazki/` | Narzędzie „Sprawdź obowiązki EPR”: 3 pytania, wynik dla każdego kraju | 1 |
 | `/regulamin-sklepu/`, `/regulamin-sklepu/[kraj]/` | Regulaminy sklepów na rynki europejskie | 1 + 30 |
 | `/nis2-cyberbezpieczenstwo/` | NIS2 i UKSC | 1 |
 | `/klienci/`, `/klienci/[firma]/` | Logotypy i pisemne referencje (z PDF) | 1 + 9 |
 | `/o-nas/` | O firmie: kim jesteśmy, liczby, obszary, zasady, historia, biuro | 1 |
 | `/zespol/` | Zespół i zasady pracy | 1 |
 | `/kariera/` | Otwarte rekrutacje | 1 |
-| `/wiedza/`, `/wiedza/[artykuł]/` | Publikacje z filtrem tematów | 1 + 25 |
+| `/wiedza/`, `/wiedza/[artykuł]/` | Publikacje z wyszukiwarką | 1 + 25 |
+| `/wiedza/kategoria/[kategoria]/` | Kategorie publikacji z własnymi adresami | 5 |
 | `/partnerzy/` | Partnerzy według kategorii | 1 |
 | `/kontakt/` | Dane kontaktowe, opiekun klientów, formularz CRM Rulity | 1 |
 | `/polityka-cookies/` | Polityka cookies (generowana z rejestru) | 1 |
@@ -177,6 +179,7 @@ Teksty strony głównej, stron zbiorczych, nagłówków i kart są napisane od n
 - Na podglądzie strona ma `noindex` i blokadę w `robots.txt`. Zdejmuje je `NEXT_PUBLIC_INDEXABLE=1`.
 - Adresy kończą się „/” (tak jak na rulity.pl).
 - **Obrazki do udostępniania (Open Graph)** powstają przy budowaniu dla każdej podstrony: logo, nadtytuł, tytuł i flaga kraju (`src/app/og/[...path]/route.tsx`, lista w `src/lib/og-registry.ts`). Czcionki do obrazków są w `assets/og/`.
+- **Efekty:** intro z sygnetem przy pierwszej wizycie w sesji (bez wpływu na LCP), przejścia między podstronami (View Transitions), przycisk „do góry” z postępem czytania, własny pasek przewijania, styl wydruku artykułów. Wszystko wyłącza się przy ustawieniu „ogranicz ruch”.
 - **Publikacje:** autor (osoba z zespołu lub zespół prawny), „Stan prawny na dzień”, data aktualizacji, przyciski udostępniania (LinkedIn, e-mail, kopiuj link) i 3 powiązane artykuły.
 - **Favicony:** `favicon.ico`, `icon.svg`, `icon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, wersja maskable i `manifest.webmanifest` w `public/`.
 - Długie tytuły (ponad 44 znaki) nie dostają dopisku „| Rulity Consulting”, a opisy są przycinane do 160 znaków.

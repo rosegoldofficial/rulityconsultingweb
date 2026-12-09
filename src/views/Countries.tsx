@@ -1,3 +1,4 @@
+import { EprCheckTeaser } from '@/components/tools/EprCheckTeaser';
 import { notFound } from 'next/navigation';
 import { CountryDetail, CountryHub } from '@/components/page/CountryPages';
 import { getEpr, getIntro, getRegulaminy } from '@/lib/content';
@@ -20,7 +21,12 @@ export function countryHubMeta(kind: Kind, locale: Locale) {
 
 export function CountryHubView({ kind, locale }: { kind: Kind; locale: Locale }) {
   const p = texts(kind, locale);
-  return <CountryHub kind={kind} locale={locale} items={list(kind, locale)} hubMd={getIntro(locale, kind === 'epr' ? 'epr' : 'regulaminy')} intro={{ title: p.h1, lead: p.lead }} />;
+  return (
+    <>
+      <CountryHub kind={kind} locale={locale} items={list(kind, locale)} hubMd={getIntro(locale, kind === 'epr' ? 'epr' : 'regulaminy')} intro={{ title: p.h1, lead: p.lead }} />
+      {kind === 'epr' && <EprCheckTeaser locale={locale} />}
+    </>
+  );
 }
 
 export const countryParams = (kind: Kind, locale: Locale) => list(kind, locale).map((c) => ({ kraj: c.slug }));

@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: Exclusive vs Selective Distribution in Europe – How to Legally Protect Your Brand and Control Prices
 description: How can you legally control prices and protect your brand in Europe? Learn the differences between exclusive and selective distribution and stop unfair competition.
 date: '2026-07-08'

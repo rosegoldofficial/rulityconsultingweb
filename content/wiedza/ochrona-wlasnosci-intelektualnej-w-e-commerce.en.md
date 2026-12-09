@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Protection of intellectual property in e-commerce. How to secure the most valuable assets of your online store?
 description: How to effectively protect your brand, unique design, and product descriptions in an online store? Learn about the legal tools for protecting intellectual property in e-commerce.
 date: '2026-07-15'

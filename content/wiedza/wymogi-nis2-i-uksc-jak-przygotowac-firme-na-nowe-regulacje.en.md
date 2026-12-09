@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: NIS2 Requirements and the Amended UKSC. How to Build Real Cyber Resilience and Avoid Management Liability?
 description: Learn about the new rules on accountability, incident reporting requirements, and financial penalties under NIS2 and the UKSC. Find out how to conduct an audit and implement compliance.
 date: '2026-08-03'

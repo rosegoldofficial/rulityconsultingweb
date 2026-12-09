@@ -184,3 +184,47 @@ body {
 /* Mapa: widoczny fokus klawiatury na kraju */
 .map-country { outline: none; }
 .map-country:focus-visible { stroke: #ffffff; stroke-width: 3.5; }
+
+/* Własny pasek przewijania (komputer) */
+@media (pointer: fine) {
+  html { scrollbar-color: #93b9f5 #f3f8fc; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f3f8fc; }
+  ::-webkit-scrollbar-thumb { background: #b8cfe6; border-radius: 999px; border: 2px solid #f3f8fc; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+}
+::selection { background: rgb(37 99 235 / 0.18); color: #1a3c58; }
+
+/* Wydruk artykułów i stron: sama treść, bez nawigacji i animacji */
+@media print {
+  header, footer, nav, aside, [data-section="final_cta"], [data-section="related_articles"], [data-section="logos"], .grid-lines, .grain::after, button, iframe { display: none !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  html, body { background: #fff !important; }
+  [data-section="page_hero"] { background: none !important; color: #1a3c58 !important; padding: 0 0 12pt !important; border-radius: 0 !important; }
+  [data-section="page_hero"] * { color: #1a3c58 !important; }
+  .prose-rulity { max-width: none !important; font-size: 11pt; }
+  .prose-rulity a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #4a6278; }
+  h2, h3 { break-after: avoid; }
+  img { max-width: 100% !important; break-inside: avoid; }
+}
+
+/* Przejścia między podstronami (View Transitions) */
+::view-transition-old(.page-exit) { animation: vt-out 0.32s cubic-bezier(0.76, 0, 0.24, 1) both; }
+::view-transition-new(.page-enter) { animation: vt-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+::view-transition-group(*) { animation-duration: 0.75s; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-24px) scale(0.985); filter: blur(2px); } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0 round 40px 40px 0 0); transform: translateY(40px); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* Intro przy pierwszej wizycie: granatowa kurtyna z sygnetem odsłaniającym się od dołu */
+.intro-curtain { display: none; }
+.rc-intro .intro-curtain {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: linear-gradient(135deg, #12304a, #1a3c58 50%, #214c70);
+  animation: intro-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.65s forwards;
+}
+.rc-intro .intro-curtain img { animation: intro-sygnet 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes intro-sygnet { from { clip-path: inset(100% 0 0 0); transform: translateY(14px) rotate(-6deg); } to { clip-path: inset(0); transform: rotate(14.88deg); } }
+@keyframes intro-out { to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 18% 18%; } }

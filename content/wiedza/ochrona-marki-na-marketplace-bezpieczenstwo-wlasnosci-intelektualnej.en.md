@@ -1,4 +1,5 @@
 ---
+category: marka
 title: How to protect your brand on Amazon, Allegro, and eBay? Intellectual property security in e-commerce
 description: How to protect your brand on Allegro, Amazon, and eBay? Learn effective methods to fight listing spoofing, content copying, and sales blocks.
 date: '2026-09-07'

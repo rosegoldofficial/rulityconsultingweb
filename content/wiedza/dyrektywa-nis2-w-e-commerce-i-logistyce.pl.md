@@ -1,4 +1,5 @@
 ---
+category: nis2
 title: Dyrektywa NIS2, a duży e-commerce i logistyka – Nowe obowiązki cyberbezpieczeństwa, audyty SOC i odpowiedzialność zarządu
 description: Sprawdź, jak dyrektywa NIS2 wpływa na duży e-commerce i logistykę. Audyty SOC, zgłaszanie incydentów w 24h oraz odpowiedzialność zarządu.
 date: '2026-09-28'

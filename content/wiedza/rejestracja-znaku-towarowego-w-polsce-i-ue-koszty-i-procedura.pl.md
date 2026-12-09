@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Rejestracja znaku towarowego w Polsce i UE – koszty, procedura i najczęstsze błędy
 description: Ile kosztuje rejestracja znaku towarowego w Polsce i UE? Poznaj opłaty UPRP i EUIPO, procedurę, czas ochrony i błędy, których warto uniknąć.
 date: '2026-10-27'

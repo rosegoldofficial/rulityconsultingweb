@@ -1,4 +1,5 @@
 ---
+category: epr
 title: Dokumentacja produktowa w e-commerce (Deklaracja CE, etykiety, instrukcje) – wymagania prawne przy ekspansji w UE
 description: Planujesz ekspansję e-commerce na rynki UE? Sprawdź wymogi dotyczące deklaracji CE, etykietowania i lokalizacji instrukcji, aby uniknąć blokady sprzedaży.
 date: '2026-09-14'

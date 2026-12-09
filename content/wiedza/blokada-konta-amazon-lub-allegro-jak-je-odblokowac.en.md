@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Amazon or Allegro Seller Account Suspension – How to Regain Access to Selling?
 description: Has your Amazon or Allegro seller account been suspended? Discover the reasons for account suspension, appeal procedures, and ways to regain access to selling.
 date: '2026-11-02'

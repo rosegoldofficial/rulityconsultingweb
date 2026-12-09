@@ -1,4 +1,5 @@
 ---
+category: marka
 title: Unfair Use of EAN Codes on Allegro – How to Protect Your Product Listings?
 description: Is someone using your EAN code on Allegro? Learn when such use constitutes an infringement, how to report incorrect listings, and how to effectively protect your brand.
 date: '2026-11-16'

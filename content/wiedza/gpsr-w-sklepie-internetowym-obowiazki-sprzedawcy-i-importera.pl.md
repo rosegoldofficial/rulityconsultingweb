@@ -1,4 +1,5 @@
 ---
+category: epr
 title: GPSR w sklepie internetowym – jakie obowiązki ma sprzedawca i importer?
 description: Jakie obowiązki GPSR ma sklep internetowy? Sprawdź wymagania dla sprzedawców i importerów, oznakowanie produktów oraz konsekwencje naruszeń.
 date: '2026-11-23'

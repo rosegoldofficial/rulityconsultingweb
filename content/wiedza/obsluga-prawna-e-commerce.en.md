@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Comprehensive E-commerce Legal Services. How to Secure the Growth and Scaling of an Online Store?
 description: Looking for comprehensive legal support for your online store? Check out what professional e-commerce legal support is and how it secures your business.
 date: '2026-07-28'

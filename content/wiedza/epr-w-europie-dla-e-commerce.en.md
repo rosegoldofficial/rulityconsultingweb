@@ -1,4 +1,5 @@
 ---
+category: epr
 description: 'EPR in Europe for e-commerce: which countries require registration, when you need an authorised representative and how to prepare for marketplace checks.'
 title: EPR in Europe for e-commerce – obligations, registration and risk of sales blocking
 date: '2026-07-07'

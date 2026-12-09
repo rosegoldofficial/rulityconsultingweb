@@ -1,4 +1,5 @@
 ---
+category: epr
 title: Product Documentation in E-Commerce (CE Declaration, Labels, Manuals) – Legal Requirements for EU Expansion
 description: Are you planning to expand your e-commerce business into EU markets? Check the requirements regarding CE declarations, labeling, and manual localization to avoid sales blocks.
 date: '2026-09-14'

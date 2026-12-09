@@ -358,6 +358,7 @@ collections:
       - { name: updated, label: Data aktualizacji, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, i18n: duplicate }
       - { name: image, label: Zdjęcie, widget: image, required: false, i18n: duplicate }
       - { name: author, label: 'Autor (osoba z zespołu; puste = Zespół prawny Rulity Consulting)', widget: relation, collection: zespol, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, i18n: duplicate }
+      - { name: category, label: Kategoria, widget: select, options: [{ label: 'Marka i IP', value: marka }, { label: 'EPR i produkt', value: epr }, { label: 'Umowy i regulaminy', value: umowy }, { label: 'NIS2', value: nis2 }, { label: 'Firma, podatki, windykacja', value: firma }], i18n: duplicate }
       - { name: source, label: 'Oryginał na rulity.pl (canonical – zostaw puste dla nowych artykułów)', widget: string, required: false, i18n: true }
       - { name: body, label: Treść, widget: markdown, i18n: true }
 

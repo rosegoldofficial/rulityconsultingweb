@@ -1,4 +1,5 @@
 ---
+category: epr
 title: eMAG Documentation on a European Scale. How to Effectively Manage Compliance in International Sales?
 description: Are you planning pan-European sales through eMAG Marketplace? Check what eMAG documentation is necessary for account verification and to ensure full compliance with EU law.
 date: '2026-07-20'

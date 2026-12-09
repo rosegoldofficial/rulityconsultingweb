@@ -1,4 +1,5 @@
 ---
+category: umowy
 title: SLA, Contractual Penalties, and IP – How to Create and Negotiate Contracts with Software Houses, Performance Agencies, and Fulfillment Providers
 description: How to safely create contracts with software houses, agencies, and fulfillment providers? Check key SLA provisions, IP rights, and contractual penalties in e-commerce.
 date: '2026-10-05'

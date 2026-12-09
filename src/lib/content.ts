@@ -68,7 +68,16 @@ export const getEpr = (l: Locale): CountryPage[] => readCollection<CountryPage>(
 export const getRegulaminy = (l: Locale): CountryPage[] => readCollection<CountryPage>('regulaminy', l).sort((a, b) => a.country.localeCompare(b.country, l));
 
 // ---------------------------------------------------------------- artykuły
-export type Article = Entry<{ title: string; description: string; date: string; updated?: string; image?: string; source: string; author?: string }>;
+export type Article = Entry<{ title: string; description: string; date: string; updated?: string; image?: string; source: string; author?: string; category?: ArticleCategory }>;
+export type ArticleCategory = 'marka' | 'epr' | 'nis2' | 'umowy' | 'firma';
+/** Kategorie publikacji z własnymi adresami: /wiedza/kategoria/<slug>/ */
+export const ARTICLE_CATEGORIES: { key: ArticleCategory; slug: Record<Locale, string> }[] = [
+  { key: 'marka', slug: { pl: 'marka-i-ip', en: 'brand-and-ip' } },
+  { key: 'epr', slug: { pl: 'epr-i-produkt', en: 'epr-and-product' } },
+  { key: 'umowy', slug: { pl: 'umowy-i-regulaminy', en: 'contracts-and-terms' } },
+  { key: 'nis2', slug: { pl: 'nis2', en: 'nis2' } },
+  { key: 'firma', slug: { pl: 'firma-i-podatki', en: 'company-and-tax' } },
+];
 export const getArticles = (l: Locale): Article[] =>
   readCollection<Article>('wiedza', l)
     .map((a) => ({ ...a, date: str(a.date), updated: str(a.updated) }))

@@ -1,4 +1,5 @@
 ---
+category: firma
 title: Spółka UG czy GmbH w Niemczech – co wybrać przy ekspansji e-commerce?
 description: UG czy GmbH w Niemczech? Poznaj koszty założenia spółki, wymagany kapitał, procedurę rejestracji i różnice istotne dla polskiego e-commerce.
 date: '2026-11-09'
