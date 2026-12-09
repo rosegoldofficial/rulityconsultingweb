@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { COMPANY, INDEXABLE, SITE_URL } from './site';
+import { COMPANY, INDEXABLE, SITE_URL, SOCIAL } from './site';
 
 /**
  * Wspólne metadane podstrony.
@@ -53,7 +53,7 @@ export const ORG_LD = {
   geo: { '@type': 'GeoCoordinates', latitude: COMPANY.geo.lat, longitude: COMPANY.geo.lng },
   areaServed: [{ '@type': 'Place', name: 'Unia Europejska' }, { '@type': 'Country', name: 'Polska' }],
   knowsAbout: ['prawo e-commerce', 'rejestracja EPR', 'ochrona marki na marketplace', 'regulamin sklepu internetowego', 'znak towarowy', 'GPSR', 'NIS2', 'sprzedaż cross-border'],
-  sameAs: ['https://rulity.pl'],
+  sameAs: ['https://rulity.pl', ...SOCIAL.map((s) => s.href)],
 };
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {

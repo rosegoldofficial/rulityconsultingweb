@@ -63,12 +63,23 @@ export function ContactForm() {
         <span className="text-sm font-semibold text-ink">Wiadomość</span>
         <textarea name="message" rows={5} className="mt-2 w-full resize-y rounded-2xl border border-ice bg-paper/50 px-4 py-3.5 text-ink outline-none transition-colors focus:border-blue focus:bg-white" placeholder="Na jakich rynkach sprzedajesz i z czym potrzebujesz pomocy?" />
       </label>
+      {/* Zgody 1:1 jak w formularzu na rulity.pl/kontakt/ */}
       <label className="mt-5 flex items-start gap-3 text-sm text-muted">
-        <input type="checkbox" className="mt-1 size-4 accent-[var(--color-blue)]" />
+        <input type="checkbox" required className="mt-1 size-4 accent-[var(--color-blue)]" />
         <span>
-          Wyrażam zgodę na przetwarzanie moich danych w celu udzielenia odpowiedzi. Szczegóły w{' '}
+          Zapoznałem/am się i akceptuję postanowienia{' '}
+          <Link href="/regulamin/" className="text-blue underline">
+            Regulaminu
+          </Link>
+          .
+        </span>
+      </label>
+      <label className="mt-3 flex items-start gap-3 text-sm text-muted">
+        <input type="checkbox" required className="mt-1 size-4 accent-[var(--color-blue)]" />
+        <span>
+          Zapoznałem/am się z{' '}
           <Link href="/polityka-prywatnosci/" className="text-blue underline">
-            polityce prywatności
+            Polityką prywatności
           </Link>
           .
         </span>

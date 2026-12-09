@@ -44,7 +44,14 @@ export const CONTACT_PERSON = {
   email: 'm.forys@rulity.pl',
 };
 
+export const SOCIAL = [
+  { label: 'LinkedIn', href: 'https://pl.linkedin.com/company/rulity-consulting' },
+  { label: 'Facebook', href: 'https://www.facebook.com/p/Rulity-Consulting-100064927627421/?locale=pl_PL' },
+];
+
 export const LINKS = {
+  /** Formularz kontaktowy z CRM Rulity – ten sam, który działa na rulity.pl/kontakt/ (do podłączenia na końcu). */
+  crmForm: 'https://rulity-crm.vercel.app/w.html?f=www-form',
   calendly: 'https://calendly.com/d/d3sf-pzw-vzc/konsultacja-brand-protection',
   rulity: 'https://rulity.pl',
   rulityFinance: 'https://rulity.pl/rozwiazania/ksiegowosc-dla-e-commerce-rulity-finance/',

@@ -1,0 +1,18 @@
+{
+  "_opis": "Przekierowania 301 przeniesione 1:1 z obecnej rulity.pl (sprawdzone na żywej stronie 7.12.2026). Lista od Was z panelu WordPressa (Yoast / Redirection) do dopisania poniżej w 'z_panelu_wordpressa'.",
+  "wzorce": [
+    { "z": "/:slug(regulamin-sklepu-internetowego-[a-z-]+)", "na": "/rozwiazania/:slug/" },
+    { "z": "/:slug(rejestracja-epr-[a-z0-9-]+)", "na": "/rozwiazania/:slug/" },
+    { "z": "/en/:slug(regulamin-sklepu-internetowego-[a-z-]+)", "na": "/en/rozwiazania/:slug/" },
+    { "z": "/en/:slug(rejestracja-epr-[a-z0-9-]+)", "na": "/en/rozwiazania/:slug/" }
+  ],
+  "pojedyncze": [
+    { "z": "/rozwiazania/dokumentacja-temu", "na": "/rozwiazania/dokumentacja-temu-2/" },
+    { "z": "/rozwiazania/pomoc-w-zalozeniu-niemieckiej-spolki-ug-oraz-gmbh", "na": "/rozwiazania/zalozenie-spolki-w-niemczech/" },
+    { "z": "/rozwiazania/rejestracja-wzoru-przemyslowego", "na": "/rozwiazania/rejestracja-wzoru-przemyslowego-zadbaj-o-ochrone-unikalnego-designu/" },
+    { "z": "/en/rozwiazania/dokumentacja-temu", "na": "/en/rozwiazania/dokumentacja-temu-2/" },
+    { "z": "/en/rozwiazania/pomoc-w-zalozeniu-niemieckiej-spolki-ug-oraz-gmbh", "na": "/en/rozwiazania/zalozenie-spolki-w-niemczech/" },
+    { "z": "/en/rozwiazania/rejestracja-wzoru-przemyslowego", "na": "/en/rozwiazania/rejestracja-wzoru-przemyslowego-zadbaj-o-ochrone-unikalnego-designu/" }
+  ],
+  "z_panelu_wordpressa": []
+}

@@ -46,6 +46,10 @@ Bez GTM strona sama załaduje: GA4, Clarity, Hotjar (analityka) oraz Meta, Linke
 
 > Przed startem usuń z `src/lib/cookies-registry.ts` narzędzia, których firma nie uruchomi – polityka cookies generuje się z tego pliku.
 
+### Kontener GTM z rulity.pl
+
+Na rulity.pl działa kontener **GTM-PG2G83NN**. Można go użyć także tutaj (`NEXT_PUBLIC_GTM_ID=GTM-PG2G83NN`) – wtedy oba serwisy raportują do tych samych narzędzi i trzeba rozróżniać je po nazwie hosta. Zalecam osobny kontener dla rulityconsulting.pl albo przynajmniej osobny strumień danych GA4. Do decyzji.
+
 ## 4. Zdarzenia w dataLayer
 
 Każde zdarzenie ma też `page_path` i `page_title`.
