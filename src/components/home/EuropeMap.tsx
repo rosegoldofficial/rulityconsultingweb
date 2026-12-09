@@ -1,6 +1,5 @@
 'use client';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import mapRaw from '@/data/europe-map.json';
@@ -28,7 +27,8 @@ const PALETTE: Record<Variant, { other: string; eu: string; active: string; hove
 export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, autoTip = true, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; autoTip?: boolean; className?: string }) {
   const t = ui(useLocale()).section;
   const c = PALETTE[variant];
-  const reduce = useReducedMotion();
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => setReduce(matchMedia('(prefers-reduced-motion: reduce)').matches), []);
   const byIdx = useMemo(() => new Map(countries.map((c) => [c.mapIdx, c])), [countries]);
   const activeIdx = useMemo(() => [...byIdx.keys()], [byIdx]);
   const [hover, setHover] = useState<number | null>(null);
@@ -67,17 +67,14 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
           const isFocus = focus === i;
           const fill = isFocus ? c.hover : isActive ? c.active : m.eu ? c.eu : c.other;
           return (
-            <motion.path
+            <path
               key={m.id}
               d={m.d}
               transform={`translate(${m.tx},${m.ty})`}
               fill={fill}
               stroke={c.stroke}
               strokeWidth={1.5}
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1, fill }}
-              transition={{ opacity: { duration: 0.8, delay: 0.2 + (i % 12) * 0.04 }, fill: { duration: 0.45 } }}
-              style={{ cursor: interactive && isActive ? 'pointer' : 'default' }}
+              style={{ cursor: interactive && isActive ? 'pointer' : 'default', transition: 'fill 0.45s ease', animation: `a-fade 0.8s ease ${(0.2 + (i % 12) * 0.04).toFixed(2)}s both` }}
               onMouseEnter={() => interactive && isActive && setHover(i)}
               onMouseLeave={() => interactive && setHover(null)}
               onClick={() => interactive && isActive && track('map_country_click', { country: byIdx.get(i)?.name ?? m.name })}
@@ -101,7 +98,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
                 : { 'aria-hidden': true })}
             >
               <title>{byIdx.get(i)?.name ?? m.name}</title>
-            </motion.path>
+            </path>
           );
         })}
         {/* pulsujące punkty nad aktywnymi krajami */}
@@ -120,19 +117,17 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
         })}
       </svg>
 
-      <AnimatePresence mode="wait">
-        {focusData && (epr || reg) && (autoTip || hover !== null) && (
-          <motion.div
+      {focusData && (epr || reg) && (autoTip || hover !== null) && (
+          <div
             key={focus}
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-xl ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/90 text-ink'}`}
+            className={`a-enter absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-xl ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/90 text-ink'}`}
             style={{
               left: `${Math.min(70, Math.max(2, ((focusData.cx - 60) / 1000) * 100 + 3))}%`,
               top: `${Math.min(72, Math.max(2, ((focusData.cy - 100) / 900) * 100 - 22))}%`,
               pointerEvents: hover !== null ? 'auto' : 'none',
+              ['--ay' as string]: '8px',
+              ['--ab' as string]: '0px',
+              ['--ad' as string]: '0.35s',
             }}
             onMouseEnter={() => setHover(focus)}
             onMouseLeave={() => setHover(null)}
@@ -153,9 +148,8 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
                 </Link>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 }

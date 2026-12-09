@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Sygnet } from '../ui/Logo';
-import { Reveal } from '../motion/Reveal';
 import { SplitWords } from '../motion/SplitWords';
 import { breadcrumbLd, jsonLd } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
@@ -35,11 +34,11 @@ export function PageHero({
     <section data-section="page_hero" className={`bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pt-36 text-white md:rounded-b-[56px] ${size === 'lg' ? 'pb-36 lg:pb-44' : 'pb-20 lg:pb-28'}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(all))} />
       <div className="grid-lines absolute inset-0" aria-hidden />
-      <div aria-hidden className="absolute -left-32 top-10 size-[420px] rounded-full bg-blue/25 blur-[130px]" />
+      <div aria-hidden className="absolute -left-32 top-10 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.40),transparent)] scale-150" />
       <Sygnet variant="white" className="pointer-events-none absolute -right-24 -top-16 hidden h-[560px] w-auto rotate-[14.88deg] opacity-[0.05] md:block" />
       <div className={`relative mx-auto grid max-w-[1320px] gap-12 px-6 lg:px-10 ${aside ? 'lg:grid-cols-[1.4fr_1fr] lg:items-end' : ''}`}>
         <div>
-          <Reveal>
+          <div className="anim-rise">
             <nav aria-label={t.section.breadcrumbs} className="flex flex-wrap items-center gap-2 text-sm text-ice/80">
               {all.map((c, i) => (
                 <span key={c.path} className="flex items-center gap-2">
@@ -56,27 +55,27 @@ export function PageHero({
                 </span>
               ))}
             </nav>
-          </Reveal>
+          </div>
           {kicker && (
-            <Reveal delay={0.05}>
+            <div className="anim-rise" style={{ animationDelay: '0.05s' }}>
               <div className="kicker mt-10 flex items-center gap-3 text-kicker">{kicker}</div>
-            </Reveal>
+            </div>
           )}
           <h1 className={`display mt-5 max-w-4xl text-balance ${title.length > 70 ? 'text-[clamp(2rem,3.6vw,3.2rem)]' : title.length > 40 ? 'text-[clamp(2.2rem,4.4vw,3.9rem)]' : 'text-[clamp(2.4rem,5.4vw,4.6rem)]'}`}>
             <SplitWords text={title} accentClass="text-kicker italic" />
           </h1>
           {lead && (
-            <Reveal delay={0.25}>
+            <div className="anim-lift" style={{ animationDelay: '0.25s' }}>
               <div className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ice">{lead}</div>
-            </Reveal>
+            </div>
           )}
           {children && (
-            <Reveal delay={0.35}>
+            <div className="anim-rise" style={{ animationDelay: '0.35s' }}>
               <div className="mt-10">{children}</div>
-            </Reveal>
+            </div>
           )}
         </div>
-        {aside && <Reveal delay={0.3}>{aside}</Reveal>}
+        {aside && <div className="anim-rise" style={{ animationDelay: '0.3s' }}>{aside}</div>}
       </div>
     </section>
   );

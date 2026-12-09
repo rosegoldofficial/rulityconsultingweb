@@ -94,7 +94,7 @@ body {
   pointer-events: none;
   opacity: 0.06;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("../../public/brand/noise.png"); background-size: 128px 128px;
 }
 
 .grid-lines {
@@ -232,3 +232,46 @@ body {
 /* Długie adresy URL i słowa w treściach nie rozpychają strony na telefonie */
 .prose-rulity { overflow-wrap: anywhere; }
 .prose-rulity a { word-break: break-word; }
+
+/* Reveal / Stagger (RevealObserver): ukrywanie tylko z JS i bez „ogranicz ruch”.
+   Po zakończeniu wejścia (data-done) elementy wracają do własnych przejść (hover kart). */
+html.js [data-reveal]:not([data-done]) { transition: opacity 0.9s var(--ease-out-expo) var(--rd, 0s), transform 0.9s var(--ease-out-expo) var(--rd, 0s), filter 0.9s var(--ease-out-expo) var(--rd, 0s); }
+html.js [data-stagger]:not([data-done]) > [data-si] { transition: opacity 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms), transform 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms), filter 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(var(--ry, 28px)); filter: blur(var(--rb, 8px)); }
+  html.js [data-stagger]:not([data-in]) > [data-si] { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+}
+
+/* Rotator rynków w hero */
+@keyframes rot-in { from { transform: translateY(28px); opacity: 0; filter: blur(4px); } to { transform: none; opacity: 1; filter: none; } }
+@keyframes rot-out { to { transform: translateY(-28px); opacity: 0; filter: blur(4px); } }
+.rot-in { animation: rot-in 0.55s var(--ease-out-expo) both; }
+.rot-out { animation: rot-out 0.55s var(--ease-out-expo) both; }
+
+/* Wejścia elementów po zmianie stanu (zakładki, karuzele, tooltipy, okna) */
+@keyframes a-enter { from { opacity: 0; transform: translateY(var(--ay, 20px)); filter: blur(var(--ab, 6px)); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes a-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes a-progress { from { width: 0%; } to { width: 100%; } }
+.a-enter { animation: a-enter var(--ad, 0.5s) var(--ease-out-expo) var(--adelay, 0s) both; }
+.a-fade { animation: a-fade 0.3s ease both; }
+.a-line { animation: a-line 0.5s var(--ease-out-expo) both; transform-origin: left; }
+@keyframes a-leave { to { opacity: 0; transform: translateY(var(--ly, -8px)); filter: blur(6px); } }
+@keyframes a-fade-out { to { opacity: 0; } }
+@keyframes menu-in { from { clip-path: circle(0% at 92% 6%); } to { clip-path: circle(150% at 92% 6%); } }
+@keyframes menu-out { from { clip-path: circle(150% at 92% 6%); } to { clip-path: circle(0% at 92% 6%); } }
+.a-leave { animation: a-leave 0.3s var(--ease-out-expo) both; pointer-events: none; }
+.a-fade-out { animation: a-fade-out 0.3s ease both; pointer-events: none; }
+.menu-in { animation: menu-in 0.7s cubic-bezier(0.76, 0, 0.24, 1) both; }
+.menu-out { animation: menu-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) both; pointer-events: none; }
+@keyframes a-slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.a-slide { animation: a-slide 0.35s var(--ease-out-expo) both; }
+
+/* Sekcje poniżej pierwszego ekranu renderują się dopiero przy zbliżeniu (mniej pracy przy starcie strony) */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Switcher: nieaktywne panele ukryte; ponowne pokazanie restartuje animację wejścia */
+[data-sw-panel]:not([data-on]) { display: none; }
+.sw-progress { display: none; }
+[data-sw-tab][data-on] .sw-progress { display: block; animation: a-line 7s linear both; }
+[data-paused] .sw-progress { display: none !important; }

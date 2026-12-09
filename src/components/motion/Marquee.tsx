@@ -5,7 +5,7 @@ export function Marquee({ children, className = '', reverse = false, speed = 40 
   return (
     <div className={`marquee-mask group relative overflow-hidden ${className}`}>
       <div
-        className="flex w-max items-center group-hover:[animation-play-state:paused]"
+        className="flex w-max items-center will-change-transform group-hover:[animation-play-state:paused]"
         style={{ animation: `marquee ${speed}s linear infinite`, animationDirection: reverse ? 'reverse' : 'normal' }}
       >
         <div className="flex shrink-0 items-center gap-16 pr-16">{children}</div>

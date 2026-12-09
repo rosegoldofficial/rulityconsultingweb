@@ -1,5 +1,5 @@
 'use client';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
@@ -9,22 +9,31 @@ export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
-      const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -96 } });
-      lenisRef.current = lenis;
-      let raf = 0;
-      const loop = (t: number) => {
-        lenis.raf(t);
+    // Płynne przewijanie tylko na komputerze z myszą; ładowane po starcie strony, żeby nie obciążać pierwszego renderu.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    let lenis: Lenis | null = null;
+    let cancelled = false;
+    const start = () =>
+      import('lenis').then(({ default: L }) => {
+        if (cancelled) return;
+        lenis = new L({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -96 } });
+        lenisRef.current = lenis;
+        const loop = (t: number) => {
+          lenis!.raf(t);
+          raf = requestAnimationFrame(loop);
+        };
         raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-      return () => {
-        cancelAnimationFrame(raf);
-        lenis.destroy();
-      };
-    }
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+      });
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const id = idle ? idle(start) : window.setTimeout(start, 1200);
+    return () => {
+      cancelled = true;
+      if (!idle) clearTimeout(id);
+      cancelAnimationFrame(raf);
+      lenis?.destroy();
+    };
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
+import { usePresence } from '../motion/usePresence';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ALL_GRANTED,
@@ -76,21 +76,19 @@ export function CookieBanner() {
     apply(rec, true);
   };
 
+  const bannerP = usePresence(banner && !modal, 400);
+  const modalP = usePresence(modal, 300);
   if (!ready) return null;
 
   return (
     <>
-      <AnimatePresence>
-        {banner && !modal && (
-          <motion.div
+      {bannerP.mounted && (
+          <div
             role="dialog"
             aria-live="polite"
             aria-label={t.title}
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.98 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
-            className="fixed inset-x-3 bottom-3 z-[80] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px]"
+            className={`fixed inset-x-3 bottom-3 z-[80] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px] ${bannerP.closing ? 'a-leave' : 'a-enter'}`}
+            style={{ '--ay': '40px', '--ly': '40px', '--ad': '0.6s', '--adelay': '0.8s', '--ab': '0px' } as React.CSSProperties}
           >
             <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-20px_rgb(26_60_88/0.45)]">
               <div className="bg-ink-gradient relative hidden px-6 py-5 text-white sm:block">
@@ -120,23 +118,18 @@ export function CookieBanner() {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
-      <AnimatePresence>
-        {modal && (
-          <motion.div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink-3/60 p-3 backdrop-blur-sm sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setModal(false)}>
-            <motion.div
+      {modalP.mounted && (
+          <div className={`fixed inset-0 z-[90] flex items-end justify-center bg-ink-3/60 p-3 backdrop-blur-sm sm:items-center ${modalP.closing ? 'a-fade-out' : 'a-fade'}`} onClick={() => setModal(false)}>
+            <div
               role="dialog"
               aria-modal="true"
               aria-labelledby="cookie-title"
               data-lenis-prevent
-              initial={{ y: 40, opacity: 0, scale: 0.98 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 40, opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl"
+              className={`flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl ${modalP.closing ? 'a-leave' : 'a-enter'}`}
+              style={{ '--ay': '40px', '--ly': '40px', '--ab': '0px' } as React.CSSProperties}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="bg-ink-gradient flex items-start justify-between gap-4 px-7 py-6 text-white">
@@ -220,10 +213,9 @@ export function CookieBanner() {
                   </button>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+      )}
     </>
   );
 }

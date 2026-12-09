@@ -1,5 +1,7 @@
 import { archivo, sourceSerif } from '@/lib/fonts';
 import { MobileCta } from '@/components/layout/MobileCta';
+import { RevealObserver } from '@/components/motion/RevealObserver';
+import { IconSprite } from '@/components/icons/IconSprite';
 import { BackToTop } from '@/components/layout/BackToTop';
 import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
@@ -42,8 +44,9 @@ export const shellViewport: Viewport = { themeColor: '#1a3c58', width: 'device-w
 export function Shell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const pillars = getPillars(locale).map((p) => ({ key: p.key, name: p.name, slug: p.slug, icon: p.icon }));
   return (
-    <html lang={HTML_LANG[locale]} className={`${archivo.variable} ${sourceSerif.variable}`}>
+    <html lang={HTML_LANG[locale]} className={`${archivo.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script dangerouslySetInnerHTML={{ __html: consentHeadScript() }} />
         {/* Intro z sygnetem: tylko pierwsza wizyta w sesji, bez ograniczonego ruchu; nie blokuje treści (rysuje się nad nią, ~0,9 s) */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(!sessionStorage.getItem('rc-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rc-intro');sessionStorage.setItem('rc-intro','1');setTimeout(function(){document.documentElement.classList.remove('rc-intro')},1400)}}catch(e){}" }} />
@@ -63,7 +66,9 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${BASE_PATH}/brand/sygnet-white.svg`} alt="" width={88} height={88} />
         </div>
+        <IconSprite />
         <ScrollProgress />
+        <RevealObserver />
         <SmoothScroll />
         <Header locale={locale} pillars={pillars} />
         <MobileCta locale={locale} />

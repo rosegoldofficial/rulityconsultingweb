@@ -35,16 +35,25 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <Hero data={h.hero} countries={mapCountries(locale)} locale={locale} />
       <KpiRow locale={locale} />
       <ClientLogos locale={locale} />
+      <div className="cv-auto">
       <Problems locale={locale} />
+      </div>
+      <div className="cv-auto">
       <section data-section="services" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading number="02" kicker={h.services.kicker} title={h.services.title} lead={h.services.lead} />
           <PillarsTabs pillars={pillars} locale={locale} />
         </div>
       </section>
+      </div>
+      <div className="cv-auto">
       <MapSection locale={locale} />
       <EprCheckTeaser locale={locale} />
+      </div>
+      <div className="cv-auto">
       <Process locale={locale} />
+      </div>
+      <div className="cv-auto">
       <section data-section="packages" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading number="05" kicker={h.packages.kicker} title={h.packages.title} lead={h.packages.lead} aside={<Button href={href(locale, 'offer')} variant="ghost" track="packages_compare">{t.pages.offer.comparePackages}</Button>} />
@@ -53,14 +62,22 @@ export default function HomeView({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      </div>
+      <div>
       <section data-section="testimonials" className="bg-paper-gradient py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading number="06" kicker={h.testimonials.kicker} title={h.testimonials.title} aside={<Button href={href(locale, 'clients')} variant="ghost" track="testimonials_all">{t.section.allReferences}</Button>} />
           <Testimonials items={getReferences(locale).map((r) => ({ slug: r.slug, company: r.company, person: r.person, role: r.role, quote: [r.quote.find((q) => q.length > 80 && q.length < 260) ?? r.quote[0]], facts: r.facts.slice(0, 1) }))} locale={locale} />
         </div>
       </section>
+      </div>
+      <div className="cv-auto">
       <Ecosystem locale={locale} />
+      </div>
+      <div className="cv-auto">
       <Knowledge locale={locale} />
+      </div>
+      <div className="cv-auto">
       <section data-section="faq" className="py-24 lg:py-32">
         <div className="mx-auto grid max-w-[1320px] gap-14 px-6 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -69,7 +86,10 @@ export default function HomeView({ locale }: { locale: Locale }) {
           <Faq items={h.faq.items} />
         </div>
       </section>
+      </div>
+      <div className="cv-auto">
       <FinalCta locale={locale} />
+      </div>
     </>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 import { asset } from '@/lib/site';
@@ -34,7 +33,7 @@ export function ArticleGrid({ articles, locale, categories, active = 'all' }: { 
           <nav className="flex flex-wrap gap-2" aria-label={pl ? 'Kategorie' : 'Categories'}>
             {categories.map((c) => (
               <Link key={c.key} href={c.href} scroll={false} aria-current={active === c.key ? 'page' : undefined} className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active === c.key ? 'text-white' : 'text-ink hover:bg-paper'}`}>
-                {active === c.key && <motion.span layoutId="topic-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+                {active === c.key && <span className="a-fade absolute inset-0 rounded-full bg-ink" />}
                 <span className="relative">{c.label}</span>
               </Link>
             ))}
@@ -60,8 +59,7 @@ export function ArticleGrid({ articles, locale, categories, active = 'all' }: { 
             {pl ? `Wyniki: ${list.length}` : `Results: ${list.length}`}
           </p>
         )}
-        <AnimatePresence mode="wait">
-          <motion.div key={`${active}-${q ? 'q' : ''}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+          <div key={`${active}-${q ? 'q' : ''}`} className="a-enter" style={{ '--ay': '14px', '--ab': '0px', '--ad': '0.35s' } as React.CSSProperties}>
             {first && (
               <Link href={href(locale, 'insights', first.slug)} className="group mt-10 grid overflow-hidden rounded-[32px] border border-ice bg-white md:grid-cols-2">
                 <div className="aspect-[16/11] overflow-hidden bg-ice md:aspect-auto">
@@ -108,8 +106,7 @@ export function ArticleGrid({ articles, locale, categories, active = 'all' }: { 
                 ) : null,
               )}
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
     </section>
   );

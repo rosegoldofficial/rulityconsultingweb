@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { usePresence } from '../motion/usePresence';
 import { useEffect, useState } from 'react';
 import { COMPANY, tel } from '@/lib/site';
 import { href, switchPath, type Locale, EPR_CHECK_SLUG } from '@/i18n/config';
@@ -42,6 +42,12 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [lastOpen, setLastOpen] = useState<string | null>(null);
+  useEffect(() => {
+    if (open) setLastOpen(open);
+  }, [open]);
+  const mega = usePresence(!!open && !!NAV.find((n) => n.label === open)?.children, 300);
+  const menu = usePresence(mobile, 600);
   const other: Locale = locale === 'pl' ? 'en' : 'pl';
 
   useEffect(() => {
@@ -102,7 +108,7 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
                         <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                       </svg>
                     )}
-                    {active && <motion.span layoutId="nav-dot" className={`absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${light ? 'bg-kicker' : 'bg-blue'}`} />}
+                    {active && <span className={`a-fade absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${light ? 'bg-kicker' : 'bg-blue'}`} />}
                   </Link>
                 </div>
               );
@@ -138,14 +144,10 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
           </div>
         </div>
 
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-2 hidden max-w-[1320px] px-4 lg:block"
+        {mega.mounted && (
+            <div
+              className={`mx-auto mt-2 hidden max-w-[1320px] px-4 lg:block ${mega.closing ? 'a-leave' : 'a-enter'}`}
+              style={{ '--ay': '-8px', '--ad': '0.35s' } as React.CSSProperties}
             >
               <div className="grid grid-cols-[1.2fr_2fr] overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-30px_rgb(26_60_88/0.45)]">
                 <div className="bg-ink-gradient relative overflow-hidden p-8 text-white">
@@ -157,7 +159,7 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
                   </Link>
                 </div>
                 <div className="grid grid-cols-2 gap-1 p-3">
-                  {NAV.find((n) => n.label === open)?.children?.map((c) => (
+                  {NAV.find((n) => n.label === (open ?? lastOpen))?.children?.map((c) => (
                     <Link key={c.href} href={c.href} className="spotlight group flex gap-4 rounded-2xl p-4 transition-colors hover:bg-paper">
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper text-ink transition-colors group-hover:bg-white">
                         <Icon name={c.icon ?? 'informacja'} size={24} />
@@ -170,23 +172,15 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
                   ))}
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+        )}
       </header>
 
-      <AnimatePresence>
-        {mobile && (
-          <motion.div
-            className="bg-ink-gradient fixed inset-0 z-40 overflow-y-auto px-6 pb-10 pt-28 text-white lg:hidden"
-            initial={{ clipPath: 'circle(0% at 92% 6%)' }}
-            animate={{ clipPath: 'circle(150% at 92% 6%)' }}
-            exit={{ clipPath: 'circle(0% at 92% 6%)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          >
+      {menu.mounted && (
+          <div className={`bg-ink-gradient fixed inset-0 z-40 overflow-y-auto px-6 pb-10 pt-28 text-white lg:hidden ${menu.closing ? 'menu-out' : 'menu-in'}`}>
             <nav className="flex flex-col" aria-label={t.nav.mobileMenu}>
               {[{ label: t.home, href: home }, ...NAV, { label: t.nav.contact, href: href(locale, 'contact') }].map((item, i) => (
-                <motion.div key={item.href} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
+                <div key={item.href} className="a-enter" style={{ '--adelay': `${0.15 + i * 0.05}s`, '--ab': '0px' } as React.CSSProperties}>
                   <Link href={item.href} className="display flex items-center justify-between border-b border-white/10 py-4 text-3xl">
                     {item.label}
                     <ArrowUpRight size={20} className="text-kicker" />
@@ -201,7 +195,7 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </div>
               ))}
             </nav>
             <div className="mt-10 flex items-center justify-between gap-4">
@@ -217,9 +211,8 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
                 {t.otherLang}
               </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   );
 }

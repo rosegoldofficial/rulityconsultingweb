@@ -1,4 +1,4 @@
-import { ICONS, type IconName } from './data';
+import type { IconName } from './data';
 
 type Props = {
   name: IconName | string;
@@ -10,8 +10,7 @@ type Props = {
 };
 
 export function Icon({ name, size = 24, className, fill, title }: Props) {
-  const inner = (ICONS as Record<string, string>)[name];
-  if (!inner) return null;
+  // Ścieżki ikon są raz w HTML (IconSprite w szkielecie strony), tu tylko odwołanie – lżejszy HTML i JS.
   return (
     <svg
       width={size}
@@ -22,8 +21,10 @@ export function Icon({ name, size = 24, className, fill, title }: Props) {
       style={fill ? ({ ['--icon-fill' as string]: fill } as React.CSSProperties) : undefined}
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}
-      dangerouslySetInnerHTML={{ __html: (title ? `<title>${title}</title>` : '') + inner.replaceAll('fill="#1a3c58"', '') }}
-    />
+    >
+      {title && <title>{title}</title>}
+      <use href={`#i-${name}`} />
+    </svg>
   );
 }
 

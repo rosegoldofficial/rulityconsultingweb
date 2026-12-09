@@ -1,6 +1,5 @@
 'use client';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { href, type Locale } from '@/i18n/config';
 import { track } from '@/lib/tracking';
@@ -92,8 +91,7 @@ export function EprChecker({ countries, locale }: { countries: CheckerCountry[];
       </div>
 
       <div className="p-6 sm:p-8 lg:p-10">
-        <AnimatePresence mode="wait">
-          <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+          <div key={step} className="a-slide">
             {step === 0 && (
               <fieldset>
                 <legend className="display text-3xl text-ink">{t.q1}</legend>
@@ -194,8 +192,7 @@ export function EprChecker({ countries, locale }: { countries: CheckerCountry[];
                 </div>
               </div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {error && <p className="mt-4 text-sm font-medium text-red-600" role="alert">{t.pick}</p>}
 

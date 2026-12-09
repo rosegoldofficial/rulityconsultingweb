@@ -1,7 +1,5 @@
-'use client';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { HeroRotator, Parallax } from './HeroIslands';
 import { SplitWords } from '../motion/SplitWords';
 import { Magnetic } from '../motion/Magnetic';
 import type { MapCountry } from './EuropeMap';
@@ -21,32 +19,18 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
     return { loc, flag };
   });
   const cards = data.cards.map((c) => c.split('|'));
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const mapY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const sygnetRot = useTransform(scrollYProgress, [0, 1], [14.88, 30]);
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI((v) => (v + 1) % MARKETS.length), 2200);
-    return () => clearInterval(t);
-  }, [reduce, MARKETS.length]);
-
   return (
-    <section ref={ref} data-section="hero" className="bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
+    <section data-section="hero" className="bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
       <div className="grid-lines absolute inset-0" aria-hidden />
       {/* poświata */}
-      <div aria-hidden className="absolute -left-40 top-20 size-[520px] rounded-full bg-blue/25 blur-[140px]" />
-      <div aria-hidden className="absolute -right-20 bottom-0 size-[420px] rounded-full bg-kicker/15 blur-[120px]" />
-      <motion.div aria-hidden style={{ rotate: sygnetRot }} className="pointer-events-none absolute -right-40 -top-32 hidden opacity-[0.05] lg:block">
+      <div aria-hidden className="absolute -left-40 top-20 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.40),transparent)] scale-150" />
+      <div aria-hidden className="absolute -right-20 bottom-0 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(147_185_245/0.24),transparent)] scale-150" />
+      <Parallax rotate={[14.88, 30]} style={{ transform: 'rotate(14.88deg)' }} className="pointer-events-none absolute -right-40 -top-32 hidden opacity-[0.05] lg:block">
         <Sygnet variant="white" className="h-[760px] w-auto" />
-      </motion.div>
+      </Parallax>
 
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:px-10">
-        <motion.div style={{ y: textY }}>
+        <Parallax y={-60}>
           <div className="anim-rise">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
               <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">{data.badge}</span>
@@ -63,21 +47,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
             className="anim-rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-ice md:text-xl"
           >
             <span>{data.rotatorPrefix}</span>
-            <span className="relative inline-flex h-10 min-w-[220px] items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] pl-1.5 pr-4 backdrop-blur" aria-live="polite">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={i}
-                  initial={{ y: 28, opacity: 0, filter: 'blur(4px)' }}
-                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                  exit={{ y: -28, opacity: 0, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="inline-flex items-center gap-2.5 font-semibold text-white"
-                >
-                  <Flag code={MARKETS[i].flag} size={28} />
-                  {MARKETS[i].loc}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+            <HeroRotator markets={MARKETS} />
           </div>
 
           <p
@@ -104,9 +74,9 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
               {data.ctaSecondary}
             </a>
           </div>
-        </motion.div>
+        </Parallax>
 
-        <motion.div style={{ y: mapY }} className="relative">
+        <Parallax y={120} className="relative">
           <div className="anim-rise peer" style={{ animationDuration: '1.4s', animationDelay: '0.3s' }}>
             <LazyMap eager countries={countries} variant="dark" autoplay autoTip={false} className="aspect-[10/9] w-full" />
           </div>
@@ -138,7 +108,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
             <p className="text-sm leading-snug text-white/90">{cards[2]?.[0]}</p>
             <p className="mt-2 text-xs text-kicker">{cards[2]?.[1]}</p>
           </FloatCard>
-        </motion.div>
+        </Parallax>
       </div>
     </section>
   );

@@ -1,31 +1,25 @@
 'use client';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 import { useRef, type ReactNode } from 'react';
 
+/** Przycisk „przyciągany” przez kursor (tylko mysz). Sprężystość daje przejście CSS. */
 export function Magnetic({ children, strength = 0.25, className }: { children: ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
   return (
-    <motion.div
+    <div
       ref={ref}
       className={className}
-      style={{ x: sx, y: sy, display: 'inline-block' }}
+      style={{ display: 'inline-block', transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }}
       onPointerMove={(e) => {
-        if (reduce || e.pointerType !== 'mouse' || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * strength);
-        y.set((e.clientY - (r.top + r.height / 2)) * strength);
+        const el = ref.current;
+        if (!el || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * strength}px, ${(e.clientY - (r.top + r.height / 2)) * strength}px)`;
       }}
       onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
+        if (ref.current) ref.current.style.transform = '';
       }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

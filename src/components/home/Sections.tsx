@@ -265,7 +265,7 @@ export function FinalCta({ locale }: L) {
     <section data-section="final_cta" className="px-3 py-20 md:px-4 lg:py-28">
       <div className="bg-ink-gradient grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[40px] px-6 py-16 text-white md:rounded-[56px] lg:px-16 lg:py-24">
         <div className="grid-lines absolute inset-0" aria-hidden />
-        <div aria-hidden className="absolute -right-24 -top-24 size-[420px] rounded-full bg-blue/30 blur-[120px]" />
+        <div aria-hidden className="absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.48),transparent)] scale-150" />
         <Sygnet variant="white" className="pointer-events-none absolute -right-10 top-1/2 hidden h-[520px] w-auto -translate-y-1/2 rotate-[14.88deg] opacity-[0.08] lg:block" />
         <div className="relative grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
