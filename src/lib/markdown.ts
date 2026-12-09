@@ -13,7 +13,27 @@ export function renderMarkdown(md: string, locale: Locale = 'pl'): string {
     .replace(/<a href="(https?:\/\/(?!rulityconsulting\.pl)[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"')
     .replace(/<img /g, '<img loading="lazy" decoding="async" ')
     .replace(/<a href="[^"]*">\s*<\/a>/g, '');
-  return html;
+  return normalizeHeadings(html);
+}
+
+/**
+ * Porządkuje poziomy nagłówków treści (H1 strony jest w hero): pierwszy nagłówek to H2,
+ * a każdy kolejny schodzi maksymalnie o jeden poziom (np. ## → #### staje się H2 → H3).
+ * Teksty z rulity.pl często przeskakują poziomy, co psuje dostępność i strukturę dla Google.
+ */
+function normalizeHeadings(html: string): string {
+  const stack: { orig: number; out: number }[] = [];
+  return html.replace(/<(\/?)h([1-6])([^>]*)>/g, (_m, close: string, lvl: string, attrs: string) => {
+    const orig = Number(lvl);
+    if (close) {
+      const top = stack[stack.length - 1];
+      return `</h${top ? top.out : 2}>`;
+    }
+    while (stack.length && stack[stack.length - 1].orig >= orig) stack.pop();
+    const out = stack.length ? Math.min(stack[stack.length - 1].out + 1, 6) : 2;
+    stack.push({ orig, out });
+    return `<h${out}${attrs}>`;
+  });
 }
 
 export function toc(md: string): { id: string; text: string }[] {

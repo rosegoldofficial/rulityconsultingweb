@@ -121,14 +121,14 @@ export function AboutView({ locale }: { locale: Locale }) {
           <SectionHeading kicker={a.milestonesKicker} title={a.milestonesTitle} aside={a.milestonesExample ? <ExampleBadge locale={locale} /> : undefined} />
           <ol className="relative mt-14 grid gap-10 border-l border-ice pl-8 md:grid-cols-4 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-10">
             {a.milestones.map((m, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <li className="relative">
-                  <span aria-hidden className="absolute -left-[37px] top-1.5 size-3 rounded-full border-2 border-white bg-blue ring-4 ring-blue/15 md:-top-[47px] md:left-0" />
+              <li key={i} className="relative">
+                <span aria-hidden className="absolute -left-[37px] top-1.5 size-3 rounded-full border-2 border-white bg-blue ring-4 ring-blue/15 md:-top-[47px] md:left-0" />
+                <Reveal delay={i * 0.08}>
                   <p className="display text-3xl text-blue">{m.year}</p>
                   <p className="mt-3 font-semibold text-ink">{m.title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{m.text}</p>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
           </ol>
         </div>

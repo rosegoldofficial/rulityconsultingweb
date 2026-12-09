@@ -16,7 +16,8 @@ export function MobileCta({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
   const contact = href(locale, 'contact');
-  const onContact = pathname?.replace(/\/?$/, '/').endsWith(contact);
+  const path = pathname?.replace(/\/?$/, '/') ?? '';
+  const onContact = path.endsWith(contact) || /\/epr\/(sprawdz-obowiazki|check-obligations)\/$/.test(path);
 
   useEffect(() => {
     let footerVisible = false;

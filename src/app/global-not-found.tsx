@@ -3,7 +3,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { BASE_PATH } from '@/lib/site';
 
-export const metadata: Metadata = { title: '404 – Rulity Consulting', robots: { index: false } };
+export const metadata: Metadata = { title: '404 – Rulity Consulting', description: 'Nie znaleziono strony. Page not found.', robots: { index: false, follow: true } };
 
 /** Strona 404 dla obu języków (adresy, których nie ma w serwisie). */
 export default function GlobalNotFound() {

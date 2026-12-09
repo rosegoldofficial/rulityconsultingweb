@@ -5,7 +5,7 @@ excerpt: Preparing your store and offer to enter European markets with minimal r
 pillar: crossborder
 icon: rynki-ue
 order: 8
-description: Prepare product documentation compliant with EU regulations. User manuals, CE declarations, labels, and documentation localization for e-commerce in Europe.
+description: 'E-commerce expansion into EU markets: legal requirements, store terms, EPR, product documentation and VAT in a new country. We prepare your store to sell abroad.'
 image: /media/2024-09-77895.webp
 source: https://rulity.pl/en/rozwiazania/ekspansja-na-rynki-zagraniczne-w-e-commerce/
 ---

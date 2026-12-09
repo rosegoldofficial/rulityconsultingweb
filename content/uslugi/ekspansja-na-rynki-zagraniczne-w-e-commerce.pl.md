@@ -5,7 +5,7 @@ excerpt: Przygotowanie sklepu i oferty do wyjścia na rynek europejski z ogranic
 pillar: crossborder
 icon: rynki-ue
 order: 8
-description: Przygotuj dokumentację produktową zgodną z przepisami UE. Instrukcje, deklaracje CE, etykiety i lokalizacja dokumentów dla e-commerce w Europie.
+description: 'Ekspansja e-commerce na rynki UE: analiza wymogów prawnych, regulaminy, EPR, dokumentacja produktowa i VAT w nowym kraju. Przygotujemy sklep do sprzedaży za granicą.'
 image: /media/2024-09-77895.webp
 source: https://rulity.pl/rozwiazania/ekspansja-na-rynki-zagraniczne-w-e-commerce/
 ---

@@ -228,3 +228,7 @@ body {
 .rc-intro .intro-curtain img { animation: intro-sygnet 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes intro-sygnet { from { clip-path: inset(100% 0 0 0); transform: translateY(14px) rotate(-6deg); } to { clip-path: inset(0); transform: rotate(14.88deg); } }
 @keyframes intro-out { to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 18% 18%; } }
+
+/* Długie adresy URL i słowa w treściach nie rozpychają strony na telefonie */
+.prose-rulity { overflow-wrap: anywhere; }
+.prose-rulity a { word-break: break-word; }

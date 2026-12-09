@@ -76,9 +76,9 @@ export function Problems({ locale }: L) {
       <div className="grid-lines-light absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
         <SectionHeading number="01" kicker={p.kicker} title={p.title} lead={p.lead} />
-        <Stagger className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {p.items.map((it, i) => (
-            <StaggerItem key={it.title} className="spotlight group relative flex flex-col rounded-[24px] border border-ice bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
+            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] border border-ice bg-white p-7 md:w-auto transition-all duration-500 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
               <div className="flex items-center justify-between">
                 <Icon name={it.icon} size={44} className="text-ink" />
                 <span className="font-serif text-sm text-muted/70">0{i + 1}</span>

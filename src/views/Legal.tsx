@@ -12,7 +12,7 @@ import { ui } from '@/i18n/ui';
 // ---------------------------------------------------------------- dokumenty z rulity.pl
 export function docMeta(locale: Locale, which: 'polityka-prywatnosci' | 'regulamin') {
   const d = getDocument(locale, which);
-  return pageMeta({ title: d.title, path: href(locale, which === 'regulamin' ? 'siteTerms' : 'privacy'), locale, canonicalSource: d.source });
+  return pageMeta({ title: d.title, description: (d as { description?: string }).description, path: href(locale, which === 'regulamin' ? 'siteTerms' : 'privacy'), locale, canonicalSource: d.source });
 }
 export function DocView({ locale, which }: { locale: Locale; which: 'polityka-prywatnosci' | 'regulamin' }) {
   return <LegalPage locale={locale} k={which} path={href(locale, which === 'regulamin' ? 'siteTerms' : 'privacy')} />;

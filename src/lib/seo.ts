@@ -12,7 +12,8 @@ export function pageMeta({ title, description, path, locale, canonicalSource, im
   const url = `${SITE_URL}${path}`;
   // Długie tytuły bez dopisku marki (Google i tak je utnie), opisy przycięte do ~160 znaków.
   const og = `${SITE_URL}${ogImagePath(path, locale)}`;
-  const fullTitle = title.length > 44 ? { absolute: title } : title;
+  const short = shortTitle(title);
+  const fullTitle = short.length > 44 ? { absolute: short } : short;
   description = clampText(description);
   const pl = `${SITE_URL}${switchPath(path, 'pl')}`;
   const en = `${SITE_URL}${switchPath(path, 'en')}`;
@@ -24,6 +25,14 @@ export function pageMeta({ title, description, path, locale, canonicalSource, im
     twitter: { card: 'summary_large_image', title, description, images: [image ?? og] },
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   };
+}
+
+/** Tytuł do <title>: długie tytuły (> 70 znaków) skracane na pierwszym separatorze („ – ”, „. ”, „? ”, „: ”). Nagłówek H1 zostaje pełny. */
+export function shortTitle(t: string, max = 70) {
+  if (t.length <= max) return t;
+  const m = t.match(/^(.{25,}?)( [–-] |([.?!:]) (?=[A-ZĄĆĘŁŃÓŚŹŻ]))/);
+  const cut = m ? m[1] + (m[3] === '?' || m[3] === '!' ? m[3] : '') : t;
+  return cut.length <= max ? cut : clampText(cut, max)!;
 }
 
 export function clampText(t?: string, max = 160) {
