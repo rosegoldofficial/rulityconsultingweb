@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ALL_GRANTED,
-  CATEGORY_INFO,
+  REQUIRED,
   DEFAULT_STATE,
   purgeCookies,
   readConsent,
@@ -17,11 +17,16 @@ import {
 import { captureAttribution, track } from '@/lib/tracking';
 import { COOKIE_REGISTRY } from '@/lib/cookies-registry';
 import { applyLoaders } from './loaders';
+import { useLocale } from '@/i18n/useLocale';
+import { href } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 import { Icon } from '../icons/Icon';
 
 const ORDER: ConsentCategory[] = ['necessary', 'preferences', 'analytics', 'marketing'];
 
 export function CookieBanner() {
+  const locale = useLocale();
+  const t = ui(locale).cookie;
   const [ready, setReady] = useState(false);
   const [banner, setBanner] = useState(false);
   const [modal, setModal] = useState(false);
@@ -80,7 +85,7 @@ export function CookieBanner() {
           <motion.div
             role="dialog"
             aria-live="polite"
-            aria-label="Zgoda na pliki cookies"
+            aria-label={t.title}
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
@@ -91,26 +96,26 @@ export function CookieBanner() {
               <div className="bg-ink-gradient relative px-6 py-5 text-white">
                 <div className="flex items-center gap-3">
                   <Icon name="bezpieczenstwo" size={26} fill="rgb(147 185 245 / 0.5)" />
-                  <p className="font-semibold">Szanujemy Twoją prywatność</p>
+                  <p className="font-semibold">{t.title}</p>
                 </div>
               </div>
               <div className="px-6 py-5">
                 <p className="text-sm leading-relaxed text-muted">
-                  Używamy plików cookies, żeby strona działała poprawnie, a za Twoją zgodą także do analizy ruchu i mierzenia skuteczności reklam. Możesz zaakceptować wszystkie, odrzucić opcjonalne albo wybrać kategorie. Zgodę zmienisz w każdej chwili w stopce. Szczegóły w{' '}
-                  <Link href="/polityka-cookies/" className="font-medium text-blue underline underline-offset-2">
-                    polityce cookies
+                  {t.text}{' '}
+                  <Link href={href(locale, 'cookies')} className="font-medium text-blue underline underline-offset-2">
+                    {t.policyLink}
                   </Link>
                   .
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => decide(DEFAULT_STATE, 'banner_reject_all')} className="rounded-full border border-ink/15 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
-                    Odrzuć opcjonalne
+                    {t.reject}
                   </button>
                   <button type="button" onClick={() => decide(ALL_GRANTED, 'banner_accept_all')} className="rounded-full bg-blue px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-600">
-                    Akceptuj wszystkie
+                    {t.accept}
                   </button>
                   <button type="button" onClick={() => setModal(true)} className="col-span-2 rounded-full px-4 py-2 text-sm font-semibold text-ink underline-offset-4 hover:underline">
-                    Dostosuj ustawienia
+                    {t.customize}
                   </button>
                 </div>
               </div>
@@ -136,12 +141,12 @@ export function CookieBanner() {
             >
               <div className="bg-ink-gradient flex items-start justify-between gap-4 px-7 py-6 text-white">
                 <div>
-                  <p className="kicker text-kicker">Ustawienia prywatności</p>
+                  <p className="kicker text-kicker">{t.settingsKicker}</p>
                   <h2 id="cookie-title" className="display mt-2 text-3xl">
-                    Wybierz, na co się zgadzasz
+                    {t.settingsTitle}
                   </h2>
                 </div>
-                <button type="button" aria-label="Zamknij" onClick={() => setModal(false)} className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10">
+                <button type="button" aria-label={t.close} onClick={() => setModal(false)} className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10">
                   <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                     <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" />
                   </svg>
@@ -150,7 +155,7 @@ export function CookieBanner() {
 
               <div className="flex-1 space-y-3 overflow-y-auto px-7 py-6">
                 {ORDER.map((cat) => {
-                  const info = CATEGORY_INFO[cat];
+                  const info = { ...t.categories[cat], required: REQUIRED.includes(cat) };
                   const items = COOKIE_REGISTRY.filter((c) => c.category === cat);
                   const on = state[cat];
                   return (
@@ -164,7 +169,7 @@ export function CookieBanner() {
                           type="button"
                           role="switch"
                           aria-checked={on}
-                          aria-label={`${info.title}: ${on ? 'włączone' : 'wyłączone'}`}
+                          aria-label={`${info.title}: ${on ? t.on : t.off}`}
                           disabled={info.required}
                           onClick={() => setState((s) => ({ ...s, [cat]: !s[cat] }))}
                           className={`relative mt-1 h-7 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-blue' : 'bg-ice'} ${info.required ? 'cursor-not-allowed opacity-60' : ''}`}
@@ -173,16 +178,16 @@ export function CookieBanner() {
                         </button>
                       </div>
                       <button type="button" onClick={() => setExpanded(expanded === cat ? null : cat)} className="mt-3 text-xs font-semibold text-blue" aria-expanded={expanded === cat}>
-                        {expanded === cat ? 'Ukryj szczegóły' : `Pokaż dostawców i pliki (${items.length})`}
+                        {expanded === cat ? t.hide : t.show(items.length)}
                       </button>
                       {expanded === cat && (
                         <div className="mt-3 overflow-x-auto">
                           <table className="w-full text-left text-xs">
                             <thead className="text-muted">
                               <tr>
-                                <th className="py-1.5 pr-3 font-semibold">Plik / technologia</th>
-                                <th className="py-1.5 pr-3 font-semibold">Dostawca</th>
-                                <th className="py-1.5 font-semibold">Okres</th>
+                                <th className="py-1.5 pr-3 font-semibold">{t.colName}</th>
+                                <th className="py-1.5 pr-3 font-semibold">{t.colProvider}</th>
+                                <th className="py-1.5 font-semibold">{t.colDuration}</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -190,7 +195,7 @@ export function CookieBanner() {
                                 <tr key={c.name + c.provider} className="border-t border-ice align-top">
                                   <td className="py-1.5 pr-3 font-mono text-ink">{c.name}</td>
                                   <td className="py-1.5 pr-3 text-muted">{c.provider}</td>
-                                  <td className="py-1.5 text-muted">{c.duration}</td>
+                                  <td className="py-1.5 text-muted">{c.duration[locale]}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -204,14 +209,14 @@ export function CookieBanner() {
 
               <div className="flex flex-col-reverse gap-2 border-t border-ice px-7 py-5 sm:flex-row sm:justify-between">
                 <button type="button" onClick={() => decide(DEFAULT_STATE, 'modal_reject_all')} className="rounded-full border border-ink/15 px-5 py-3 text-sm font-semibold text-ink hover:border-ink/40">
-                  Odrzuć opcjonalne
+                  {t.reject}
                 </button>
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <button type="button" onClick={() => decide(state, 'modal_save')} className="rounded-full border border-ink/15 px-5 py-3 text-sm font-semibold text-ink hover:border-ink/40">
-                    Zapisz wybór
+                    {t.save}
                   </button>
                   <button type="button" onClick={() => decide(ALL_GRANTED, 'modal_accept_all')} className="rounded-full bg-blue px-5 py-3 text-sm font-semibold text-white hover:bg-blue-600">
-                    Akceptuj wszystkie
+                    {t.accept}
                   </button>
                 </div>
               </div>

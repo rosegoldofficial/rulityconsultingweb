@@ -8,8 +8,9 @@ Strona jest statyczna (bez serwera i bazy danych), budowana w Next.js i publikow
 | **Podgląd** | https://rosegoldofficial.github.io/rulityconsultingweb/ |
 | **Docelowa domena** | rulityconsulting.pl (jeszcze niepodpięta) |
 | **Gałąź robocza** | `claude/great-shannon-p84knp` – każdy push publikuje podgląd |
-| **Język** | polski (wersja EN na końcu projektu) |
-| **Stan** | pierwsza pełna wersja do przeglądu, 136 podstron |
+| **Języki** | polski (`/`) i angielski (`/en/`) |
+| **Panel treści** | `/admin/` – Sveltia CMS, instrukcja: [`docs/CMS.md`](docs/CMS.md) |
+| **Stan** | pełna wersja PL + EN do przeglądu, 272 podstrony |
 
 ---
 
@@ -17,15 +18,17 @@ Strona jest statyczna (bez serwera i bazy danych), budowana w Next.js i publikow
 
 1. [Uruchomienie](#uruchomienie)
 2. [Publikacja](#publikacja)
-3. [Mapa strony](#mapa-strony)
-4. [Design](#design)
-5. [Treści i ich źródła](#treści-i-ich-źródła)
-6. [SEO](#seo)
-7. [Cookies i pomiar](#cookies-i-pomiar)
-8. [Struktura kodu](#struktura-kodu)
-9. [Zmienne środowiskowe](#zmienne-środowiskowe)
-10. [Decyzje do podjęcia](#decyzje-do-podjęcia)
-11. [Do zrobienia](#do-zrobienia)
+3. [Panel treści (CMS)](#panel-treści-cms)
+4. [Wersja angielska](#wersja-angielska)
+5. [Mapa strony](#mapa-strony)
+6. [Design](#design)
+7. [Treści i ich źródła](#treści-i-ich-źródła)
+8. [SEO](#seo)
+9. [Cookies i pomiar](#cookies-i-pomiar)
+10. [Struktura kodu](#struktura-kodu)
+11. [Zmienne środowiskowe](#zmienne-środowiskowe)
+12. [Decyzje do podjęcia](#decyzje-do-podjęcia)
+13. [Do zrobienia](#do-zrobienia)
 
 ---
 
@@ -61,6 +64,30 @@ GitHub Pages jest włączone w ustawieniach repozytorium (Settings → Pages →
 
 **Przenosiny na rulityconsulting.pl:** zbuduj stronę z pustym `NEXT_PUBLIC_BASE_PATH` i z `NEXT_PUBLIC_INDEXABLE=1`, a potem podepnij domenę u wybranego hostingu.
 
+## Panel treści (CMS)
+
+Panel jest pod adresem **`/admin/`** (podgląd: https://rosegoldofficial.github.io/rulityconsultingweb/admin/). Pełna instrukcja: **[`docs/CMS.md`](docs/CMS.md)**.
+
+- **Sveltia CMS 5.6.8** (MIT), kopia lokalna w `public/admin/`, konfiguracja w `public/admin/config.yml`.
+- **Bez serwera i bazy danych.** Panel zapisuje zmiany jako commity w tym repozytorium (pliki w `content/`), a każdy zapis automatycznie publikuje stronę.
+- **Logowanie kontem GitHub** z prawem zapisu do repozytorium, tokenem dostępu albo przez OAuth (wymaga małego serwisu pośredniczącego, opis w instrukcji).
+- **Edycja PL i EN obok siebie.** Pola wspólne (ikony, zdjęcia, kolejność) uzupełniają się automatycznie w obu językach.
+- **13 kolekcji:** strona główna, obszary, usługi, EPR, regulaminy, pakiety, wiedza, referencje, partnerzy, zespół, kariera, dokumenty prawne i ustawienia firmy.
+
+## Wersja angielska
+
+- **Adresy:** polskie bez prefiksu, angielskie pod `/en/` z angielskimi nazwami sekcji: `/en/services/`, `/en/offer/`, `/en/store-terms/`, `/en/clients/`, `/en/team/`, `/en/careers/`, `/en/insights/`, `/en/partners/`, `/en/contact/`, `/en/cookie-policy/`, `/en/privacy-policy/`, `/en/terms-of-service/`. Nazwa pojedynczego wpisu (slug) jest wspólna dla obu języków.
+- **Tłumaczenie adresów:** `src/i18n/config.ts` (`href()`, `switchPath()`).
+- **Teksty interfejsu:** `src/i18n/ui.ts`.
+- **Przełącznik PL/EN** w nagłówku prowadzi do tej samej podstrony w drugim języku.
+- **SEO:** osobne `lang` dla PL i EN, hreflang `pl` / `en` / `x-default`, `og:locale` i sitemap z alternatywami.
+- **Źródła treści EN:**
+  - usługi, kraje, artykuły i referencje – z angielskiej wersji rulity.pl (`/en/`);
+  - strona główna, obszary, pakiety, zespół, NIS2, polityka cookies i interfejs – nowe tłumaczenia;
+  - oferty pracy – przetłumaczone, bo na rulity.pl/en były tylko po polsku;
+  - opisy partnerów – przetłumaczone.
+- **Do sprawdzenia:** angielskie metadane części przewodników krajowych są wygenerowane (na rulity.pl/en były po polsku), a angielskie teksty z rulity.pl pochodzą z tamtejszego tłumaczenia. Warto je przejrzeć w panelu.
+
 ## Mapa strony
 
 | Adres | Co jest na stronie | Liczba stron |
@@ -81,6 +108,8 @@ GitHub Pages jest włączone w ustawieniach repozytorium (Settings → Pages →
 | `/kontakt/` | Dane kontaktowe, opiekun klientów, formularz | 1 |
 | `/polityka-cookies/` | Polityka cookies (generowana z rejestru) | 1 |
 | `/polityka-prywatnosci/`, `/regulamin/` | Dokumenty prawne (kopia z rulity.pl) | 2 |
+| `/en/…` | Ta sama struktura po angielsku | 136 |
+| `/admin/` | Panel treści (CMS) | – |
 
 ## Design
 
@@ -112,36 +141,36 @@ Tokeny kolorów, fontów i animacji są w `src/app/globals.css` (sekcja `@theme`
 
 ## Treści i ich źródła
 
-Treści pochodzą z żywej rulity.pl (pobrane 9.12.2026) i z kopii rulity.pl w Next.js.
+Wszystkie treści redakcyjne są w katalogu **`content/`**: jeden plik Markdown na wpis i język (`<slug>.pl.md`, `<slug>.en.md`), z polami w nagłówku YAML. Edytuje się je w panelu CMS albo bezpośrednio w repozytorium. Kod czyta je przy budowaniu strony (`src/lib/content.ts`).
 
-| Plik | Zawartość | Źródło |
+| Katalog | Zawartość | Źródło |
 |---|---|---|
-| `src/content/services_raw.json` | 24 usługi | rulity.pl/rozwiazania/* |
-| `src/content/epr.json` | 27 krajów – rejestracja EPR | rulity.pl/rozwiazania/rejestracja-epr-* |
-| `src/content/regulaminy.json` | 30 rynków – regulamin sklepu | rulity.pl/rozwiazania/regulamin-sklepu-* |
-| `src/content/articles.json` | 26 publikacji | wpisy na rulity.pl |
-| `src/content/references_raw.json` | 9 referencji z PDF | rulity.pl/referencja/* |
-| `src/content/partners.json` | 16 partnerów z logo | rulity.pl/partnerstwa/ |
-| `src/content/_misc_raw.json` | oferta, kariera, NIS2, polityka prywatności, regulamin | rulity.pl |
-| `src/content/europe-map.json` | kształty 42 krajów | design system MODERN |
-| `src/content/redirects.json` | mapa starych adresów rulity.pl na nowe | wygenerowana przy imporcie |
-| `src/content/rulity-przekierowania.json` | przekierowania 301 działające na rulity.pl | kopia rulity.pl w Next.js |
-| `src/lib/packages.ts` | pakiety Start / Core / Pro | rulity.pl/oferta/… |
-| `src/lib/pillars-extra.ts` | zakres pomocy i FAQ obszarów | rulity.pl/oferta/… |
+| `content/strony/` | strona główna, tabela pakietów, teksty pod listami krajów | nowe teksty / rulity.pl |
+| `content/obszary/` | 3 obszary usług z „W czym pomagamy” i FAQ | rulity.pl/oferta/… |
+| `content/uslugi/` | 24 usługi | rulity.pl/rozwiazania/* (+ /en/) |
+| `content/epr/` | 27 krajów – rejestracja EPR | rulity.pl/rozwiazania/rejestracja-epr-* |
+| `content/regulaminy/` | 30 rynków – regulamin sklepu | rulity.pl/rozwiazania/regulamin-sklepu-* |
+| `content/pakiety/` | pakiety Start / Core / Pro | rulity.pl/oferta/… |
+| `content/wiedza/` | 26 publikacji | wpisy na rulity.pl |
+| `content/referencje/` | 9 referencji z PDF | rulity.pl/referencja/* |
+| `content/partnerzy/` | 16 partnerów z logo | rulity.pl/partnerstwa/ |
+| `content/zespol/` | zespół (część osób przykładowych) | nowe |
+| `content/kariera/` | oferty pracy | rulity.pl/kariera/ |
+| `content/dokumenty/` | polityka prywatności, regulamin | rulity.pl |
+| `content/ustawienia/firma.json` | dane firmy, kontakty, social media, Calendly, CRM | stopka i kontakt rulity.pl |
+| `src/data/europe-map.json` | kształty 42 krajów na mapie | design system MODERN |
+| `src/data/mapa-adresow-rulity.json` | stare adresy rulity.pl → nowe | wygenerowana przy imporcie |
+| `src/data/rulity-przekierowania.json` | przekierowania 301 działające na rulity.pl | kopia rulity.pl w Next.js |
 | `public/media/` | zdjęcia i PDF-y (WebP, maks. 1600 px) | rulity.pl/wp-content/uploads |
 | `public/clients/` | 16 logotypów klientów | rulity.pl |
 
-**Nowe teksty** (napisane od zera): strona główna, strony zbiorcze usług, EPR i regulaminów, nagłówki podstron, opisy kart, sekcja „Brzmi znajomo?”, proces współpracy, FAQ strony głównej, zespół, kontakt, polityka cookies.
-
-**Treści przeniesione:** opisy usług, przewodniki krajowe, artykuły, referencje, oferty pracy. Zmieniliśmy w nich tylko termin „autoryzowany przedstawiciel” na „upoważniony przedstawiciel”, zgodnie ze standardem tekstów Rulity.
-
-**Dane spółki i kontakty** są w jednym pliku: `src/lib/site.ts`. Są tam dane rejestrowe, telefony, e-maile, opiekun klientów, linki do LinkedIn i Facebook, Calendly i formularz CRM.
+Teksty strony głównej, stron zbiorczych, nagłówków i kart są napisane od nowa. Długie treści (usługi, kraje, artykuły) są przeniesione z rulity.pl. Zmieniliśmy w nich tylko termin „autoryzowany przedstawiciel” na „upoważniony przedstawiciel” („authorised representative” w EN), zgodnie ze standardem tekstów Rulity.
 
 ## SEO
 
 - Każda podstrona ma tytuł, opis, Open Graph i canonical (`src/lib/seo.ts`).
 - Dane strukturalne: LegalService (firma), BreadcrumbList, Service, Article, FAQPage, JobPosting.
-- **Treści przeniesione z rulity.pl mają canonical wskazujący oryginał na rulity.pl.** Dzięki temu obie domeny nie konkurują ze sobą w Google. Po przepisaniu tekstu usuń `canonicalSource` w danej podstronie.
+- **Treści przeniesione z rulity.pl mają canonical wskazujący oryginał na rulity.pl.** Dzięki temu obie domeny nie konkurują ze sobą w Google. Po przepisaniu tekstu wyczyść w panelu pole „Oryginał na rulity.pl” (`source`).
 - `sitemap.xml` zawiera tylko podstrony z własną treścią.
 - Na podglądzie strona ma `noindex` i blokadę w `robots.txt`. Zdejmuje je `NEXT_PUBLIC_INDEXABLE=1`.
 - Adresy kończą się „/” (tak jak na rulity.pl).
@@ -161,26 +190,35 @@ W skrócie:
 ## Struktura kodu
 
 ```text
+content/                    treści PL/EN edytowane w panelu CMS (Markdown + YAML)
 src/
-├── app/                    podstrony (App Router)
+├── app/
+│   ├── (pl)/               trasy polskie (layout z lang="pl")
+│   ├── en/                 trasy angielskie (layout z lang="en")
+│   ├── global-not-found.tsx  strona 404 dla obu języków
+│   ├── sitemap.ts, robots.ts
+│   └── globals.css         tokeny designu (@theme)
+├── views/                  widoki podstron wspólne dla obu języków
+├── i18n/                   języki, tłumaczenie adresów, teksty interfejsu
 ├── components/
 │   ├── consent/            baner zgód, ładowanie skryptów, automatyczny pomiar
 │   ├── home/               sekcje strony głównej, mapa Europy, pakiety, FAQ
 │   ├── icons/              ikony Rulity (dane SVG + komponent)
-│   ├── layout/             nagłówek z menu i stopka
-│   ├── motion/             animacje (pojawianie, liczniki, pasek logotypów, płynne przewijanie)
-│   ├── page/               szablony podstron (nagłówek, treść ze spisem, kraje, formularz)
+│   ├── layout/             nagłówek z menu i przełącznikiem języka, stopka
+│   ├── motion/             animacje
+│   ├── page/               szablony podstron
 │   └── ui/                 przyciski, logo, flagi, nagłówki sekcji
-├── content/                treści w JSON i Markdown
-└── lib/                    dane firmy, treści, SEO, zgody, pomiar
+├── data/                   mapa Europy, mapy adresów rulity.pl
+└── lib/                    wczytywanie treści, SEO, zgody, pomiar, dane firmy
 public/
-├── brand/                  logo i sygnet (granatowe i białe tonalne)
-├── clients/                logotypy klientów
-├── flags/                  flagi krajów
-├── fonts/                  Archivo, Source Serif 4
-└── media/                  zdjęcia i PDF-y z rulity.pl
-docs/TRACKING.md            cookies, zgody i zdarzenia
+├── admin/                  panel CMS (Sveltia CMS + config.yml)
+├── brand/ clients/ flags/ fonts/ media/
+docs/
+├── CMS.md                  instrukcja panelu treści
+└── TRACKING.md             cookies, zgody i zdarzenia
 ```
+
+Trasy w `src/app/(pl)` i `src/app/en` to cienkie pliki, które wywołują wspólny widok z `src/views/` z parametrem języka.
 
 ## Zmienne środowiskowe
 
@@ -208,12 +246,12 @@ Na rulity.pl działa kontener `GTM-PG2G83NN`. Na nowej stronie pomiar jest przyg
 
 | Obszar | Co zostało | Gdzie |
 |---|---|---|
-| Zespół | 4 osoby to przykłady (lorem ipsum), oznaczone plakietką na stronie. Brakuje stanowiska Wojciecha Norka i zdjęć zespołu | `src/app/zespol/page.tsx` |
-| Formularz kontaktowy | Nic nie wysyła, tylko mierzy kliknięcia. Do podłączenia jest formularz CRM Rulity z rulity.pl (`rulity-crm.vercel.app/w.html?f=www-form`) albo wysyłka e-mail | `src/components/page/ContactForm.tsx`, `LINKS.crmForm` w `src/lib/site.ts` |
-| Dokumenty prawne | Polityka prywatności i regulamin to kopia z rulity.pl. Do zmiany adres serwisu i zakres przetwarzania | `src/components/page/LegalPage.tsx` |
+| Zespół | 4 osoby to przykłady (lorem ipsum), oznaczone plakietką na stronie. Brakuje stanowiska Wojciecha Norka i zdjęć zespołu | panel CMS → Zespół |
+| Formularz kontaktowy | Nic nie wysyła, tylko mierzy kliknięcia. Do podłączenia jest formularz CRM Rulity z rulity.pl (`rulity-crm.vercel.app/w.html?f=www-form`) albo wysyłka e-mail | `src/components/page/ContactForm.tsx`, adres w panelu → Ustawienia firmy |
+| Dokumenty prawne | Polityka prywatności i regulamin to kopia z rulity.pl. Do zmiany adres serwisu i zakres przetwarzania | panel CMS → Dokumenty prawne |
 | Cookies | Przed startem usunąć z rejestru narzędzia, których firma nie włączy | `src/lib/cookies-registry.ts` |
 | Pomiar | Wybór kontenera GTM (patrz [Decyzje do podjęcia](#decyzje-do-podjęcia)) | ustawienia repozytorium |
-| Teksty | Stopniowe przepisywanie przeniesionych treści i zdejmowanie canonical do rulity.pl | `src/content/*.json` |
-| Wersja EN | Na końcu projektu | – |
-| Panel CMS | Na końcu projektu | – |
+| Teksty | Stopniowe przepisywanie przeniesionych treści i zdejmowanie canonical do rulity.pl | panel CMS, `content/` |
+| Wersja EN | Przegląd tłumaczeń przeniesionych z rulity.pl/en i wygenerowanych metadanych krajów | panel CMS |
+| Panel CMS | Logowanie OAuth (opcjonalnie, obecnie działa token) i nadanie dostępu osobom z zespołu | `docs/CMS.md` |
 | Domena | Podpięcie rulityconsulting.pl i włączenie indeksowania | hosting, zmienne środowiskowe |

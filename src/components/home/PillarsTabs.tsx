@@ -3,18 +3,21 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import type { Pillar } from '@/lib/content';
+import { href, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 import { Icon, ArrowUpRight, Arrow } from '../icons/Icon';
 
 type Item = { slug: string; name: string; excerpt: string; icon: string };
 type P = { key: Pillar; slug: string; name: string; lead: string; icon: string; number: string; items: Item[] };
 
 /** Filary oferty: lista po lewej (styl OFFICIAL – numery i linie), usługi po prawej (karty MODERN). */
-export function PillarsTabs({ pillars }: { pillars: P[] }) {
+export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale }) {
+  const t = ui(locale);
   const [active, setActive] = useState(0);
   const p = pillars[active];
   return (
     <div className="mt-16 grid gap-8 lg:grid-cols-[0.9fr_1.6fr] lg:gap-14">
-      <div className="lg:sticky lg:top-28 lg:self-start" role="tablist" aria-label="Obszary usług">
+      <div className="lg:sticky lg:top-28 lg:self-start" role="tablist" aria-label={t.section.serviceAreas}>
         {pillars.map((pl, i) => (
           <button
             key={pl.key}
@@ -31,8 +34,8 @@ export function PillarsTabs({ pillars }: { pillars: P[] }) {
           </button>
         ))}
         <div className="border-t border-ice pt-6">
-          <Link href="/uslugi/" className="inline-flex items-center gap-2 font-semibold text-blue">
-            Wszystkie usługi <Arrow size={16} />
+          <Link href={href(locale, 'services')} className="inline-flex items-center gap-2 font-semibold text-blue">
+            {t.nav.mega.all} <Arrow size={16} />
           </Link>
         </div>
       </div>
@@ -55,15 +58,15 @@ export function PillarsTabs({ pillars }: { pillars: P[] }) {
                 </span>
                 <p className="max-w-md text-ice">{p.lead}</p>
               </div>
-              <Link href={`/oferta/${p.slug}/`} className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink">
-                Poznaj obszar <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
+              <Link href={href(locale, 'offer', p.slug)} className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink">
+                {t.section.exploreArea} <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
               </Link>
             </div>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {p.items.map((s, i) => (
               <motion.div key={s.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                <Link href={`/uslugi/${s.slug}/`} className="spotlight group flex h-full gap-4 rounded-[20px] border border-ice bg-white p-5 transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]" data-track="pillar_service">
+                <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full gap-4 rounded-[20px] border border-ice bg-white p-5 transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]" data-track="pillar_service">
                   <Icon name={s.icon} size={34} className="shrink-0 text-ink" />
                   <span>
                     <span className="flex items-center gap-2 font-semibold text-ink">

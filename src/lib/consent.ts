@@ -24,25 +24,7 @@ export const CONSENT_MAX_AGE_DAYS = 365;
 export const DEFAULT_STATE: ConsentState = { necessary: true, preferences: false, analytics: false, marketing: false };
 export const ALL_GRANTED: ConsentState = { necessary: true, preferences: true, analytics: true, marketing: true };
 
-export const CATEGORY_INFO: Record<ConsentCategory, { title: string; desc: string; required?: boolean }> = {
-  necessary: {
-    title: 'Niezbędne',
-    desc: 'Zapewniają działanie strony i zapamiętują Twoje decyzje dotyczące cookies. Nie można ich wyłączyć.',
-    required: true,
-  },
-  preferences: {
-    title: 'Funkcjonalne',
-    desc: 'Zapamiętują ustawienia i pozwalają wyświetlać treści zewnętrzne, np. kalendarz rezerwacji, mapę lub wideo.',
-  },
-  analytics: {
-    title: 'Analityczne',
-    desc: 'Pomagają zrozumieć, jak korzystasz ze strony: które podstrony czytasz, skąd przychodzisz i co warto poprawić. Dane są zbiorcze.',
-  },
-  marketing: {
-    title: 'Marketingowe',
-    desc: 'Pozwalają mierzyć skuteczność kampanii i pokazywać Ci dopasowane reklamy naszych usług w Google, Meta i LinkedIn.',
-  },
-};
+export const REQUIRED: ConsentCategory[] = ['necessary'];
 
 /** Mapowanie kategorii na sygnały Google Consent Mode v2. */
 export function toGoogleConsent(s: ConsentState) {

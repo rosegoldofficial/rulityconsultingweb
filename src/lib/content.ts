@@ -1,209 +1,147 @@
-// Warstwa danych serwisu. Treści pochodzą z rulity.pl (import 09.12.2026)
-// i są uzupełnione o metadane nowej strony (filary, ikony, skróty).
-import eprRaw from '@/content/epr.json';
-import regsRaw from '@/content/regulaminy.json';
-import servicesRaw from '@/content/services_raw.json';
-import articlesRaw from '@/content/articles.json';
-import refsRaw from '@/content/references_raw.json';
-import partnersRaw from '@/content/partners.json';
-import mapRaw from '@/content/europe-map.json';
+// Warstwa danych: czyta pliki Markdown z katalogu /content (edytowane w panelu CMS).
+// Plik: content/<kolekcja>/<slug>.<język>.md – frontmatter (YAML) + treść.
+// Działa wyłącznie przy budowaniu strony (serwer / statyczny eksport).
+import 'server-only';
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import type { Locale } from '@/i18n/config';
+import mapRaw from '@/data/europe-map.json';
 
-export type Pillar = 'ecommerce' | 'crossborder' | 'biznes';
+const ROOT = path.join(process.cwd(), 'content');
+const cache = new Map<string, unknown>();
 
-export const PILLARS: Record<Pillar, { slug: string; name: string; short: string; lead: string; icon: string; number: string }> = {
-  ecommerce: {
-    slug: 'obsluga-prawna-e-commerce',
-    name: 'Obsługa prawna e-commerce',
-    short: 'Prawo e-commerce',
-    lead: 'Wszystko, czego potrzebuje sklep internetowy i sprzedawca na marketplace: umowy, regulaminy, ochrona marki i reakcja na nieuczciwą konkurencję.',
-    icon: 'e-commerce',
-    number: '01',
-  },
-  crossborder: {
-    slug: 'doradztwo-cross-border',
-    name: 'Doradztwo cross-border',
-    short: 'Cross-border',
-    lead: 'Wejście na rynki zagraniczne bez blokad sprzedaży: EPR, dokumentacja produktowa, spółki w Niemczech, dystrybucja i import.',
-    icon: 'rynki-ue',
-    number: '02',
-  },
-  biznes: {
-    slug: 'obsluga-biznesu',
-    name: 'Obsługa biznesu',
-    short: 'Obsługa biznesu',
-    lead: 'Fundamenty firmy: znaki towarowe i wzory, compliance, konsultacje, prawo spółek, podatki i windykacja należności B2B.',
-    icon: 'firma',
-    number: '03',
-  },
-};
+type Entry<T> = T & { slug: string; body: string };
 
-type ServiceMeta = { pillar: Pillar; name: string; excerpt: string; icon: string; order: number };
-
-// Krótkie nazwy i opisy kafelków – na podstawie kart z podstron „Oferta” na rulity.pl.
-const SERVICE_META: Record<string, ServiceMeta> = {
-  'tworzenie-i-dostosowywanie-umow': { pillar: 'ecommerce', order: 1, icon: 'podpis', name: 'Tworzenie i weryfikowanie umów', excerpt: 'Przygotowanie i audyt kontraktów handlowych, umów B2B, NDA oraz umów wdrożeniowych i dostawczych dla e-commerce.' },
-  'regulamin-sklepu-i-serwisu-internetowego': { pillar: 'ecommerce', order: 2, icon: 'checklista', name: 'Regulamin i polityka prywatności', excerpt: 'Regulamin, cookies i RODO skrojone pod Twój sklep internetowy lub serwis SaaS.' },
-  'ochrona-marki-na-marketplace': { pillar: 'ecommerce', order: 3, icon: 'marketplace', name: 'Ochrona marki na marketplace', excerpt: 'Amazon, Allegro, Kaufland, eBay, eMAG: zgłoszenia brand registry i usuwanie naruszycieli.' },
-  'skuteczna-ochrona-marki-w-e-commerce-jak-realnie-walczyc-z-podrobkami-w-sieci': { pillar: 'ecommerce', order: 4, icon: 'ochrona-marki', name: 'Ochrona marki i podróbki w sieci', excerpt: 'Procedury usuwania naruszeń, blokowanie podróbek i egzekwowanie praw do marki w internecie.' },
-  'usuwanie-negatywnych-komentarzy': { pillar: 'ecommerce', order: 5, icon: 'uwaga', name: 'Usuwanie negatywnych komentarzy', excerpt: 'Prawna ochrona reputacji: usuwanie zniesławiających i nieuczciwych opinii z marketplace i wizytówek.' },
-  'nieuczciwa-konkurencja-w-e-commerce': { pillar: 'ecommerce', order: 6, icon: 'kara', name: 'Nieuczciwa konkurencja w e-commerce', excerpt: 'Reakcja na czyny nieuczciwej konkurencji, naruszenia tajemnicy przedsiębiorstwa i czarny PR.' },
-  'nieuczciwa-konkurencja-e-commerce': { pillar: 'ecommerce', order: 7, icon: 'wyszukiwanie', name: 'Podpięte oferty i cudze EAN-y', excerpt: 'Wykrywanie i dokumentowanie podszywania się pod Twoje produkty oraz interwencje u platform.' },
-  'ochrona-wlasnosci-intelektualnej-w-e-commerce': { pillar: 'ecommerce', order: 8, icon: 'znak-towarowy', name: 'Ochrona własności intelektualnej', excerpt: 'Znaki towarowe, wzory przemysłowe oraz ochrona autorskich opisów i zdjęć produktowych.' },
-  'obsluga-prawna-e-commerce': { pillar: 'ecommerce', order: 9, icon: 'e-commerce', name: 'Obsługa prawna e-commerce', excerpt: 'Bieżący outsourcing prawny dla e-sklepów: jeden zespół od umów, regulaminów i sporów.' },
-  'monitoring-prawny-e-commerce': { pillar: 'ecommerce', order: 10, icon: 'raport', name: 'Monitoring prawny e-commerce', excerpt: 'Śledzimy zmiany przepisów na Twoich rynkach i wdrażamy je w sklepie oraz dokumentach.' },
-
-  'zalozenie-spolki-w-niemczech': { pillar: 'crossborder', order: 1, icon: 'firma', name: 'Spółka UG lub GmbH w Niemczech', excerpt: 'Notariusz, dokumenty, siedziba, konto bankowe, wpis do Handelsregister i VAT DE.' },
-  'dokumentacja-temu': { pillar: 'crossborder', order: 2, icon: 'marketplace', name: 'Dokumentacja TEMU', excerpt: 'Dokumentacja produktowa zgodna z wymogami UE, GPSR, certyfikacją CE i EPR na Temu.' },
-  'dokumentacja-emag': { pillar: 'crossborder', order: 3, icon: 'checklista', name: 'Dokumentacja eMAG', excerpt: 'Komplet dokumentów do szybkiej akceptacji konta i startu sprzedaży na eMAG.' },
-  'dokumentacja-produktowa-w-e-commerce': { pillar: 'crossborder', order: 4, icon: 'certyfikat', name: 'Dokumentacja produktowa UE', excerpt: 'Instrukcje, deklaracje CE, etykiety i adaptacja dokumentów do handlu w Unii Europejskiej.' },
-  'dystrybucja-selektywna': { pillar: 'crossborder', order: 5, icon: 'wspolpraca', name: 'Dystrybucja selektywna', excerpt: 'Budowa i legalne zarządzanie siecią sprzedaży marek premium zgodnie z VBER.' },
-  'dystrybucja-wylaczna': { pillar: 'crossborder', order: 6, icon: 'przedstawiciel', name: 'Dystrybucja wyłączna', excerpt: 'Model z jednym dystrybutorem na danym terytorium UE z pełnym zabezpieczeniem marki.' },
-  'przeciwdzialanie-nieautoryzowanej-dystrybucji': { pillar: 'crossborder', order: 7, icon: 'bezpieczenstwo', name: 'Nieautoryzowana sprzedaż', excerpt: 'Przeciwdziałanie nieautoryzowanej sprzedaży produktów w Europie i naruszeniom w kanałach dystrybucji.' },
-  'ekspansja-na-rynki-zagraniczne-w-e-commerce': { pillar: 'crossborder', order: 8, icon: 'rynki-ue', name: 'Ekspansja na rynki zagraniczne', excerpt: 'Przygotowanie sklepu i oferty do wyjścia na rynek europejski z ograniczeniem ryzyk.' },
-
-  'rejestracja-znaku-towarowego': { pillar: 'biznes', order: 1, icon: 'znak-towarowy', name: 'Rejestracja znaku towarowego', excerpt: 'Zabezpiecz nazwę, logo lub grafikę na wybranych terytoriach, zanim zrobi to ktoś inny.' },
-  'rejestracja-wzoru-przemyslowego-zadbaj-o-ochrone-unikalnego-designu': { pillar: 'biznes', order: 2, icon: 'certyfikat', name: 'Rejestracja wzoru przemysłowego', excerpt: 'Ochrona wyglądu produktu przed skopiowaniem przez nieuczciwą konkurencję (UPRP, EUIPO).' },
-  'compliance-i-obsluga-prawna': { pillar: 'biznes', order: 3, icon: 'zweryfikowane', name: 'Compliance i obsługa prawna', excerpt: 'Monitoring zmian w przepisach, aktualizacja regulaminów i ochrona przed UOKiK.' },
-  'konsultacje-prawne': { pillar: 'biznes', order: 4, icon: 'konsultacja', name: 'Konsultacje prawne', excerpt: 'Szybkie doradztwo, analiza umów i wsparcie w decyzjach zarządczych.' },
-  'windykacja-naleznosci': { pillar: 'biznes', order: 5, icon: 'oplaty', name: 'Windykacja należności B2B', excerpt: 'Odzyskiwanie należności polubownie, sądowo i egzekucyjnie.' },
-  'ksiegowosc-dla-e-commerce-rulity-finance': { pillar: 'biznes', order: 6, icon: 'kalkulator', name: 'Księgowość dla e-commerce', excerpt: 'Rozliczenia VAT, CIT estoński i integracje z marketplace – z Rulity Finance.' },
-};
-
-export type Service = {
-  slug: string;
-  title: string;
-  seoTitle: string;
-  description: string;
-  source: string;
-  image: string;
-  body: string;
-} & ServiceMeta;
-
-export const SERVICES: Service[] = (servicesRaw as Omit<Service, keyof ServiceMeta>[])
-  .filter((s) => SERVICE_META[s.slug])
-  .map((s) => ({ ...s, ...SERVICE_META[s.slug] }))
-  .sort((a, b) => a.order - b.order);
-
-export const servicesByPillar = (p: Pillar) => SERVICES.filter((s) => s.pillar === p);
-
-export type CountryPage = {
-  slug: string;
-  country: string;
-  flag: string | null;
-  mapIdx: number;
-  iso: string;
-  title: string;
-  seoTitle: string;
-  description: string;
-  source: string;
-  body: string;
-};
-
-export const EPR = eprRaw as CountryPage[];
-export const REGULAMINY = regsRaw as CountryPage[];
-
-export type Article = {
-  slug: string;
-  title: string;
-  seoTitle: string;
-  description: string;
-  published: string;
-  modified: string;
-  image: string;
-  source: string;
-  body: string;
-};
-export const ARTICLES = articlesRaw as Article[];
-
-// ---------------- referencje ----------------
-type RefRaw = { slug: string; company: string; seoTitle: string; description: string; source: string; lines: string[]; pdf: string; logo: string };
-
-export type Reference = {
-  slug: string;
-  company: string;
-  date: string;
-  facts: { label: string; value: string }[];
-  quote: string[];
-  person: string;
-  role: string;
-  pdf: string;
-  description: string;
-  source: string;
-};
-
-function parseRef(r: RefRaw): Reference {
-  const L = r.lines;
-  const start = L.indexOf('REFERENCJE I REKOMENDACJA');
-  const date = L[start + 2] ?? '';
-  const quoteIdx = L.indexOf('“');
-  const facts: { label: string; value: string }[] = [];
-  for (let i = start + 3; i + 1 < quoteIdx; i += 2) facts.push({ label: L[i], value: L[i + 1] });
-  const end = L.findIndex((x, i) => i > quoteIdx && (x === 'PDF' || x === 'SKAN'));
-  const body = L.slice(quoteIdx + 1, end > 0 ? end : undefined);
-  // Ostatnie wiersze: osoba, stanowisko, firma, adres...
-  const personIdx = body.findIndex((x, i) => i > 0 && x.length < 40 && !/[.,!]$/.test(x) && /^[A-ZŁŚŻŹĆ]/.test(x) && body[i + 1] && body[i + 1].length < 40 && i > 2);
-  const quoteLines = personIdx > 0 ? body.slice(0, personIdx) : body;
-  // scal fragmenty rozbite przez pogrubienia („Współpracujemy z” + „Rulity Consulting” + „od dłuższego…”)
-  const paras: string[] = [];
-  for (const line of quoteLines) {
-    const prev = paras[paras.length - 1];
-    if (prev !== undefined && (!/[.!?:]$/.test(prev) || /^[a-ząćęłńóśźż,!]/.test(line))) paras[paras.length - 1] = `${prev}${/^[,!.]/.test(line) ? '' : ' '}${line}`;
-    else paras.push(line);
-  }
-  return {
-    slug: r.slug,
-    company: r.company,
-    date: /\d{4}/.test(date) ? date.replace(/ r\.,?/, ',').replace(/,$/, '') : '',
-    facts,
-    quote: paras,
-    person: personIdx > 0 ? body[personIdx] : '',
-    role: personIdx > 0 ? body[personIdx + 1] : '',
-    pdf: r.pdf,
-    description: r.description,
-    source: r.source,
-  };
+function readCollection<T>(dir: string, locale: Locale): Entry<T>[] {
+  const key = `${dir}:${locale}`;
+  if (cache.has(key)) return cache.get(key) as Entry<T>[];
+  const full = path.join(ROOT, dir);
+  if (!fs.existsSync(full)) return [];
+  const out = fs
+    .readdirSync(full)
+    .filter((f) => f.endsWith(`.${locale}.md`))
+    .map((f) => {
+      const { data, content } = matter(fs.readFileSync(path.join(full, f), 'utf8'));
+      return { ...(data as T), slug: f.replace(`.${locale}.md`, ''), body: content.trim() } as Entry<T>;
+    });
+  cache.set(key, out);
+  return out;
 }
 
-export const REFERENCES: Reference[] = (refsRaw as RefRaw[]).map(parseRef);
+function readSingle<T>(file: string, locale: Locale): Entry<T> {
+  const f = path.join(ROOT, `${file}.${locale}.md`);
+  const { data, content } = matter(fs.readFileSync(f, 'utf8'));
+  return { ...(data as T), slug: path.basename(file), body: content.trim() } as Entry<T>;
+}
 
-// ---------------- klienci (logotypy z rulity.pl) ----------------
+const byOrder = <T extends { order?: number }>(a: T, b: T) => (a.order ?? 999) - (b.order ?? 999);
+const str = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''));
+
+// ---------------------------------------------------------------- ustawienia
+export type Settings = {
+  name: string; legalName: string; street: string; postal: string; city: string; krs: string; nip: string; regon: string; court: string; capital: string;
+  email: string; phones: string[];
+  contactPerson: { name: string; role: Record<Locale, string>; phones: string[]; email: string };
+  social: { label: string; href: string }[];
+  calendly: string; crmForm: string;
+};
+export function getSettings(): Settings {
+  if (!cache.has('settings')) cache.set('settings', JSON.parse(fs.readFileSync(path.join(ROOT, 'ustawienia/firma.json'), 'utf8')));
+  return cache.get('settings') as Settings;
+}
+
+// ---------------------------------------------------------------- obszary
+export type Pillar = 'ecommerce' | 'crossborder' | 'biznes';
+export type PillarData = { key: Pillar; slug: string; number: string; icon: string; order: number; name: string; short: string; lead: string; help: { title: string; items: string[] }[]; faq: { q: string; a: string }[]; source: string };
+export const getPillars = (l: Locale) => readCollection<PillarData>('obszary', l).sort(byOrder);
+export const getPillar = (l: Locale, key: Pillar) => getPillars(l).find((p) => p.key === key)!;
+
+// ---------------------------------------------------------------- usługi
+export type Service = Entry<{ title: string; name: string; excerpt: string; pillar: Pillar; icon: string; order: number; description: string; image?: string; source: string }>;
+export const getServices = (l: Locale): Service[] => readCollection<Service>('uslugi', l).sort((a, b) => a.pillar.localeCompare(b.pillar) || byOrder(a, b));
+export const servicesByPillar = (l: Locale, p: Pillar) => getServices(l).filter((s) => s.pillar === p).sort(byOrder);
+
+// ---------------------------------------------------------------- kraje
+export type CountryPage = Entry<{ country: string; title: string; description: string; flag: string | null; iso: string; mapIdx: number; source: string }>;
+export const getEpr = (l: Locale): CountryPage[] => readCollection<CountryPage>('epr', l).sort((a, b) => a.country.localeCompare(b.country, l));
+export const getRegulaminy = (l: Locale): CountryPage[] => readCollection<CountryPage>('regulaminy', l).sort((a, b) => a.country.localeCompare(b.country, l));
+
+// ---------------------------------------------------------------- artykuły
+export type Article = Entry<{ title: string; description: string; date: string; updated?: string; image?: string; source: string }>;
+export const getArticles = (l: Locale): Article[] =>
+  readCollection<Article>('wiedza', l)
+    .map((a) => ({ ...a, date: str(a.date), updated: str(a.updated) }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+// ---------------------------------------------------------------- referencje
+export type Reference = Entry<{ company: string; date: string; person: string; role: string; facts: { label: string; value: string }[]; pdf?: string; order: number; description: string; source: string }> & { quote: string[] };
+export const getReferences = (l: Locale): Reference[] =>
+  readCollection<Omit<Reference, 'quote'>>('referencje', l)
+    .map((r) => ({ ...r, date: str(r.date).replace(/ r\.,?/, ',').replace(/,$/, ''), facts: r.facts ?? [], quote: r.body.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean) }))
+    .sort(byOrder);
+
+// ---------------------------------------------------------------- partnerzy, zespół, kariera, pakiety
+export type Partner = Entry<{ name: string; category: string; description: string; logo?: string; href?: string; order: number }>;
+export const getPartners = (l: Locale): Partner[] => readCollection<Partner>('partnerzy', l).sort(byOrder);
+
+export type TeamMember = Entry<{ name: string; role: string; initials: string; photo?: string; email?: string; phone?: string; tags: string[]; example?: boolean; order: number }>;
+export const getTeam = (l: Locale): TeamMember[] => readCollection<TeamMember>('zespol', l).sort(byOrder);
+
+export type Job = Entry<{ title: string; tags: string[]; date: string; order: number }>;
+export const getJobs = (l: Locale): Job[] => readCollection<Job>('kariera', l).map((j) => ({ ...j, date: str(j.date) })).sort(byOrder);
+
+export type Package = Entry<{ id: 'start' | 'core' | 'pro'; order: number; name: string; featured?: boolean; audience: string; response: string; features: string[] }>;
+export const getPackages = (l: Locale): Package[] => readCollection<Package>('pakiety', l).sort(byOrder);
+export type Matrix = { title: string; groups: { group: string; rows: { name: string; desc: string; values: [string, string, string] }[] }[] };
+export const getMatrix = (l: Locale) => readSingle<Matrix>('strony/pakiety-tabela', l);
+
+// ---------------------------------------------------------------- strony
+export type HomeContent = ReturnType<typeof readSingle<HomeShape>>;
+type Item = { icon: string; title: string; text: string };
+type HomeShape = {
+  seoTitle: string; seoDescription: string;
+  hero: { badge: string; tagline: string; title: string; rotatorPrefix: string; markets: string[]; lead: string; cta: string; ctaSecondary: string; cards: string[] };
+  kpis: { value: number; suffix: string; label: string; desc: string; icon: string }[];
+  logosTitle: string;
+  problems: { kicker: string; title: string; lead: string; items: Item[] };
+  services: { kicker: string; title: string; lead: string };
+  map: { kicker: string; title: string; lead: string };
+  process: { kicker: string; title: string; cta: string; steps: Item[] };
+  packages: { kicker: string; title: string; lead: string };
+  testimonials: { kicker: string; title: string };
+  ecosystem: { kicker: string; title: string; lead: string; financeTitle: string; financeText: string; financeCta: string };
+  knowledge: { kicker: string; title: string };
+  faq: { kicker: string; title: string; lead: string; items: { q: string; a: string }[] };
+  finalCta: { kicker: string; title: string; text: string; cta: string };
+};
+export const getHome = (l: Locale) => readSingle<HomeShape>('strony/glowna', l);
+export const getIntro = (l: Locale, which: 'epr' | 'regulaminy') => readSingle<{ title: string }>(`strony/${which}-wstep`, l).body;
+export const getDocument = (l: Locale, which: 'polityka-prywatnosci' | 'regulamin') => readSingle<{ title: string; source: string }>(`dokumenty/${which}`, l);
+
+// ---------------------------------------------------------------- klienci i mapa
 export const CLIENT_LOGOS = [
-  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp' },
-  { name: 'SodaStream', file: 'sodastream.webp' },
-  { name: 'Wojas', file: 'wojas.webp' },
-  { name: 'Kussner', file: 'kussner.webp' },
-  { name: 'Nesstra', file: 'nesstra.webp' },
-  { name: 'Khortytsa', file: 'khortytsa.webp' },
-  { name: 'Hardy', file: 'hardy.webp' },
-  { name: 'Deltologic', file: 'deltologic.webp' },
-  { name: 'Jurga', file: 'jurga.webp' },
-  { name: 'MAX4', file: 'max4.webp' },
-  { name: 'Zakazany Długopis', file: 'zakazanydlugopis.webp' },
-  { name: 'Toys4Boys', file: 'toys4boys.webp' },
-  { name: 'Mr Cleaner', file: 'mrcleaner.webp' },
-  { name: 'Kaem', file: 'kaem.webp' },
-  { name: 'Konsmetal', file: 'konsmetal.webp' },
-  { name: 'Scley', file: 'scley.webp' },
+  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp' }, { name: 'SodaStream', file: 'sodastream.webp' }, { name: 'Wojas', file: 'wojas.webp' },
+  { name: 'Kussner', file: 'kussner.webp' }, { name: 'Nesstra', file: 'nesstra.webp' }, { name: 'Khortytsa', file: 'khortytsa.webp' },
+  { name: 'Hardy', file: 'hardy.webp' }, { name: 'Deltologic', file: 'deltologic.webp' }, { name: 'Jurga', file: 'jurga.webp' },
+  { name: 'MAX4', file: 'max4.webp' }, { name: 'Zakazany Długopis', file: 'zakazanydlugopis.webp' }, { name: 'Toys4Boys', file: 'toys4boys.webp' },
+  { name: 'Mr Cleaner', file: 'mrcleaner.webp' }, { name: 'Kaem', file: 'kaem.webp' }, { name: 'Konsmetal', file: 'konsmetal.webp' }, { name: 'Scley', file: 'scley.webp' },
 ];
 
-// ---------------- partnerzy ----------------
-export type Partner = { category: string; label: string; name: string; desc: string; logo: string; href: string };
-export const PARTNERS: Partner[] = (partnersRaw as Partner[]).map((p) =>
-  p.label === 'Allegro' ? { ...p, label: 'Marketplace', name: 'Allegro', desc: p.desc.replace(/^Allegro\s*/, '') } : p,
-);
+export type MapShape = { id: string; name: string; eu: boolean; d: string; tx: number; ty: number; cx: number; cy: number };
+export const EUROPE_MAP = mapRaw as MapShape[];
 
-// ---------------- mapa ----------------
-export type MapCountry = { id: string; name: string; eu: boolean; d: string; tx: number; ty: number; cx: number; cy: number };
-export const EUROPE_MAP = mapRaw as MapCountry[];
+/** Dane krajów dla mapy (przekazywane do komponentów klienckich). */
+export type MapCountry = { mapIdx: number; name: string; flag: string | null; epr?: string; reg?: string };
+export function getMapCountries(l: Locale, hrefEpr: (s: string) => string, hrefReg: (s: string) => string): MapCountry[] {
+  const m = new Map<number, MapCountry>();
+  getEpr(l).forEach((c) => m.set(c.mapIdx, { mapIdx: c.mapIdx, name: c.country, flag: c.flag, epr: hrefEpr(c.slug) }));
+  getRegulaminy(l).forEach((c) => m.set(c.mapIdx, { ...(m.get(c.mapIdx) ?? { mapIdx: c.mapIdx, name: c.country, flag: c.flag }), reg: hrefReg(c.slug) }));
+  return [...m.values()];
+}
 
-export const ACTIVE_EPR = new Set(EPR.map((c) => c.mapIdx));
-export const ACTIVE_REGS = new Set(REGULAMINY.map((c) => c.mapIdx));
-
-export function formatDate(iso: string) {
+export function formatDate(iso: string, l: Locale) {
   if (!iso) return '';
-  return new Date(iso).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(iso).toLocaleDateString(l === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
-
-export function readingTime(md: string) {
-  return Math.max(2, Math.round(md.split(/\s+/).length / 200));
-}
+export const readingTime = (md: string) => Math.max(2, Math.round(md.split(/\s+/).length / 200));

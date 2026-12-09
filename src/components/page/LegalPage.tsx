@@ -1,14 +1,17 @@
-import misc from '@/content/_misc_raw.json';
 import { PageHero } from './PageHero';
+import { getDocument } from '@/lib/content';
 import { renderMarkdown } from '@/lib/markdown';
+import type { Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 
-export function LegalPage({ k, title, path }: { k: 'polityka-prywatnosci' | 'regulamin'; title: string; path: string }) {
-  const body = (misc as Record<string, { body: string }>)[k].body.replace(/^## [^\n]*\n+/, '');
+export function LegalPage({ k, path, locale }: { k: 'polityka-prywatnosci' | 'regulamin'; path: string; locale: Locale }) {
+  const doc = getDocument(locale, k);
+  const t = ui(locale).section;
   return (
     <>
-      <PageHero crumbs={[{ name: title, path }]} kicker="Dokument" title={title} lead="Treść przeniesiona z rulity.pl. Przed startem nowej domeny należy zaktualizować adres serwisu i zakres przetwarzania." />
+      <PageHero locale={locale} crumbs={[{ name: doc.title, path }]} kicker={t.document} title={doc.title} lead={t.legalLead} />
       <section className="py-20">
-        <div className="prose-rulity mx-auto max-w-[860px] px-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(body) }} />
+        <div className="prose-rulity mx-auto max-w-[860px] px-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(doc.body, locale) }} />
       </section>
     </>
   );

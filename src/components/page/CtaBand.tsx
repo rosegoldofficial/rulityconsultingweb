@@ -1,2 +1,1 @@
-import { FinalCta } from '../home/Sections';
-export const CtaBand = FinalCta;
+export { FinalCta as CtaBand } from '../home/Sections';

@@ -3,42 +3,52 @@ import { PageHero } from './PageHero';
 import { ArticleBody } from './ArticleBody';
 import { CtaBand } from './CtaBand';
 import { EuropeMap } from '../home/EuropeMap';
+import { mapCountries } from '../home/Sections';
 import { Flag } from '../ui/Flag';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Stagger, StaggerItem, Reveal } from '../motion/Reveal';
 import { Icon, ArrowUpRight } from '../icons/Icon';
 import type { CountryPage } from '@/lib/content';
 import { renderMarkdown } from '@/lib/markdown';
+import { href, type Locale, type RouteKey } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 
 type Kind = 'epr' | 'regulamin';
-const CFG: Record<Kind, { base: string; hubName: string; label: string; icon: string; other: { base: string; label: string } }> = {
-  epr: { base: '/epr/', hubName: 'Rejestracja EPR', label: 'Rejestracja EPR', icon: 'recykling', other: { base: '/regulamin-sklepu/', label: 'Regulamin sklepu' } },
-  regulamin: { base: '/regulamin-sklepu/', hubName: 'Regulaminy sklepów', label: 'Regulamin sklepu', icon: 'przepisy', other: { base: '/epr/', label: 'Rejestracja EPR' } },
-};
+const ICON: Record<Kind, string> = { epr: 'recykling', regulamin: 'przepisy' };
+const ROUTE: Record<Kind, RouteKey> = { epr: 'epr', regulamin: 'terms' };
 
-export function CountryHub({ kind, items, intro, hubMd }: { kind: Kind; items: CountryPage[]; intro: { title: string; lead: string }; hubMd?: string }) {
-  const c = CFG[kind];
+function cfg(kind: Kind, locale: Locale) {
+  const t = ui(locale);
+  return kind === 'epr'
+    ? { route: ROUTE.epr, hubName: t.pages.epr.crumb, label: t.section.eprRegistration, other: { route: ROUTE.regulamin, label: t.section.storeTerms } }
+    : { route: ROUTE.regulamin, hubName: t.pages.terms.crumb, label: t.section.storeTerms, other: { route: ROUTE.epr, label: t.section.eprRegistration } };
+}
+
+export function CountryHub({ kind, items, intro, hubMd, locale }: { kind: Kind; items: CountryPage[]; intro: { title: string; lead: string }; hubMd?: string; locale: Locale }) {
+  const c = cfg(kind, locale);
+  const t = ui(locale);
   return (
     <>
       <PageHero
-        crumbs={[{ name: c.hubName, path: c.base }]}
+        locale={locale}
+        crumbs={[{ name: c.hubName, path: href(locale, c.route) }]}
         kicker={
           <>
-            <Icon name={c.icon} size={20} className="text-white" fill="rgb(147 185 245 / 0.5)" /> {items.length} rynków
+            <Icon name={ICON[kind]} size={20} className="text-white" fill="rgb(147 185 245 / 0.5)" /> {items.length} {t.section.markets}
           </>
         }
         title={intro.title}
         lead={intro.lead}
         size="lg"
-        aside={<EuropeMap variant="dark" autoplay className="hidden aspect-[10/9] w-full lg:block" />}
+        aside={<EuropeMap countries={mapCountries(locale)} variant="dark" autoplay className="hidden aspect-[10/9] w-full lg:block" />}
       />
       <section className="py-24" data-section="country_grid">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker="Wybierz kraj" title="Przewodniki krajowe" lead="Każdy przewodnik opisuje lokalne przepisy, instytucje, obowiązki i to, jak możemy pomóc." />
+          <SectionHeading number="01" kicker={t.pages.countryGrid.kicker} title={t.pages.countryGrid.title} lead={t.pages.countryGrid.lead} />
           <Stagger className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {items.map((it) => (
               <StaggerItem key={it.slug}>
-                <Link href={`${c.base}${it.slug}/`} className="spotlight group flex h-full flex-col rounded-[20px] border border-ice bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
+                <Link href={href(locale, c.route, it.slug)} className="spotlight group flex h-full flex-col rounded-[20px] border border-ice bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                   <div className="flex items-center justify-between">
                     <Flag code={it.flag} size={40} alt={it.country} />
                     <ArrowUpRight size={16} className="text-ink/30 transition-all group-hover:rotate-45 group-hover:text-blue" />
@@ -55,26 +65,28 @@ export function CountryHub({ kind, items, intro, hubMd }: { kind: Kind; items: C
         <section className="bg-paper-gradient py-24" data-section="country_hub_text">
           <div className="mx-auto max-w-[860px] px-6">
             <Reveal>
-              <div className="prose-rulity" dangerouslySetInnerHTML={{ __html: renderMarkdown(hubMd) }} />
+              <div className="prose-rulity" dangerouslySetInnerHTML={{ __html: renderMarkdown(hubMd, locale) }} />
             </Reveal>
           </div>
         </section>
       )}
-      <CtaBand />
+      <CtaBand locale={locale} />
     </>
   );
 }
 
-export function CountryDetail({ kind, item, all, otherExists }: { kind: Kind; item: CountryPage; all: CountryPage[]; otherExists: boolean }) {
-  const c = CFG[kind];
+export function CountryDetail({ kind, item, all, otherExists, locale }: { kind: Kind; item: CountryPage; all: CountryPage[]; otherExists: boolean; locale: Locale }) {
+  const c = cfg(kind, locale);
+  const t = ui(locale).section;
   const idx = all.findIndex((x) => x.slug === item.slug);
   const neighbours = [all[(idx - 1 + all.length) % all.length], all[(idx + 1) % all.length]];
   return (
     <>
       <PageHero
+        locale={locale}
         crumbs={[
-          { name: c.hubName, path: c.base },
-          { name: item.country, path: `${c.base}${item.slug}/` },
+          { name: c.hubName, path: href(locale, c.route) },
+          { name: item.country, path: href(locale, c.route, item.slug) },
         ]}
         kicker={
           <>
@@ -85,26 +97,27 @@ export function CountryDetail({ kind, item, all, otherExists }: { kind: Kind; it
         lead={item.description}
         aside={
           <div className="relative hidden lg:block">
-            <EuropeMap variant="dark" focus={item.mapIdx} interactive={false} className="aspect-[10/9] w-full" />
+            <EuropeMap countries={mapCountries(locale)} variant="dark" focus={item.mapIdx} interactive={false} className="aspect-[10/9] w-full" />
           </div>
         }
       >
         {otherExists && (
-          <Link href={`${c.other.base}${item.slug}/`} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-white/60">
+          <Link href={href(locale, c.other.route, item.slug)} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-white/60">
             {c.other.label}: {item.country} <ArrowUpRight size={16} />
           </Link>
         )}
       </PageHero>
       <ArticleBody
+        locale={locale}
         md={item.body}
         topic={`${c.label} – ${item.country}`}
         after={
           <div className="mt-20 grid gap-3 border-t border-ice pt-10 sm:grid-cols-2" data-section="country_nav">
             {neighbours.map((n, i) => (
-              <Link key={n.slug} href={`${c.base}${n.slug}/`} className={`group flex items-center gap-4 rounded-2xl border border-ice p-5 hover:border-blue/40 ${i === 1 ? 'sm:flex-row-reverse sm:text-right' : ''}`}>
+              <Link key={n.slug} href={href(locale, c.route, n.slug)} className={`group flex items-center gap-4 rounded-2xl border border-ice p-5 hover:border-blue/40 ${i === 1 ? 'sm:flex-row-reverse sm:text-right' : ''}`}>
                 <Flag code={n.flag} size={36} />
                 <span>
-                  <span className="block text-xs text-muted">{i === 0 ? 'Poprzedni kraj' : 'Następny kraj'}</span>
+                  <span className="block text-xs text-muted">{i === 0 ? t.prevCountry : t.nextCountry}</span>
                   <span className="font-semibold text-ink">{n.country}</span>
                 </span>
               </Link>
@@ -112,7 +125,7 @@ export function CountryDetail({ kind, item, all, otherExists }: { kind: Kind; it
           </div>
         }
       />
-      <CtaBand />
+      <CtaBand locale={locale} />
     </>
   );
 }

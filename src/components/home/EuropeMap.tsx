@@ -2,7 +2,13 @@
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
-import { EUROPE_MAP, EPR, REGULAMINY } from '@/lib/content';
+import mapRaw from '@/data/europe-map.json';
+import { useLocale } from '@/i18n/useLocale';
+import { ui } from '@/i18n/ui';
+
+type MapShape = { id: string; name: string; eu: boolean; d: string; tx: number; ty: number; cx: number; cy: number };
+const EUROPE_MAP = mapRaw as MapShape[];
+export type MapCountry = { mapIdx: number; name: string; flag: string | null; epr?: string; reg?: string };
 import { Flag } from '../ui/Flag';
 import { track } from '@/lib/tracking';
 
@@ -18,12 +24,12 @@ const PALETTE: Record<Variant, { other: string; eu: string; active: string; hove
  * Kraje z rejestracją EPR są podświetlone; najechanie pokazuje kartę z linkami.
  * Tryb „autoplay” podświetla kolejne kraje (hero).
  */
-export function EuropeMap({ variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, className = '' }: { variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; className?: string }) {
+export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; className?: string }) {
+  const t = ui(useLocale()).section;
   const c = PALETTE[variant];
   const reduce = useReducedMotion();
-  const eprByIdx = useMemo(() => new Map(EPR.map((e) => [e.mapIdx, e])), []);
-  const regByIdx = useMemo(() => new Map(REGULAMINY.map((e) => [e.mapIdx, e])), []);
-  const activeIdx = useMemo(() => [...new Set([...eprByIdx.keys(), ...regByIdx.keys()])], [eprByIdx, regByIdx]);
+  const byIdx = useMemo(() => new Map(countries.map((c) => [c.mapIdx, c])), [countries]);
+  const activeIdx = useMemo(() => [...byIdx.keys()], [byIdx]);
   const [hover, setHover] = useState<number | null>(null);
   const [auto, setAuto] = useState<number | null>(fixedFocus ?? null);
 
@@ -41,12 +47,13 @@ export function EuropeMap({ variant = 'dark', autoplay = false, interactive = tr
 
   const focus = hover ?? auto;
   const focusData = focus !== null ? EUROPE_MAP[focus] : null;
-  const epr = focus !== null ? eprByIdx.get(focus) : undefined;
-  const reg = focus !== null ? regByIdx.get(focus) : undefined;
+  const cur = focus !== null ? byIdx.get(focus) : undefined;
+  const epr = cur?.epr;
+  const reg = cur?.reg;
 
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox="60 100 1000 900" className="h-full w-full" role="img" aria-label="Mapa Europy – kraje, w których prowadzimy rejestracje EPR i przygotowujemy regulaminy sklepów">
+      <svg viewBox="60 100 1000 900" className="h-full w-full" role="img" aria-label={t.mapAria}>
         <defs>
           <radialGradient id={`glow-${variant}`}>
             <stop offset="0%" stopColor={c.dot} stopOpacity="0.55" />
@@ -71,9 +78,9 @@ export function EuropeMap({ variant = 'dark', autoplay = false, interactive = tr
               style={{ cursor: interactive && isActive ? 'pointer' : 'default' }}
               onMouseEnter={() => interactive && isActive && setHover(i)}
               onMouseLeave={() => interactive && setHover(null)}
-              onClick={() => interactive && isActive && track('map_country_click', { country: m.name })}
+              onClick={() => interactive && isActive && track('map_country_click', { country: byIdx.get(i)?.name ?? m.name })}
             >
-              <title>{m.name}</title>
+              <title>{byIdx.get(i)?.name ?? m.name}</title>
             </motion.path>
           );
         })}
@@ -111,18 +118,18 @@ export function EuropeMap({ variant = 'dark', autoplay = false, interactive = tr
             onMouseLeave={() => setHover(null)}
           >
             <div className="flex items-center gap-2.5">
-              <Flag code={(epr ?? reg)?.flag} size={26} />
-              <p className="font-semibold">{focusData.name}</p>
+              <Flag code={cur?.flag} size={26} />
+              <p className="font-semibold">{cur?.name ?? focusData.name}</p>
             </div>
             <div className="mt-3 space-y-1.5 text-sm">
               {epr && (
-                <Link href={`/epr/${epr.slug}/`} className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 ${variant === 'dark' ? 'bg-white/5 hover:bg-white/10' : 'bg-paper hover:bg-ice'}`}>
-                  Rejestracja EPR <span aria-hidden>→</span>
+                <Link href={epr} className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 ${variant === 'dark' ? 'bg-white/5 hover:bg-white/10' : 'bg-paper hover:bg-ice'}`}>
+                  {t.eprRegistration} <span aria-hidden>→</span>
                 </Link>
               )}
               {reg && (
-                <Link href={`/regulamin-sklepu/${reg.slug}/`} className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 ${variant === 'dark' ? 'bg-white/5 hover:bg-white/10' : 'bg-paper hover:bg-ice'}`}>
-                  Regulamin sklepu <span aria-hidden>→</span>
+                <Link href={reg} className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 ${variant === 'dark' ? 'bg-white/5 hover:bg-white/10' : 'bg-paper hover:bg-ice'}`}>
+                  {t.storeTerms} <span aria-hidden>→</span>
                 </Link>
               )}
             </div>

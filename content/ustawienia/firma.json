@@ -1,0 +1,42 @@
+{
+  "name": "Rulity Consulting",
+  "legalName": "Rulity Consulting sp. z o.o.",
+  "street": "ul. Chełmońskiego 22/1",
+  "postal": "60-756",
+  "city": "Poznań",
+  "krs": "0000893846",
+  "nip": "7812019625",
+  "regon": "388644521",
+  "court": "Sąd Rejonowy Poznań-Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS",
+  "capital": "5 000 zł",
+  "email": "biuro@rulity.pl",
+  "phones": [
+    "+48 573 569 071",
+    "+48 573 568 221",
+    "+48 609 555 023"
+  ],
+  "contactPerson": {
+    "name": "Michał Foryś",
+    "role": {
+      "pl": "Dyrektor Działu Rozwoju",
+      "en": "Head of Business Development"
+    },
+    "phones": [
+      "+48 573 569 071",
+      "+48 609 555 023"
+    ],
+    "email": "m.forys@rulity.pl"
+  },
+  "social": [
+    {
+      "label": "LinkedIn",
+      "href": "https://pl.linkedin.com/company/rulity-consulting"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/p/Rulity-Consulting-100064927627421/?locale=pl_PL"
+    }
+  ],
+  "calendly": "https://calendly.com/d/d3sf-pzw-vzc/konsultacja-brand-protection",
+  "crmForm": "https://rulity-crm.vercel.app/w.html?f=www-form"
+}

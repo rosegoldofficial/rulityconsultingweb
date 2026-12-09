@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   basePath: basePath || undefined,
   images: { unoptimized: true },
   reactStrictMode: true,
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

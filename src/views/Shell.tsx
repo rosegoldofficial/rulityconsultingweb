@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from 'next';
+import '@/app/globals.css';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
+import { CookieBanner } from '@/components/consent/CookieBanner';
+import { Tracker } from '@/components/consent/Tracker';
+import { consentHeadScript } from '@/components/consent/headScript';
+import { getPillars } from '@/lib/content';
+import { jsonLd, orgLd } from '@/lib/seo';
+import { BASE_PATH, INDEXABLE, SITE_URL } from '@/lib/site';
+import { TRACKING } from '@/lib/tracking';
+import { HTML_LANG, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
+
+export function shellMetadata(locale: Locale): Metadata {
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: locale === 'pl' ? 'Rulity Consulting – kancelaria prawna dla e-commerce' : 'Rulity Consulting – law firm for e-commerce', template: '%s | Rulity Consulting' },
+    applicationName: 'Rulity Consulting',
+    icons: { icon: `${BASE_PATH}/brand/sygnet.svg` },
+    robots: INDEXABLE ? undefined : { index: false, follow: false },
+    formatDetection: { telephone: false },
+  };
+}
+
+export const shellViewport: Viewport = { themeColor: '#1a3c58', width: 'device-width', initialScale: 1 };
+
+/** Wspólny szkielet strony (html, nagłówek, stopka, zgody, pomiar) dla obu języków. */
+export function Shell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  const pillars = getPillars(locale).map((p) => ({ key: p.key, name: p.name, slug: p.slug, icon: p.icon }));
+  return (
+    <html lang={HTML_LANG[locale]}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: consentHeadScript() }} />
+        <link rel="preload" href={`${BASE_PATH}/brand/logo-white.svg`} as="image" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(orgLd(locale))} />
+      </head>
+      <body className="min-h-screen bg-white">
+        {TRACKING.gtm && (
+          <noscript>
+            <iframe src={`https://www.googletagmanager.com/ns.html?id=${TRACKING.gtm}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} title="gtm" />
+          </noscript>
+        )}
+        <a href="#tresc" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+          {ui(locale).skip}
+        </a>
+        <ScrollProgress />
+        <SmoothScroll />
+        <Header locale={locale} pillars={pillars} />
+        <main id="tresc">{children}</main>
+        <Footer locale={locale} />
+        <CookieBanner />
+        <Tracker />
+      </body>
+    </html>
+  );
+}

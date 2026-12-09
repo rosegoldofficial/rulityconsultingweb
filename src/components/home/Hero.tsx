@@ -4,25 +4,22 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useEffect, useRef, useState } from 'react';
 import { SplitWords } from '../motion/SplitWords';
 import { Magnetic } from '../motion/Magnetic';
-import { EuropeMap } from './EuropeMap';
+import { EuropeMap, type MapCountry } from './EuropeMap';
+import { Rich } from '../ui/Rich';
+import type { Locale } from '@/i18n/config';
+import { href } from '@/i18n/config';
 import { Flag } from '../ui/Flag';
 import { Icon, Arrow } from '../icons/Icon';
 import { Sygnet } from '../ui/Logo';
 
-const MARKETS = [
-  { loc: 'w Niemczech', flag: 'niemcy' },
-  { loc: 'we Francji', flag: 'francja' },
-  { loc: 'we Włoszech', flag: 'wlochy' },
-  { loc: 'w Hiszpanii', flag: 'hiszpania' },
-  { loc: 'w Holandii', flag: 'holandia' },
-  { loc: 'w Polsce', flag: 'polska' },
-  { loc: 'w Czechach', flag: 'czechy' },
-  { loc: 'w Austrii', flag: 'austria' },
-  { loc: 'w Szwecji', flag: 'szwecja' },
-  { loc: 'w Rumunii', flag: 'rumunia' },
-];
+export type HeroData = { badge: string; tagline: string; title: string; rotatorPrefix: string; markets: string[]; lead: string; cta: string; ctaSecondary: string; cards: string[] };
 
-export function Hero() {
+export function Hero({ data, countries, locale }: { data: HeroData; countries: MapCountry[]; locale: Locale }) {
+  const MARKETS = data.markets.map((m) => {
+    const [loc, flag] = m.split('|');
+    return { loc, flag };
+  });
+  const cards = data.cards.map((c) => c.split('|'));
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -35,7 +32,7 @@ export function Hero() {
     if (reduce) return;
     const t = setInterval(() => setI((v) => (v + 1) % MARKETS.length), 2200);
     return () => clearInterval(t);
-  }, [reduce]);
+  }, [reduce, MARKETS.length]);
 
   return (
     <section ref={ref} data-section="hero" className="bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
@@ -51,13 +48,13 @@ export function Hero() {
         <motion.div style={{ y: textY }}>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
-              <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">Nowa odsłona</span>
-              Kancelaria prawna dla e-commerce · Poznań
+              <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">{data.badge}</span>
+              {data.tagline}
             </span>
           </motion.div>
 
-          <h1 className="display mt-8 text-[clamp(2.6rem,4.9vw,4.5rem)] leading-[1.02]">
-            <SplitWords text={'Prawo e-commerce,\nktóre *otwiera rynki.*'} accentClass="text-kicker italic" delay={0.15} />
+          <h1 className="display mt-8 text-[clamp(2.5rem,4.4vw,4.15rem)] leading-[1.03]">
+            <SplitWords text={data.title} accentClass="text-kicker italic" delay={0.15} />
           </h1>
 
           <motion.div
@@ -66,7 +63,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-ice md:text-xl"
           >
-            <span>EPR, regulamin i ochrona marki</span>
+            <span>{data.rotatorPrefix}</span>
             <span className="relative inline-flex h-10 min-w-[220px] items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] pl-1.5 pr-4 backdrop-blur" aria-live="polite">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -90,7 +87,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice/90 md:text-lg"
           >
-            Obsługujemy sklepy internetowe i sprzedawców na marketplace. Rejestrujemy EPR w <strong className="font-semibold text-white">27 krajach UE</strong>, przygotowujemy regulaminy na <strong className="font-semibold text-white">30 rynków</strong> i chronimy marki na Amazonie, Allegro, Kauflandzie i eMAG.
+            <Rich text={data.lead} strong="font-semibold text-white" />
           </motion.p>
 
           <motion.div
@@ -100,8 +97,8 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <Magnetic>
-              <Link href="/kontakt/" data-track="hero_consultation" className="group inline-flex items-center gap-3 rounded-full bg-blue py-2 pl-6 pr-2 font-semibold text-white shadow-[0_18px_50px_-15px_rgb(37_99_235/0.9)] transition-colors hover:bg-blue-600">
-                Umów bezpłatną konsultację
+              <Link href={href(locale, 'contact')} data-track="hero_consultation" className="group inline-flex items-center gap-3 rounded-full bg-blue py-2 pl-6 pr-2 font-semibold text-white shadow-[0_18px_50px_-15px_rgb(37_99_235/0.9)] transition-colors hover:bg-blue-600">
+                {data.cta}
                 <span className="grid size-10 place-items-center rounded-full bg-white text-blue transition-transform duration-500 group-hover:rotate-[-45deg]">
                   <Arrow size={18} />
                 </span>
@@ -109,14 +106,14 @@ export function Hero() {
             </Magnetic>
             <a href="#mapa" data-track="hero_map" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3.5 font-semibold text-white transition-colors hover:border-white/60">
               <Icon name="rynki-ue" size={20} fill="rgb(147 185 245 / 0.45)" />
-              Sprawdź swój rynek
+              {data.ctaSecondary}
             </a>
           </motion.div>
         </motion.div>
 
         <motion.div style={{ y: mapY }} className="relative">
           <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}>
-            <EuropeMap variant="dark" autoplay className="aspect-[10/9] w-full" />
+            <EuropeMap countries={countries} variant="dark" autoplay className="aspect-[10/9] w-full" />
           </motion.div>
 
           {/* pływające karty */}
@@ -126,8 +123,8 @@ export function Hero() {
                 <Icon name="recykling" size={22} className="text-white" fill="rgb(147 185 245 / 0.5)" />
               </span>
               <div>
-                <p className="text-xs text-ice">Rejestracje EPR</p>
-                <p className="font-semibold">27 krajów UE</p>
+                <p className="text-xs text-ice">{cards[0]?.[0]}</p>
+                <p className="font-semibold">{cards[0]?.[1]}</p>
               </div>
             </div>
           </FloatCard>
@@ -137,14 +134,14 @@ export function Hero() {
                 <Icon name="termin" size={22} className="text-white" fill="rgb(255 255 255 / 0.35)" />
               </span>
               <div>
-                <p className="text-xs text-ice">Odpowiedź merytoryczna</p>
-                <p className="font-semibold">do 24 h w pakiecie PRO</p>
+                <p className="text-xs text-ice">{cards[1]?.[0]}</p>
+                <p className="font-semibold">{cards[1]?.[1]}</p>
               </div>
             </div>
           </FloatCard>
           <FloatCard className="-bottom-6 left-[8%] hidden max-w-[300px] md:block" delay={1.7} float={8}>
-            <p className="text-sm leading-snug text-white/90">„Działania kancelarii przyczyniły się do ograniczenia skali naruszeń.”</p>
-            <p className="mt-2 text-xs text-kicker">Referencja · KKS Lech Poznań S.A.</p>
+            <p className="text-sm leading-snug text-white/90">{cards[2]?.[0]}</p>
+            <p className="mt-2 text-xs text-kicker">{cards[2]?.[1]}</p>
           </FloatCard>
         </motion.div>
       </div>

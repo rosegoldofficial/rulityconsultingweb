@@ -4,11 +4,14 @@ import { Sygnet } from '../ui/Logo';
 import { Reveal } from '../motion/Reveal';
 import { SplitWords } from '../motion/SplitWords';
 import { breadcrumbLd, jsonLd } from '@/lib/seo';
+import { href, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 
 export type Crumb = { name: string; path: string };
 
 /** Granatowy panel nagłówka podstrony (MODERN) z okruszkami i szeryfowym tytułem (OFFICIAL). */
 export function PageHero({
+  locale,
   crumbs,
   kicker,
   title,
@@ -17,6 +20,7 @@ export function PageHero({
   aside,
   size = 'md',
 }: {
+  locale: Locale;
   crumbs: Crumb[];
   kicker?: ReactNode;
   title: string;
@@ -25,7 +29,8 @@ export function PageHero({
   aside?: ReactNode;
   size?: 'md' | 'lg';
 }) {
-  const all = [{ name: 'Strona główna', path: '/' }, ...crumbs];
+  const t = ui(locale);
+  const all = [{ name: t.home, path: href(locale, 'home') }, ...crumbs];
   return (
     <section data-section="page_hero" className={`bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pt-36 text-white md:rounded-b-[56px] ${size === 'lg' ? 'pb-36 lg:pb-44' : 'pb-20 lg:pb-28'}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(all))} />
@@ -35,7 +40,7 @@ export function PageHero({
       <div className={`relative mx-auto grid max-w-[1320px] gap-12 px-6 lg:px-10 ${aside ? 'lg:grid-cols-[1.4fr_1fr] lg:items-end' : ''}`}>
         <div>
           <Reveal>
-            <nav aria-label="Okruszki" className="flex flex-wrap items-center gap-2 text-sm text-ice/80">
+            <nav aria-label={t.section.breadcrumbs} className="flex flex-wrap items-center gap-2 text-sm text-ice/80">
               {all.map((c, i) => (
                 <span key={c.path} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden className="text-white/30">/</span>}

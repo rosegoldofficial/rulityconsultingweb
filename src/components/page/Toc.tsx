@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-export function Toc({ items }: { items: { id: string; text: string }[] }) {
+export function Toc({ items, label }: { items: { id: string; text: string }[]; label: string }) {
   const [active, setActive] = useState(items[0]?.id);
   useEffect(() => {
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
@@ -16,8 +16,8 @@ export function Toc({ items }: { items: { id: string; text: string }[] }) {
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav aria-label="Spis treści">
-      <p className="kicker text-muted">Spis treści</p>
+    <nav aria-label={label}>
+      <p className="kicker text-muted">{label}</p>
       <ol className="mt-5 space-y-1 border-l border-ice">
         {items.map((it, i) => (
           <li key={it.id}>

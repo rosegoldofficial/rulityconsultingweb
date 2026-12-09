@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { Reference } from '@/lib/content';
+import { href, type Locale } from '@/i18n/config';
+import { ui } from '@/i18n/ui';
 import { Arrow } from '../icons/Icon';
 
 /** Karuzela rekomendacji: duży cytat szeryfowy (OFFICIAL) na jasnym tle, automatyczne przełączanie. */
-export function Testimonials({ items }: { items: Reference[] }) {
+export function Testimonials({ items, locale }: { items: Reference[]; locale: Locale }) {
+  const t = ui(locale).section;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const r = items[i];
@@ -35,8 +38,8 @@ export function Testimonials({ items }: { items: Reference[] }) {
                   {r.company}
                 </span>
               </span>
-              <Link href={`/klienci/${r.slug}/`} className="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-blue">
-                Pełna referencja <Arrow size={14} />
+              <Link href={href(locale, 'clients', r.slug)} className="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-blue">
+                {t.fullReference} <Arrow size={14} />
               </Link>
             </figcaption>
           </motion.figure>

@@ -1,0 +1,474 @@
+# Panel treści rulityconsulting.pl – Sveltia CMS (zgodny z Decap/Netlify CMS)
+# Instrukcja: docs/CMS.md
+#
+# Każdy zapis w panelu = commit w repozytorium = automatyczna publikacja strony (ok. 2–3 min).
+
+backend:
+  name: github
+  repo: rosegoldofficial/rulityconsultingweb
+  branch: claude/great-shannon-p84knp
+  # Logowanie tokenem GitHub (Personal access token). Po skonfigurowaniu OAuth można dodać base_url.
+  auth_methods: [token, oauth]
+  commit_messages:
+    create: 'CMS: nowy wpis {{collection}} „{{slug}}”'
+    update: 'CMS: zmiana {{collection}} „{{slug}}”'
+    delete: 'CMS: usunięcie {{collection}} „{{slug}}”'
+    uploadMedia: 'CMS: nowy plik {{path}}'
+    deleteMedia: 'CMS: usunięcie pliku {{path}}'
+
+site_url: https://rosegoldofficial.github.io/rulityconsultingweb
+display_url: https://rosegoldofficial.github.io/rulityconsultingweb
+logo_url: ../brand/sygnet.svg
+locale: pl
+
+media_folder: public/media
+public_folder: /media
+
+i18n:
+  structure: multiple_files
+  locales: [pl, en]
+  default_locale: pl
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ------------------------------------------------------------------ STRONY
+  - name: strony
+    label: Strony
+    icon: web
+    i18n: true
+    files:
+      - name: glowna
+        label: Strona główna
+        file: content/strony/glowna.{{locale}}.md
+        i18n: true
+        preview_path: /
+        fields:
+          - { name: seoTitle, label: Tytuł w Google, widget: string, i18n: true }
+          - { name: seoDescription, label: Opis w Google, widget: text, i18n: true }
+          - name: hero
+            label: Hero (pierwszy ekran)
+            widget: object
+            i18n: true
+            fields:
+              - { name: badge, label: Plakietka, widget: string, i18n: true }
+              - { name: tagline, label: Podpis obok plakietki, widget: string, i18n: true }
+              - { name: title, label: 'Tytuł (*tekst* = kursywa w kolorze, nowa linia = złamanie)', widget: text, i18n: true }
+              - { name: rotatorPrefix, label: Tekst przed rotatorem krajów, widget: string, i18n: true }
+              - { name: markets, label: 'Rotator krajów („tekst|flaga”, np. w Niemczech|niemcy)', widget: list, i18n: true }
+              - { name: lead, label: 'Opis (**tekst** = pogrubienie)', widget: text, i18n: true }
+              - { name: cta, label: Przycisk główny, widget: string, i18n: true }
+              - { name: ctaSecondary, label: Przycisk drugi, widget: string, i18n: true }
+              - { name: cards, label: 'Pływające karty („góra|dół”)', widget: list, i18n: true }
+          - name: kpis
+            label: Liczby pod hero
+            widget: list
+            i18n: true
+            fields:
+              - { name: value, label: Liczba, widget: number, i18n: duplicate }
+              - { name: suffix, label: Dopisek (np. „ h”), widget: string, required: false, i18n: duplicate }
+              - { name: label, label: Etykieta, widget: string, i18n: true }
+              - { name: desc, label: Opis, widget: string, i18n: true }
+              - { name: icon, label: Ikona, widget: string, i18n: duplicate }
+          - { name: logosTitle, label: Nagłówek nad logotypami klientów, widget: string, i18n: true }
+          - name: problems
+            label: Sekcja „Brzmi znajomo?”
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: lead, label: Opis, widget: text, i18n: true }
+              - name: items
+                label: Karty
+                widget: list
+                i18n: true
+                fields:
+                  - { name: icon, label: Ikona, widget: string, i18n: duplicate }
+                  - { name: title, label: Tytuł, widget: string, i18n: true }
+                  - { name: text, label: Tekst, widget: text, i18n: true }
+          - { name: services, label: Sekcja „Usługi”, widget: object, i18n: true, fields: [{ name: kicker, label: Nadtytuł, widget: string, i18n: true }, { name: title, label: Tytuł, widget: string, i18n: true }, { name: lead, label: Opis, widget: text, i18n: true }] }
+          - { name: map, label: Sekcja „Mapa”, widget: object, i18n: true, fields: [{ name: kicker, label: Nadtytuł, widget: string, i18n: true }, { name: title, label: Tytuł, widget: string, i18n: true }, { name: lead, label: Opis, widget: text, i18n: true }] }
+          - name: process
+            label: Sekcja „Jak pracujemy”
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: cta, label: Przycisk, widget: string, i18n: true }
+              - { name: steps, label: Kroki, widget: list, i18n: true, fields: [{ name: icon, label: Ikona, widget: string, i18n: duplicate }, { name: title, label: Tytuł, widget: string, i18n: true }, { name: text, label: Tekst, widget: text, i18n: true }] }
+          - { name: packages, label: Sekcja „Pakiety”, widget: object, i18n: true, fields: [{ name: kicker, label: Nadtytuł, widget: string, i18n: true }, { name: title, label: Tytuł, widget: string, i18n: true }, { name: lead, label: Opis, widget: text, i18n: true }] }
+          - { name: testimonials, label: Sekcja „Rekomendacje”, widget: object, i18n: true, fields: [{ name: kicker, label: Nadtytuł, widget: string, i18n: true }, { name: title, label: Tytuł, widget: string, i18n: true }] }
+          - name: ecosystem
+            label: Sekcja „Ekosystem”
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: lead, label: Opis, widget: text, i18n: true }
+              - { name: financeTitle, label: Rulity Finance – tytuł, widget: string, i18n: true }
+              - { name: financeText, label: Rulity Finance – tekst, widget: text, i18n: true }
+              - { name: financeCta, label: Rulity Finance – przycisk, widget: string, i18n: true }
+          - { name: knowledge, label: Sekcja „Wiedza”, widget: object, i18n: true, fields: [{ name: kicker, label: Nadtytuł, widget: string, i18n: true }, { name: title, label: Tytuł, widget: string, i18n: true }] }
+          - name: faq
+            label: FAQ
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: lead, label: Opis, widget: text, i18n: true }
+              - { name: items, label: Pytania, widget: list, i18n: true, fields: [{ name: q, label: Pytanie, widget: string, i18n: true }, { name: a, label: Odpowiedź, widget: text, i18n: true }] }
+          - name: finalCta
+            label: Zaproszenie na końcu strony
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: text, label: Tekst, widget: text, i18n: true }
+              - { name: cta, label: Przycisk, widget: string, i18n: true }
+      - name: pakiety-tabela
+        label: Pakiety – tabela porównania
+        file: content/strony/pakiety-tabela.{{locale}}.md
+        i18n: true
+        preview_path: /oferta/
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - name: groups
+            label: Grupy
+            widget: list
+            i18n: true
+            fields:
+              - { name: group, label: Nazwa grupy, widget: string, i18n: true }
+              - name: rows
+                label: Wiersze
+                widget: list
+                i18n: true
+                fields:
+                  - { name: name, label: Usługa, widget: string, i18n: true }
+                  - { name: desc, label: Opis, widget: text, i18n: true }
+                  - { name: values, label: 'Wartości (Start, Core, Pro – „W cenie”/„Included” = ikona)', widget: list, i18n: true }
+      - name: epr-wstep
+        label: EPR – tekst pod listą krajów
+        file: content/strony/epr-wstep.{{locale}}.md
+        i18n: true
+        preview_path: /epr/
+        fields:
+          - { name: title, label: Nazwa robocza, widget: string, i18n: duplicate }
+          - { name: body, label: Treść, widget: markdown, i18n: true }
+      - name: regulaminy-wstep
+        label: Regulaminy – tekst pod listą krajów
+        file: content/strony/regulaminy-wstep.{{locale}}.md
+        i18n: true
+        preview_path: /regulamin-sklepu/
+        fields:
+          - { name: title, label: Nazwa robocza, widget: string, i18n: duplicate }
+          - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  # ------------------------------------------------------------------ USŁUGI
+  - name: obszary
+    label: Obszary usług
+    label_singular: Obszar
+    icon: category
+    folder: content/obszary
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: false
+    delete: false
+    identifier_field: name
+    summary: '{{number}} · {{name}}'
+    sortable_fields: [order, name]
+    preview_path: /oferta/{{fields.slug}}/
+    fields:
+      - { name: key, label: Klucz (nie zmieniać), widget: hidden, i18n: duplicate }
+      - { name: slug, label: Adres (nie zmieniać), widget: string, i18n: duplicate }
+      - { name: number, label: Numer, widget: string, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - { name: icon, label: Ikona, widget: string, i18n: duplicate }
+      - { name: name, label: Nazwa, widget: string, i18n: true }
+      - { name: short, label: Nazwa krótka, widget: string, i18n: true }
+      - { name: lead, label: Opis, widget: text, i18n: true }
+      - { name: help, label: W czym pomagamy, widget: list, i18n: true, fields: [{ name: title, label: Tytuł bloku, widget: string, i18n: true }, { name: items, label: Punkty, widget: list, i18n: true }] }
+      - { name: faq, label: FAQ, widget: list, i18n: true, fields: [{ name: q, label: Pytanie, widget: string, i18n: true }, { name: a, label: Odpowiedź, widget: text, i18n: true }] }
+      - { name: source, label: Źródło na rulity.pl, widget: string, required: false, i18n: duplicate }
+
+  - name: uslugi
+    label: Usługi
+    label_singular: Usługa
+    icon: work
+    folder: content/uslugi
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{name}} ({{pillar}})'
+    sortable_fields: [name, pillar, order]
+    view_groups: [{ label: Obszar, field: pillar }]
+    preview_path: /uslugi/{{slug}}/
+    fields:
+      - { name: name, label: Nazwa (karty i menu), widget: string, i18n: true }
+      - { name: title, label: Tytuł strony (H1), widget: string, i18n: true }
+      - { name: excerpt, label: Krótki opis (karta), widget: text, i18n: true }
+      - { name: pillar, label: Obszar, widget: select, options: [{ label: Obsługa prawna e-commerce, value: ecommerce }, { label: Doradztwo cross-border, value: crossborder }, { label: Obsługa biznesu, value: biznes }], i18n: duplicate }
+      - { name: order, label: Kolejność w obszarze, widget: number, i18n: duplicate }
+      - { name: icon, label: 'Ikona (nazwa z zestawu Rulity, np. marketplace, recykling, podpis)', widget: string, i18n: duplicate }
+      - { name: description, label: Opis w Google, widget: text, i18n: true }
+      - { name: image, label: Zdjęcie, widget: image, required: false, i18n: duplicate }
+      - { name: source, label: 'Oryginał na rulity.pl (canonical – usuń po przepisaniu tekstu)', widget: string, required: false, i18n: true }
+      - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  - name: epr
+    label: EPR – kraje
+    label_singular: Kraj (EPR)
+    icon: recycling
+    folder: content/epr
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: country
+    slug: '{{country}}'
+    summary: '{{country}}'
+    sortable_fields: [country]
+    preview_path: /epr/{{slug}}/
+    fields:
+      - { name: country, label: Kraj, widget: string, i18n: true }
+      - { name: title, label: Tytuł strony (H1), widget: string, i18n: true }
+      - { name: description, label: Opis (pod tytułem i w Google), widget: text, i18n: true }
+      - { name: flag, label: 'Flaga (nazwa pliku z /flags, np. niemcy)', widget: string, required: false, i18n: duplicate }
+      - { name: iso, label: Kod ISO, widget: string, i18n: duplicate }
+      - { name: mapIdx, label: Numer kształtu na mapie (nie zmieniać), widget: number, i18n: duplicate }
+      - { name: source, label: 'Oryginał na rulity.pl (canonical)', widget: string, required: false, i18n: true }
+      - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  - name: regulaminy
+    label: Regulaminy – kraje
+    label_singular: Kraj (regulamin)
+    icon: gavel
+    folder: content/regulaminy
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: country
+    slug: '{{country}}'
+    summary: '{{country}}'
+    sortable_fields: [country]
+    preview_path: /regulamin-sklepu/{{slug}}/
+    fields:
+      - { name: country, label: Kraj, widget: string, i18n: true }
+      - { name: title, label: Tytuł strony (H1), widget: string, i18n: true }
+      - { name: description, label: Opis (pod tytułem i w Google), widget: text, i18n: true }
+      - { name: flag, label: 'Flaga (nazwa pliku z /flags)', widget: string, required: false, i18n: duplicate }
+      - { name: iso, label: Kod ISO, widget: string, i18n: duplicate }
+      - { name: mapIdx, label: Numer kształtu na mapie (nie zmieniać), widget: number, i18n: duplicate }
+      - { name: source, label: 'Oryginał na rulity.pl (canonical)', widget: string, required: false, i18n: true }
+      - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  - name: pakiety
+    label: Pakiety
+    label_singular: Pakiet
+    icon: inventory_2
+    folder: content/pakiety
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: false
+    delete: false
+    identifier_field: name
+    summary: '{{name}}'
+    sortable_fields: [order]
+    preview_path: /oferta/
+    fields:
+      - { name: id, label: Identyfikator (nie zmieniać), widget: hidden, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - { name: name, label: Nazwa, widget: string, i18n: true }
+      - { name: featured, label: Wyróżniony, widget: boolean, required: false, i18n: duplicate }
+      - { name: audience, label: Dla kogo, widget: string, i18n: true }
+      - { name: response, label: Czas odpowiedzi, widget: string, i18n: true }
+      - { name: features, label: Zakres, widget: list, i18n: true }
+
+  # ------------------------------------------------------------------ WIEDZA I KLIENCI
+  - name: wiedza
+    label: Wiedza (publikacje)
+    label_singular: Publikacja
+    icon: article
+    folder: content/wiedza
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: title
+    slug: '{{title}}'
+    summary: '{{date}} · {{title}}'
+    sortable_fields: [date, title]
+    preview_path: /wiedza/{{slug}}/
+    fields:
+      - { name: title, label: Tytuł, widget: string, i18n: true }
+      - { name: description, label: Zajawka i opis w Google, widget: text, i18n: true }
+      - { name: date, label: Data publikacji, widget: datetime, format: YYYY-MM-DD, time_format: false, i18n: duplicate }
+      - { name: updated, label: Data aktualizacji, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, i18n: duplicate }
+      - { name: image, label: Zdjęcie, widget: image, required: false, i18n: duplicate }
+      - { name: source, label: 'Oryginał na rulity.pl (canonical – zostaw puste dla nowych artykułów)', widget: string, required: false, i18n: true }
+      - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  - name: referencje
+    label: Referencje
+    label_singular: Referencja
+    icon: verified
+    folder: content/referencje
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: company
+    slug: '{{company}}'
+    summary: '{{company}}'
+    sortable_fields: [order, company]
+    preview_path: /klienci/{{slug}}/
+    fields:
+      - { name: company, label: Firma, widget: string, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - { name: date, label: Data i miejsce, widget: string, required: false, i18n: true }
+      - { name: person, label: Osoba, widget: string, required: false, i18n: duplicate }
+      - { name: role, label: Stanowisko, widget: string, required: false, i18n: true }
+      - { name: facts, label: Fakty (pasek obok cytatu), widget: list, i18n: true, fields: [{ name: label, label: Etykieta, widget: string, i18n: true }, { name: value, label: Wartość, widget: string, i18n: true }] }
+      - { name: pdf, label: Oryginał PDF, widget: file, required: false, i18n: duplicate }
+      - { name: description, label: Opis w Google, widget: text, required: false, i18n: true }
+      - { name: source, label: 'Oryginał na rulity.pl (canonical)', widget: string, required: false, i18n: true }
+      - { name: body, label: 'Treść rekomendacji (akapity oddzielone pustą linią)', widget: markdown, i18n: true }
+
+  - name: partnerzy
+    label: Partnerzy
+    label_singular: Partner
+    icon: handshake
+    folder: content/partnerzy
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{category}} · {{name}}'
+    sortable_fields: [order, name, category]
+    preview_path: /partnerzy/
+    fields:
+      - { name: name, label: Nazwa, widget: string, i18n: duplicate }
+      - { name: category, label: Kategoria, widget: string, i18n: true }
+      - { name: description, label: Opis, widget: text, i18n: true }
+      - { name: logo, label: Logo, widget: image, required: false, i18n: duplicate }
+      - { name: href, label: Strona partnera, widget: string, required: false, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+
+  # ------------------------------------------------------------------ FIRMA
+  - name: zespol
+    label: Zespół
+    label_singular: Osoba
+    icon: groups
+    folder: content/zespol
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{name}} – {{role}}'
+    sortable_fields: [order, name]
+    preview_path: /zespol/
+    fields:
+      - { name: name, label: Imię i nazwisko, widget: string, i18n: duplicate }
+      - { name: role, label: Stanowisko, widget: string, i18n: true }
+      - { name: initials, label: Inicjały (gdy brak zdjęcia), widget: string, i18n: duplicate }
+      - { name: photo, label: Zdjęcie, widget: image, required: false, i18n: duplicate }
+      - { name: email, label: E-mail, widget: string, required: false, i18n: duplicate }
+      - { name: phone, label: Telefon, widget: string, required: false, i18n: duplicate }
+      - { name: tags, label: Specjalizacje, widget: list, i18n: true }
+      - { name: example, label: 'Osoba przykładowa (pokazuje plakietkę „do podmiany”)', widget: boolean, required: false, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - { name: body, label: Opis, widget: text, i18n: true }
+
+  - name: kariera
+    label: Kariera (oferty pracy)
+    label_singular: Oferta pracy
+    icon: badge
+    folder: content/kariera
+    extension: md
+    format: frontmatter
+    i18n: true
+    create: true
+    identifier_field: title
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields: [order, date]
+    preview_path: /kariera/
+    fields:
+      - { name: title, label: Stanowisko, widget: string, i18n: true }
+      - { name: tags, label: Warunki (plakietki), widget: list, i18n: true }
+      - { name: date, label: Data publikacji, widget: datetime, format: YYYY-MM-DD, time_format: false, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - { name: body, label: Treść ogłoszenia, widget: markdown, i18n: true }
+
+  - name: dokumenty
+    label: Dokumenty prawne
+    icon: policy
+    i18n: true
+    files:
+      - name: polityka-prywatnosci
+        label: Polityka prywatności
+        file: content/dokumenty/polityka-prywatnosci.{{locale}}.md
+        i18n: true
+        preview_path: /polityka-prywatnosci/
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - { name: source, label: 'Oryginał (canonical)', widget: string, required: false, i18n: true }
+          - { name: body, label: Treść, widget: markdown, i18n: true }
+      - name: regulamin
+        label: Regulamin serwisu
+        file: content/dokumenty/regulamin.{{locale}}.md
+        i18n: true
+        preview_path: /regulamin/
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - { name: source, label: 'Oryginał (canonical)', widget: string, required: false, i18n: true }
+          - { name: body, label: Treść, widget: markdown, i18n: true }
+
+  - name: ustawienia
+    label: Ustawienia firmy
+    icon: settings
+    files:
+      - name: firma
+        label: Dane firmy i kontakt
+        file: content/ustawienia/firma.json
+        format: json
+        fields:
+          - { name: name, label: Nazwa marki, widget: string }
+          - { name: legalName, label: Pełna nazwa spółki, widget: string }
+          - { name: street, label: Ulica, widget: string }
+          - { name: postal, label: Kod pocztowy, widget: string }
+          - { name: city, label: Miasto, widget: string }
+          - { name: krs, label: KRS, widget: string }
+          - { name: nip, label: NIP, widget: string }
+          - { name: regon, label: REGON, widget: string }
+          - { name: court, label: Sąd rejestrowy, widget: string }
+          - { name: capital, label: Kapitał zakładowy, widget: string }
+          - { name: email, label: E-mail biura, widget: string }
+          - { name: phones, label: 'Telefony (pierwszy = główny)', widget: list }
+          - name: contactPerson
+            label: Opiekun klientów
+            widget: object
+            fields:
+              - { name: name, label: Imię i nazwisko, widget: string }
+              - { name: role, label: Stanowisko, widget: object, fields: [{ name: pl, label: PL, widget: string }, { name: en, label: EN, widget: string }] }
+              - { name: phones, label: Telefony, widget: list }
+              - { name: email, label: E-mail, widget: string }
+          - { name: social, label: Media społecznościowe, widget: list, fields: [{ name: label, label: Nazwa (LinkedIn / Facebook), widget: string }, { name: href, label: Adres, widget: string }] }
+          - { name: calendly, label: Link do kalendarza konsultacji, widget: string }
+          - { name: crmForm, label: Adres formularza CRM, widget: string }
