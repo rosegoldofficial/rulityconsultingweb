@@ -1,13 +1,15 @@
 ---
 name: Wojciech Norek
-role: Prawnik – stanowisko do uzupełnienia
+role: Prawnik – CEO
 initials: WN
 photo: ''
-order: 2
+email: ''
+phone: ''
 tags:
-- Umowy
-- Spory
+  - Umowy
+  - Spory
 example: false
+order: 2
 ---
 
 Prowadzi sprawy klientów: wzory umów i rozwiązywanie sporów. Wymieniony z nazwiska w rekomendacji MW Shops Group.
