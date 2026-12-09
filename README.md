@@ -177,6 +177,7 @@ Teksty strony głównej, stron zbiorczych, nagłówków i kart są napisane od n
 - Na podglądzie strona ma `noindex` i blokadę w `robots.txt`. Zdejmuje je `NEXT_PUBLIC_INDEXABLE=1`.
 - Adresy kończą się „/” (tak jak na rulity.pl).
 - **Obrazki do udostępniania (Open Graph)** powstają przy budowaniu dla każdej podstrony: logo, nadtytuł, tytuł i flaga kraju (`src/app/og/[...path]/route.tsx`, lista w `src/lib/og-registry.ts`). Czcionki do obrazków są w `assets/og/`.
+- **Publikacje:** autor (osoba z zespołu lub zespół prawny), „Stan prawny na dzień”, data aktualizacji, przyciski udostępniania (LinkedIn, e-mail, kopiuj link) i 3 powiązane artykuły.
 - **Favicony:** `favicon.ico`, `icon.svg`, `icon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, wersja maskable i `manifest.webmanifest` w `public/`.
 - Długie tytuły (ponad 44 znaki) nie dostają dopisku „| Rulity Consulting”, a opisy są przycinane do 160 znaków.
 - **Wydajność:** tekst w hero animuje się w czystym CSS (widoczny bez JS), mapa Europy ładuje się dopiero przy przewijaniu, czcionki ładuje `next/font` (bez przeskoku układu). Pomiar mobilny z realnym spowolnieniem sieci: strona główna LCP 2,1 s, CLS 0.
@@ -258,7 +259,9 @@ Na rulity.pl działa kontener `GTM-PG2G83NN`. Na nowej stronie pomiar jest przyg
 | Dokumenty prawne | Polityka prywatności i regulamin to kopia z rulity.pl. Do zmiany adres serwisu i zakres przetwarzania | panel CMS → Dokumenty prawne |
 | Cookies | Przed startem usunąć z rejestru narzędzia, których firma nie włączy | `src/lib/cookies-registry.ts` |
 | Pomiar | Wybór kontenera GTM (patrz [Decyzje do podjęcia](#decyzje-do-podjęcia)) | ustawienia repozytorium |
-| Teksty | Stopniowe przepisywanie przeniesionych treści i zdejmowanie canonical do rulity.pl | panel CMS, `content/` |
+| Teksty | Stopniowe przepisywanie przeniesionych treści i zdejmowanie canonical do rulity.pl – kolejność i frazy w [`docs/SEO-PLAN.md`](docs/SEO-PLAN.md). Przepisane wpisy same trafiają do `sitemap.xml` | panel CMS, `content/` |
+| Case studies | Liczby w 3 case studies (Lech Poznań, VOKO-SMILE, Black Tree) to przykłady „XX” do uzupełnienia | panel CMS → Referencje → Case study |
+| Autorzy publikacji | Przypisać autora z zespołu do każdego artykułu (domyślnie „Zespół prawny Rulity Consulting”) | panel CMS → Publikacje → Autor |
 | Wersja EN | Przegląd tłumaczeń przeniesionych z rulity.pl/en i wygenerowanych metadanych krajów | panel CMS |
 | Panel CMS | Logowanie OAuth (opcjonalnie, obecnie działa token) i nadanie dostępu osobom z zespołu | `docs/CMS.md` |
 | Domena | Podpięcie rulityconsulting.pl i włączenie indeksowania. Obrazki do udostępniania wskazują już adresy na rulityconsulting.pl, więc podgląd linków zadziała po podpięciu domeny | hosting, zmienne środowiskowe |

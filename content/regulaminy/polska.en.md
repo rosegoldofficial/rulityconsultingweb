@@ -50,11 +50,11 @@ If you are launching a new e-commerce project in Poland or want to make sure tha
 
 ## Bibliography
 
-- Główny Urząd Statystyczny – Społeczeństwo informacyjne w Polsce w 2024 roku: [https://stat.gov.pl/obszary-tematyczne/nauka-i-technologia-spoleczienstwo-informacyjne/spoleczienstwo-informacyjne/spoleczienstwo-informacyjne-w-polsce-w-2024-roku,1,18.html](https://www.google.com/search?q=https://stat.gov.pl/obszary-tematyczne/nauka-i-technologia-spoleczienstwo-informacyjne/spoleczienstwo-informacyjne/spoleczienstwo-informacyjne-w-polsce-w-2024-roku,1,18.html)
+- Statistics Poland (GUS) – Information society in Poland in 2024: [https://stat.gov.pl/obszary-tematyczne/nauka-i-technologia-spoleczienstwo-informacyjne/spoleczienstwo-informacyjne/spoleczienstwo-informacyjne-w-polsce-w-2024-roku,1,18.html](https://www.google.com/search?q=https://stat.gov.pl/obszary-tematyczne/nauka-i-technologia-spoleczienstwo-informacyjne/spoleczienstwo-informacyjne/spoleczienstwo-informacyjne-w-polsce-w-2024-roku,1,18.html)
 
 - Izba Gospodarki Elektronicznej – Raport E-commerce w Polsce 2024: [https://eizba.pl/wp-content/uploads/2024/](https://www.google.com/search?q=https://eizba.pl/wp-content/uploads/2024/) raport-ecommerce-w-polsce-2024.pdf
 
-- Urząd Ochrony Konkurencji i Konsumentów – Poradnik dla przedsiębiorców e-commerce i dyrektywa Omnibus: [https://uokik.gov.pl/konsumenci/zakupy-online-i-omnibus](https://www.google.com/search?q=https://uokik.gov.pl/konsumenci/zakupy-online-i-omnibus)
+- Office of Competition and Consumer Protection (UOKiK) – Guide for e-commerce businesses and the Omnibus Directive: [https://uokik.gov.pl/konsumenci/zakupy-online-i-omnibus](https://www.google.com/search?q=https://uokik.gov.pl/konsumenci/zakupy-online-i-omnibus)
 
 #### FAQ
 

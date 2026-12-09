@@ -3,7 +3,10 @@ import { PageHero } from '@/components/page/PageHero';
 import { ArticleBody } from '@/components/page/ArticleBody';
 import { ArticleGrid } from '@/components/page/ArticleGrid';
 import { CtaBand } from '@/components/page/CtaBand';
-import { formatDate, getArticles, readingTime } from '@/lib/content';
+import Link from 'next/link';
+import { formatDate, getArticles, getTeam, readingTime, type Article } from '@/lib/content';
+import { ShareButtons } from '@/components/page/ShareButtons';
+import { Sygnet } from '@/components/ui/Logo';
 import { asset, SITE_URL, COMPANY } from '@/lib/site';
 import { jsonLd, pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
@@ -38,14 +41,23 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
   const a = getArticles(locale).find((x) => x.slug === slug);
   if (!a) notFound();
   const t = ui(locale);
-  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, inLanguage: locale, datePublished: a.date, dateModified: a.updated || a.date, image: a.image ? `${SITE_URL}${a.image}` : undefined, author: { '@type': 'Organization', name: COMPANY.legalName }, publisher: { '@id': `${SITE_URL}/#organization` }, mainEntityOfPage: a.source };
+  const pl = locale === 'pl';
+  const person = a.author ? getTeam(locale).find((m) => m.slug === a.author && !m.example) : undefined;
+  const stateDate = a.updated || a.date;
+  const related = relatedArticles(locale, a);
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, inLanguage: locale, datePublished: a.date, dateModified: stateDate,
+    image: a.image ? `${SITE_URL}${a.image}` : undefined,
+    author: person ? { '@type': 'Person', name: person.name, jobTitle: person.role, worksFor: { '@id': `${SITE_URL}/#organization` } } : { '@type': 'Organization', name: COMPANY.legalName, url: SITE_URL },
+    publisher: { '@id': `${SITE_URL}/#organization` }, mainEntityOfPage: a.source,
+  };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
       <PageHero
         locale={locale}
         crumbs={[{ name: t.nav.insights, path: href(locale, 'insights') }, { name: a.title.length > 40 ? `${a.title.slice(0, 40)}…` : a.title, path: href(locale, 'insights', a.slug) }]}
-        kicker={`${formatDate(a.date, locale)} · ${readingTime(a.body)} ${t.section.minRead}`}
+        kicker={`${formatDate(a.date, locale)}${a.updated && a.updated !== a.date ? ` · ${pl ? 'aktualizacja' : 'updated'} ${formatDate(a.updated, locale)}` : ''} · ${readingTime(a.body)} ${t.section.minRead}`}
         title={a.title}
         lead={a.description}
       />
@@ -58,8 +70,66 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
             <img src={asset(a.image)} alt="" className="mb-12 aspect-[16/9] w-full max-w-[760px] rounded-[24px] border border-ice object-cover" />
           ) : undefined
         }
+        after={
+          <div className="mt-14 max-w-[760px] space-y-6 border-t border-ice pt-10">
+            <p className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm text-ink">
+              <span className="size-2 rounded-full bg-blue" aria-hidden />
+              {pl ? 'Stan prawny na dzień' : 'Legal status as of'} <strong className="font-semibold">{formatDate(stateDate, locale)}</strong>
+            </p>
+            <div className="flex items-center gap-4 rounded-[24px] border border-ice p-5">
+              {person ? (
+                <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink font-serif text-xl text-white">{person.initials}</span>
+              ) : (
+                <span className="bg-ink-gradient grid size-14 shrink-0 place-items-center rounded-full">
+                  <Sygnet variant="white" className="h-7 w-auto" />
+                </span>
+              )}
+              <span>
+                <span className="block text-xs uppercase tracking-[0.14em] text-muted">{pl ? 'Autor' : 'Author'}</span>
+                <span className="block font-semibold text-ink">{person ? person.name : pl ? 'Zespół prawny Rulity Consulting' : 'Rulity Consulting legal team'}</span>
+                <span className="block text-sm text-muted">{person ? person.role : pl ? 'Prawo e-commerce, EPR i ochrona marki' : 'E-commerce law, EPR and brand protection'}</span>
+              </span>
+            </div>
+            <ShareButtons title={a.title} label={pl ? 'Udostępnij:' : 'Share:'} copyLabel={pl ? 'Kopiuj link' : 'Copy link'} copiedLabel={pl ? 'Skopiowano' : 'Copied'} />
+          </div>
+        }
       />
+      {related.length > 0 && (
+        <section className="pb-24" data-section="related_articles">
+          <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+            <h2 className="display text-3xl text-ink md:text-4xl">{pl ? 'Przeczytaj także' : 'Read also'}</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {related.map((r) => (
+                <Link key={r.slug} href={href(locale, 'insights', r.slug)} data-track="related_article" className="spotlight group flex h-full flex-col overflow-hidden rounded-[24px] border border-ice bg-white transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                  {r.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={asset(r.image)} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                  )}
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="text-xs text-muted">{formatDate(r.date, locale)}</span>
+                    <span className="mt-2 font-semibold leading-snug text-ink group-hover:text-blue">{r.title}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <CtaBand locale={locale} />
     </>
   );
+}
+
+const STOP = new Set('i w z na do o od dla oraz jak co czy sie się to the a of in on for and to how what is are your w-e-commerce e-commerce'.split(' '));
+const words = (t: string) => new Set(t.toLowerCase().split(/[^a-ząćęłńóśźż0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)));
+
+/** 3 powiązane artykuły: wspólne słowa w tytule i opisie, potem najnowsze. */
+function relatedArticles(locale: Locale, a: Article) {
+  const base = words(`${a.title} ${a.description}`);
+  return getArticles(locale)
+    .filter((x) => x.slug !== a.slug)
+    .map((x) => ({ x, score: [...words(`${x.title} ${x.description}`)].filter((w) => base.has(w)).length }))
+    .sort((p, q) => q.score - p.score || q.x.date.localeCompare(p.x.date))
+    .slice(0, 3)
+    .map((p) => p.x);
 }

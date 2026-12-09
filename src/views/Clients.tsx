@@ -6,6 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { Icon, Arrow, ArrowUpRight } from '@/components/icons/Icon';
 import { CLIENT_LOGOS, getReferences } from '@/lib/content';
+import { CaseStudy } from '@/components/page/CaseStudy';
 import { asset } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
@@ -27,9 +28,25 @@ export function ClientsView({ locale }: { locale: Locale }) {
             {CLIENT_LOGOS.map((l) => (
               <StaggerItem key={l.file} className="group grid h-28 place-items-center rounded-[20px] border border-ice bg-white px-6 transition-colors hover:border-blue/30">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(`/clients/${l.file}`)} alt={l.name} className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
               </StaggerItem>
             ))}
+          </Stagger>
+        </div>
+      </section>
+      <section className="pb-24" data-section="case_studies">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <SectionHeading kicker={locale === 'pl' ? 'Wybrane realizacje' : 'Selected cases'} title={locale === 'pl' ? 'Jak *pracujemy w praktyce*' : 'How we *work in practice*'} />
+          <Stagger className="mt-12 grid gap-5 lg:grid-cols-3">
+            {getReferences(locale)
+              .filter((r) => r.case)
+              .map((r) => (
+                <StaggerItem key={r.slug}>
+                  <Link href={href(locale, 'clients', r.slug)} className="block h-full transition-transform duration-500 hover:-translate-y-1" data-track="case_study">
+                    <CaseStudy r={r} locale={locale} compact />
+                  </Link>
+                </StaggerItem>
+              ))}
           </Stagger>
         </div>
       </section>
@@ -78,6 +95,13 @@ export function ReferenceView({ locale, slug }: { locale: Locale; slug: string }
   return (
     <>
       <PageHero locale={locale} crumbs={[{ name: t.pages.clients.crumb, path: href(locale, 'clients') }, { name: r.company, path: href(locale, 'clients', r.slug) }]} kicker={t.pages.clients.refKicker} title={r.company} lead={r.date} />
+      {r.case && (
+        <section className="pt-24" data-section="case_study">
+          <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+            <CaseStudy r={r} locale={locale} />
+          </div>
+        </section>
+      )}
       <section className="py-24" data-section="reference">
         <div className="mx-auto grid max-w-[1320px] gap-12 px-6 lg:grid-cols-[320px_1fr] lg:px-10">
           <Reveal>

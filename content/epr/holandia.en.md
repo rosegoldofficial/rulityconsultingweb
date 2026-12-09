@@ -129,7 +129,7 @@ Exceeding the **50-tonne** threshold, however, results in a full obligation to p
 
 Dutch regulations also provide for obligations regarding product and packaging labeling. These markings are intended to facilitate waste segregation and provide users with information regarding the proper handling of products at the end of their useful life.
 
-Najczęściej obejmują one symbole identyfikujące materiał opakowania, symbol przekreślonego kosza dla sprzętu elektrycznego oraz oznaczenia dotyczące baterii.
+These most often include symbols identifying the packaging material, the crossed-out wheelie bin symbol for electrical equipment and battery markings.
 
 #### Information obligations for purchasers
 
@@ -161,7 +161,7 @@ Are shipping packagings subject to the EPR system?
 
 Is it necessary to pay packaging fees for small-scale sales?
 
-**If an enterprise places less than 50 tonnes of packaging on the market annually, it does not have to pay fees to the packaging fund. However, the quantity of packaging placed on the market must still be monitored to ensure the threshold is not exceeded.** Nadal jednak należy monitorować ilość opakowań wprowadzanych na rynek, aby upewnić się, że próg nie został przekroczony.
+**If an enterprise places less than 50 tonnes of packaging on the market annually, it does not have to pay fees to the packaging fund. However, the quantity of packaging placed on the market must still be monitored to ensure the threshold is not exceeded.**
 
 Can a foreign company register directly in the EPR system?
 
@@ -169,7 +169,7 @@ Can a foreign company register directly in the EPR system?
 
 What documents are worth having in the event of an inspection?
 
-An enterprise should have confirmation of registration in the appropriate EPR system, copies of submitted reports, and reliable records of the weights of products and packaging placed on the market. **potwierdzeniem rejestracji** w odpowiednim systemie EPR, kopiami złożonych raportów oraz rzetelną ewidencją mas produktów i opakowań wprowadzonych na rynek.
+An enterprise should have confirmation of registration in the appropriate EPR system, copies of submitted reports, and reliable records of the weights of products and packaging placed on the market.
 
 Does selling via Amazon or Bol.com trigger EPR obligations?
 

@@ -1,4 +1,5 @@
 import { archivo, sourceSerif } from '@/lib/fonts';
+import { MobileCta } from '@/components/layout/MobileCta';
 import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 import { Header } from '@/components/layout/Header';
@@ -58,6 +59,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
         <ScrollProgress />
         <SmoothScroll />
         <Header locale={locale} pillars={pillars} />
+        <MobileCta locale={locale} />
         <main id="tresc">{children}</main>
         <Footer locale={locale} />
         <CookieBanner />

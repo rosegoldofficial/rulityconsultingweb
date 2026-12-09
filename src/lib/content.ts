@@ -68,14 +68,14 @@ export const getEpr = (l: Locale): CountryPage[] => readCollection<CountryPage>(
 export const getRegulaminy = (l: Locale): CountryPage[] => readCollection<CountryPage>('regulaminy', l).sort((a, b) => a.country.localeCompare(b.country, l));
 
 // ---------------------------------------------------------------- artykuły
-export type Article = Entry<{ title: string; description: string; date: string; updated?: string; image?: string; source: string }>;
+export type Article = Entry<{ title: string; description: string; date: string; updated?: string; image?: string; source: string; author?: string }>;
 export const getArticles = (l: Locale): Article[] =>
   readCollection<Article>('wiedza', l)
     .map((a) => ({ ...a, date: str(a.date), updated: str(a.updated) }))
     .sort((a, b) => b.date.localeCompare(a.date));
 
 // ---------------------------------------------------------------- referencje
-export type Reference = Entry<{ company: string; date: string; person: string; role: string; facts: { label: string; value: string }[]; pdf?: string; order: number; description: string; source: string }> & { quote: string[] };
+export type Reference = Entry<{ company: string; date: string; person: string; role: string; facts: { label: string; value: string }[]; pdf?: string; order: number; description: string; source: string; case?: { problem: string; action: string; result: string; metrics: { value: string; label: string }[]; example?: boolean } }> & { quote: string[] };
 export const getReferences = (l: Locale): Reference[] =>
   readCollection<Omit<Reference, 'quote'>>('referencje', l)
     .map((r) => ({ ...r, date: str(r.date).replace(/ r\.,?/, ',').replace(/,$/, ''), facts: r.facts ?? [], quote: r.body.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean) }))

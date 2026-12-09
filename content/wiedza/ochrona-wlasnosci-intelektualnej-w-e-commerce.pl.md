@@ -7,7 +7,6 @@ image: /media/2024-03-6804.webp
 source: https://rulity.pl/ochrona-wlasnosci-intelektualnej-w-e-commerce/
 ---
 
-Podmieniony URL na adekwatną grafikę o IP w e-commerce
 
 ![Ochrona własności intelektualnej e-commerce](/media/2024-03-6804.webp)
 

@@ -14,6 +14,14 @@ pdf: /media/2026-02-voko-smile-marta-smolarczyk-referencje.pdf
 order: 8
 description: Written reference from VOKO-SMILE Marta Smolarczyk for Rulity Consulting.
 source: https://rulity.pl/en/voko-smile-marta-smolarczyk/
+case:
+  problem: 'Competitors were attaching their listings to VOKO-SMILE products on Allegro, and the company had no tools yet to protect its offers.'
+  action: 'We set up an account in Allegro''s WOP programme and had the unauthorised competitor listings detached.'
+  result: 'Competitor listings successfully detached and the company''s Allegro offers protected (reference of 28.10.2025).'
+  metrics:
+    - { value: 'XX', label: 'listings detached (to be completed)' }
+    - { value: 'X days', label: 'from order to result (to be completed)' }
+  example: true
 ---
 
 Cooperation with Rulity Consulting went very professionally and smoothly. We received full support in setting up a WOP account and uncoupling/removing competitor listings.

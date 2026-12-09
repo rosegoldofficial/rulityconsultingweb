@@ -180,3 +180,7 @@ body {
 .anim-lift { animation: lift 0.9s var(--ease-out-expo) backwards; }
 .anim-word { animation: word-in 1.05s var(--ease-out-expo) backwards; }
 .anim-pop { animation: pop-in 0.9s var(--ease-out-expo) backwards; }
+
+/* Mapa: widoczny fokus klawiatury na kraju */
+.map-country { outline: none; }
+.map-country:focus-visible { stroke: #ffffff; stroke-width: 3.5; }

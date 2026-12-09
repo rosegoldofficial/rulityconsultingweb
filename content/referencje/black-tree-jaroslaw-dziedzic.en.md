@@ -1,6 +1,6 @@
 ---
 company: Black Tree Jarosław Dziedzic
-date: 25.04.2025 r., Łódź
+date: 25.04.2025, Łódź
 person: Jarek Dziedzic
 role: Owner
 facts:
@@ -14,6 +14,13 @@ pdf: /media/2025-05-black-tree-j.-dziedzic.pdf
 order: 3
 description: Written reference from Black Tree Jarosław Dziedzic for Rulity Consulting.
 source: https://rulity.pl/en/black-tree/
+case:
+  problem: 'The company wanted to register its trademark and obtain co-financing at the same time, without handling the formalities itself.'
+  action: 'We handled the trademark application and the co-financing formalities, reporting progress regularly.'
+  result: 'All formalities went smoothly and stress-free for the client (reference of 25.04.2025).'
+  metrics:
+    - { value: 'XX%', label: 'of costs covered by co-financing (to be completed)' }
+  example: true
 ---
 
 We recommend the team at Rulity with a clear conscience! We cooperated with them on registering our trademark and arranging funding.

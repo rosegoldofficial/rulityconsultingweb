@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import mapRaw from '@/data/europe-map.json';
 import { useLocale } from '@/i18n/useLocale';
 import { ui } from '@/i18n/ui';
@@ -31,6 +32,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
   const byIdx = useMemo(() => new Map(countries.map((c) => [c.mapIdx, c])), [countries]);
   const activeIdx = useMemo(() => [...byIdx.keys()], [byIdx]);
   const [hover, setHover] = useState<number | null>(null);
+  const router = useRouter();
   const [auto, setAuto] = useState<number | null>(fixedFocus ?? null);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
 
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox="60 100 1000 900" className="h-full w-full" role="img" aria-label={t.mapAria}>
+      <svg viewBox="60 100 1000 900" className="h-full w-full" role={interactive ? "group" : "img"} aria-label={t.mapAria}>
         <defs>
           <radialGradient id={`glow-${variant}`}>
             <stop offset="0%" stopColor={c.dot} stopOpacity="0.55" />
@@ -79,6 +81,24 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
               onMouseEnter={() => interactive && isActive && setHover(i)}
               onMouseLeave={() => interactive && setHover(null)}
               onClick={() => interactive && isActive && track('map_country_click', { country: byIdx.get(i)?.name ?? m.name })}
+              {...(interactive && isActive
+                ? {
+                    tabIndex: 0,
+                    role: 'link',
+                    'aria-label': `${byIdx.get(i)?.name ?? m.name} – ${t.eprRegistration}`,
+                    className: 'map-country',
+                    onFocus: () => setHover(i),
+                    onBlur: () => setHover(null),
+                    onKeyDown: (e: React.KeyboardEvent) => {
+                      const target = byIdx.get(i)?.epr ?? byIdx.get(i)?.reg;
+                      if ((e.key === 'Enter' || e.key === ' ') && target) {
+                        e.preventDefault();
+                        track('map_country_click', { country: byIdx.get(i)?.name ?? m.name, method: 'keyboard' });
+                        router.push(target);
+                      }
+                    },
+                  }
+                : { 'aria-hidden': true })}
             >
               <title>{byIdx.get(i)?.name ?? m.name}</title>
             </motion.path>

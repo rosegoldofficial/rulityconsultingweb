@@ -52,7 +52,7 @@ If your company plans to expand into the Belgian market or wants to strengthen i
 
 - Becom – federacja e-commerce w Belgii – Raport roczny o stanie belgijskiego e-handlu 2024: https://becom.digital/en/market-data/
 
-- FPS Economy – Federalna Służba Publiczna ds. Gospodarki – Przewodnik po handlu elektronicznym dla przedsiębiorców: https://economie.fgov.be/en/themes/consumer-protection/e-commerce
+- FPS Economy – Federal Public Service Economy – E-commerce guide for businesses: https://economie.fgov.be/en/themes/consumer-protection/e-commerce
 
 #### FAQ
 
@@ -70,4 +70,4 @@ A seller operating in the Belgian market is obliged to return all payments recei
 
 **Need support in implementing terms and conditions for the Belgian market? Rulity Consulting will help you through the process of verifying legal documentation, adapt your terms and conditions to the requirements of the Code de droit économique, and ensure full correctness of provisions regarding cross-border trade reporting.**
 
-[Umów się na konsultację](/en/kontakt/)
+[Book a consultation](/en/kontakt/)

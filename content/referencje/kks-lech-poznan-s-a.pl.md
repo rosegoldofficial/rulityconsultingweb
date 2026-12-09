@@ -14,6 +14,14 @@ pdf: /media/2026-02-kks-lech-poznan-s.a.-.pdf
 order: 1
 description: Sprawdź, jak wspieramy KKS Lech Poznań w ochronie własności intelektualnej i zwalczaniu nielegalnych ofert na marketplace. Poznaj opinie naszych klientów!
 source: https://rulity.pl/lech-poznan/
+case:
+  problem: 'Na platformach e-commerce pojawiały się oferty naruszające prawa do oznaczeń i identyfikacji Klubu. Naruszenia wykryliśmy sami w ramach monitoringu – zanim Klub zgłosił problem.'
+  action: 'Zaproponowaliśmy wsparcie, przeanalizowaliśmy oferty pod kątem prawa własności przemysłowej i nieuczciwej konkurencji, a następnie zgłaszaliśmy je do usunięcia na platformach marketplace.'
+  result: 'Ograniczenie skali nieuprawnionego obrotu produktami naruszającymi prawa Klubu (potwierdzone w rekomendacji z 17.02.2026).'
+  metrics:
+    - { value: 'XXX', label: 'usuniętych ofert (do uzupełnienia)' }
+    - { value: 'XX', label: 'platform objętych monitoringiem (do uzupełnienia)' }
+  example: true
 ---
 
 Działając w imieniu KKS Lech Poznań S.A., potwierdzam, że Rulity Consulting świadczyło na rzecz Klubu usługi prawne w zakresie ochrony praw własności intelektualnej, obejmujące w szczególności działania związane z usuwaniem ofert naruszających prawa do oznaczeń i identyfikacji Klubu na platformach e-commerce.

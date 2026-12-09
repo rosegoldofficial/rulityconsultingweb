@@ -52,7 +52,7 @@ Slovenia requires the use of standard EU symbols on goods. Electronics must bear
 
 The Slovenian Environment Inspectorate and customs services conduct active audits. Failure to register in the ARSO register risks high fines, which can reach thousands of euros for serious formal omissions. Non-compliance blocks sales on platforms like Amazon, as marketplaces must verify the EPR status of all their suppliers. A lack of a registration number prevents legal offerings in Slovenia. An additional risk is the necessity to pay overdue contributions, which recovery organizations can calculate retroactively for the entire sales period. Supervisory systems are integrated and effectively detect missing registrations.
 
-#### Wsparcie Rulity Consulting na rynku słoweńskim
+#### Rulity Consulting support in the Slovenian market
 
 Fulfilling obligations in Slovenia requires knowledge of local procedures. Rulity Consulting offers comprehensive service for companies on this market. We assist in correct registration with the ARSO agency and the selection of a DRO. We choose the most advantageous recovery organization for your industry. We provide support from an authorised representative for foreign entities and ensure the timely submission of quarterly reports. Cooperation with Rulity Consulting eliminates the risk of formal errors and prevents severe financial penalties. We advise on optimizing recycling costs in Slovenia, guaranteeing full legal security for your company.
 

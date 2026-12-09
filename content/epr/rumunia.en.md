@@ -84,7 +84,7 @@ The main institution responsible for managing the EPR system in Romania is:
 
 Enterprises placing products or packaging on the Romanian market must be entered into the relevant environmental registers. These registers are maintained by the AFM and other institutions supervising specific waste streams. Depending on the type of product, an enterprise may be obliged to:
 
-Rejestry te są prowadzone przez AFM oraz inne instytucje nadzorujące poszczególne strumienie odpadów. W zależności od rodzaju produktu przedsiębiorstwo może być zobowiązane do:
+These registers are kept by AFM and other institutions supervising individual waste streams. Depending on the product type, a company may be required to:
 
 - register in the AFM system for packaging
 - register in the system for electrical and electronic equipment

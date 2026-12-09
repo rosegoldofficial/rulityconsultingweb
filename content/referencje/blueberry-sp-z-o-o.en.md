@@ -1,6 +1,6 @@
 ---
 company: Blueberry Sp. z o.o.
-person: Zarząd Spółki
+person: Management Board
 role: Company Representation
 facts:
 - label: Scope of support

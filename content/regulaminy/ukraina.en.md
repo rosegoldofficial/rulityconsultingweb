@@ -47,11 +47,11 @@ If your company is planning an entry into the dynamic Ukrainian market or wants 
 
 ## Bibliography
 
-- Państwowa Służba Statystyki Ukrainy (Ukrstat) – Wykorzystanie technologii informacyjno-komunikacyjnych w gospodarstwach domowych i trendy e-commerce 2025: [http://www.ukrstat.gov.ua/](https://www.google.com/search?q=http://www.ukrstat.gov.ua/)
+- State Statistics Service of Ukraine (Ukrstat) – Use of ICT in households and e-commerce trends 2025: [http://www.ukrstat.gov.ua/](https://www.google.com/search?q=http://www.ukrstat.gov.ua/)
 
-- Ministerstwo Cyfryzacji Ukrainy – Regulacje dotyczące handlu elektronicznego i usług cyfrowych na rynku ukraińskim: [https://thedigital.gov.ua/](https://thedigital.gov.ua/)
+- Ministry of Digital Transformation of Ukraine – E-commerce and digital services regulations in Ukraine: [https://thedigital.gov.ua/](https://thedigital.gov.ua/)
 
-- Państwowa Służba Ukrainy ds. Bezpieczeństwa Żywności i Ochrony Konsumentów – Prawa konsumenta przy zakupach w sklepach internetowych: [https://dpss.gov.ua/](https://dpss.gov.ua/)
+- State Service of Ukraine on Food Safety and Consumer Protection – Consumer rights when shopping online: [https://dpss.gov.ua/](https://dpss.gov.ua/)
 
 #### FAQ
 

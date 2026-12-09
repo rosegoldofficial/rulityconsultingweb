@@ -1,6 +1,6 @@
 ---
 title: Unfair competition on the internet. How to effectively respond to unlawful actions by competitors?
-description: Konkurent podkupuje Twoje reklamy lub kopiuje zdjęcia? Sprawdź, jak reagować na nieuczciwą konkurencję w internecie i skutecznie zabezpieczyć interesy firmy.
+description: Is a competitor bidding on your brand in ads or copying your photos? Learn how to respond to online unfair competition and protect your business.
 date: '2026-07-10'
 updated: '2026-07-10'
 image: /media/2024-09-76751.webp

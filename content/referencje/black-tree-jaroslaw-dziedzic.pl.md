@@ -14,6 +14,13 @@ pdf: /media/2025-05-black-tree-j.-dziedzic.pdf
 order: 3
 description: Poznaj opinię firmy Black Tree o Rulity. Zobacz, jak sprawnie i bezstresowo pomogliśmy w zastrzeżeniu znaku towarowego oraz pozyskaniu dofinansowania.
 source: https://rulity.pl/black-tree/
+case:
+  problem: 'Firma chciała zastrzec swój znak towarowy i jednocześnie pozyskać dofinansowanie, bez samodzielnego przechodzenia przez formalności.'
+  action: 'Poprowadziliśmy zgłoszenie znaku towarowego i formalności związane z dofinansowaniem, z regularnym raportowaniem postępów.'
+  result: 'Wszystkie formalności przeszły płynnie i bez stresu po stronie klienta (rekomendacja z 25.04.2025).'
+  metrics:
+    - { value: 'XX%', label: 'kosztów pokrytych dofinansowaniem (do uzupełnienia)' }
+  example: true
 ---
 
 Z czystym sumieniem polecamy ekipę z Rulity! Współpracowaliśmy z nimi przy zastrzeganiu naszego znaku towarowego i załatwianiu dofinansowania.

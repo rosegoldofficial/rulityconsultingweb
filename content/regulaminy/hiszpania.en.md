@@ -48,7 +48,7 @@ If your company is planning an expansion into the Spanish market or wishes to ve
 
 ## Bibliography
 
-- INE – Instituto Nacional de Estadística – Encuesta sobre Equipamiento y Uso de Tecnologías de Información y Comunicación en los Hogares 2025: [https://www.ine.pt/](https://www.ine.pt/) (lub oficjalna strona hiszpańska [https://www.ine.es](https://www.ine.es))
+- INE – Instituto Nacional de Estadística – Encuesta sobre Equipamiento y Uso de Tecnologías de Información y Comunicación en los Hogares 2025: [https://www.ine.es](https://www.ine.es)
 
 - Adigital – Asociación Española de la Economía Digital – Informe Anual del Comercio Electrónico en España: [https://www.adigital.org/informes/](https://www.google.com/search?q=https://www.adigital.org/informes/)
 

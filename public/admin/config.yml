@@ -357,6 +357,7 @@ collections:
       - { name: date, label: Data publikacji, widget: datetime, format: YYYY-MM-DD, time_format: false, i18n: duplicate }
       - { name: updated, label: Data aktualizacji, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, i18n: duplicate }
       - { name: image, label: Zdjęcie, widget: image, required: false, i18n: duplicate }
+      - { name: author, label: 'Autor (osoba z zespołu; puste = Zespół prawny Rulity Consulting)', widget: relation, collection: zespol, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, i18n: duplicate }
       - { name: source, label: 'Oryginał na rulity.pl (canonical – zostaw puste dla nowych artykułów)', widget: string, required: false, i18n: true }
       - { name: body, label: Treść, widget: markdown, i18n: true }
 
@@ -382,6 +383,25 @@ collections:
       - { name: role, label: Stanowisko, widget: string, required: false, i18n: true }
       - { name: facts, label: Fakty (pasek obok cytatu), widget: list, i18n: true, fields: [{ name: label, label: Etykieta, widget: string, i18n: true }, { name: value, label: Wartość, widget: string, i18n: true }] }
       - { name: pdf, label: Oryginał PDF, widget: file, required: false, i18n: duplicate }
+      - name: case
+        label: 'Case study (problem → działanie → wynik)'
+        widget: object
+        required: false
+        collapsed: true
+        i18n: true
+        fields:
+          - { name: problem, label: Problem, widget: text, i18n: true }
+          - { name: action, label: Działanie, widget: text, i18n: true }
+          - { name: result, label: Wynik, widget: text, i18n: true }
+          - name: metrics
+            label: Liczby
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { name: value, label: Wartość, widget: string, i18n: true }
+              - { name: label, label: Opis, widget: string, i18n: true }
+          - { name: example, label: 'Pokaż plakietkę „Przykład – do podmiany”', widget: boolean, required: false, i18n: duplicate }
       - { name: description, label: Opis w Google, widget: text, required: false, i18n: true }
       - { name: source, label: 'Oryginał na rulity.pl (canonical)', widget: string, required: false, i18n: true }
       - { name: body, label: 'Treść rekomendacji (akapity oddzielone pustą linią)', widget: markdown, i18n: true }

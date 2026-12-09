@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getPillars } from '@/lib/content';
+import { getArticles, getEpr, getPillars, getReferences, getRegulaminy, getServices } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
 import { href, type RouteKey } from '@/i18n/config';
 
@@ -7,8 +7,18 @@ export const dynamic = 'force-static';
 
 /** Mapa strony – podstrony z własną treścią na rulityconsulting.pl, w obu językach, z alternatywami hreflang. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const keys: RouteKey[] = ['home', 'services', 'offer', 'about', 'clients', 'team', 'contact', 'cookies'];
-  const pairs = [...keys.map((k) => [href('pl', k), href('en', k)]), ...getPillars('pl').map((p) => [href('pl', 'offer', p.slug), href('en', 'offer', p.slug)])];
+  const keys: RouteKey[] = ['home', 'services', 'offer', 'about', 'clients', 'team', 'careers', 'insights', 'partners', 'epr', 'terms', 'nis2', 'contact', 'cookies'];
+  // Wpisy przeniesione z rulity.pl (z polem source) mają canonical do oryginału – trafiają tu dopiero po przepisaniu.
+  const own = <T extends { slug: string; source?: string }>(items: T[], key: RouteKey) => items.filter((x) => !x.source).map((x) => [href('pl', key, x.slug), href('en', key, x.slug)]);
+  const pairs = [
+    ...keys.map((k) => [href('pl', k), href('en', k)]),
+    ...getPillars('pl').map((p) => [href('pl', 'offer', p.slug), href('en', 'offer', p.slug)]),
+    ...own(getServices('pl'), 'services'),
+    ...own(getEpr('pl'), 'epr'),
+    ...own(getRegulaminy('pl'), 'terms'),
+    ...own(getArticles('pl'), 'insights'),
+    ...own(getReferences('pl'), 'clients'),
+  ];
   const now = new Date();
   return pairs.flatMap(([pl, en]) =>
     [pl, en].map((u) => ({

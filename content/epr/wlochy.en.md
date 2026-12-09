@@ -95,13 +95,13 @@ Textile products are also currently an area of growing regulatory interest withi
 
 In Italy, ensuring compliance with EPR obligations begins with registration. Registration must be completed before placing products on the market. This is not a formality that can be postponed until after sales have commenced. Both WEEE and battery regulations explicitly require registration prior to the start of placing products on the market.
 
-WEEE: Registration for Waste Electrical and Electronic Equipment (WEEE) takes place in the National Register of AEE Producers (Registro Nazionale dei Produttori AEE). Registration is handled electronically via the official portal www.registroaee.it and is processed by the relevant Chamber of Commerce. [www.registroaee.it](http://www.registroaee.it/) i jest przetwarzana przez właściwą izbę handlową.
+WEEE: Registration for Waste Electrical and Electronic Equipment (WEEE) takes place in the National Register of AEE Producers (Registro Nazionale dei Produttori AEE). Registration is handled electronically via the official portal www.registroaee.it and is processed by the relevant Chamber of Commerce..
 
-Batteries and Accumulators: Registration must be completed in the National Register of Battery and Accumulator Producers (Registro Nazionale dei Produttori di Pile e Accumulatori), available at www.registropile.it. Producers may only place batteries and accumulators on the market after completing a telematic registration through the competent Chamber of Commerce. [www.registropile.it](http://www.registropile.it/). Producenci mogą wprowadzać baterie i akumulatory na rynek dopiero po dokonaniu telematycznej rejestracji za pośrednictwem właściwej izby handlowej.
+Batteries and Accumulators: Registration must be completed in the National Register of Battery and Accumulator Producers (Registro Nazionale dei Produttori di Pile e Accumulatori), available at www.registropile.it. Producers may only place batteries and accumulators on the market after completing a telematic registration through the competent Chamber of Commerce.
 
 A distinctive feature of the Italian system is the central role of collective compliance systems organized in the form of consortia. For most producers and distance sellers, joining an authorized consortium represents the standard and operationally most efficient path to fulfilling EPR obligations. These systems organize waste collection and recycling, structure reporting processes, and facilitate communication with relevant authorities.
 
-organizują zbiórkę i recykling odpadów, strukturują procesy raportowania oraz ułatwiają komunikację z właściwymi organami.
+Consortia organise waste collection and recycling, structure reporting processes and facilitate communication with the competent authorities.
 
 Each consortium applies its own fee structure. In most cases, this includes variable contributions calculated based on materials and the quantity of products placed on the market, as well as fixed fees covering administrative costs or other compliance activities. Consortia may specialize in a single waste stream or operate across several regulated product categories. Consequently, the choice of the appropriate consortium can influence not only the cost structure but also the administrative organization of compliance obligations, especially for enterprises introducing various types of products to the market.
 
@@ -163,8 +163,6 @@ Since fee rates and service structures vary between consortia and may change ove
 
 EPR obligations in Italy are not limited to registration, reporting, and fee payments. Requirements regarding product and packaging labeling are a critical component of the broader environmental compliance framework. Errors in this area can lead to a product being deemed non-compliant, even if all administrative EPR duties have been formally fulfilled.
 
-za niezgodny z przepisami, nawet jeśli obowiązki administracyjne związane z EPR zostały formalnie spełnione.
-
 For packaging placed on the Italian market, regulations require that consumers receive clear information allowing for the correct identification of packaging materials and their proper disposal. In practice, this means: Material Identification: Each packaging component must be identifiable by its material type (using alpha-numeric codes).  Disposal Instructions: Where applicable, packaging must feature instructions supporting correct selective waste collection to help users navigate the municipal waste segregation system.
 
 These requirements apply broadly to primary, secondary, and transport packaging. The compliance assessment covers not only the product itself but also its packaging elements. For example, a bottle, its cap, the label, and the shipping carton may each require identification so the user can recognize the material and dispose of it correctly.
@@ -205,8 +203,6 @@ In some EU countries, EPR systems provide for quantitative thresholds or simplif
 
 In Italy, however, the main EPR streams relevant from a cross-border e-commerce perspective, in particular electrical and electronic equipment (WEEE) and batteries, do not operate based on general quantitative thresholds. Entities qualifying as producers and placing these products on the Italian market are required to register in the appropriate national register and to fulfill reporting and financial obligations, regardless of sales volume.
 
-wprowadzające te produkty na rynek włoski są zobowiązane do rejestracji w odpowiednim krajowym rejestrze oraz do wypełniania obowiązków sprawozdawczych i finansowych, niezależnie od wielkości sprzedaży.
-
 In practice, this means that obligations arise at the moment of the first placement of a product on the Italian market as part of a business activity, which means that even relatively small quantities may necessitate registration and ensuring compliance.
 
 Other regulated streams, such as tires or mineral oils, operate within sectoral systems that have their own regulatory structure. In such cases, the scope of obligations depends on the regulations applicable to the given product category and the role of the entity placing the product on the market.
@@ -224,8 +220,6 @@ In practice, however, the risk of non-compliance is not limited solely to regula
 Sales platforms and logistics operators increasingly require sellers to provide EPR registration numbers or other evidence confirming compliance with national recycling obligations. If a seller is unable to demonstrate a valid registration, platforms may suspend product offers, limit their visibility, or temporarily block sales in a given market.
 
 Since EPR obligations in Italy generally arise before products are placed on the market and require ongoing management of reporting and compliance, attempting to regularize the situation only after sales have commenced may expose the enterprise to both regulatory and commercial risks. In practice, corrective actions taken after market entry are often more complex and less predictable than ensuring compliance before starting sales.
-
-często bardziej złożone i mniej przewidywalne niż zapewnienie zgodności jeszcze przed rozpoczęciem sprzedaży.
 
 In simple terms, lack of compliance with EPR obligations can lead not only to financial penalties but also to operational disruptions directly affecting the ability to sell products on the Italian market. For companies conducting cross-border sales, ensuring compliance before market entry therefore constitutes an essential element of risk management.
 
