@@ -1,0 +1,61 @@
+name: Deploy na GitHub Pages
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (statyczny eksport)
+        run: npm run build
+        env:
+          # Strona działa pod https://<owner>.github.io/<repo>/
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://rulityconsulting.pl
+          # Podgląd – bez indeksowania w Google
+          NEXT_PUBLIC_INDEXABLE: '0'
+          # ID narzędzi pomiarowych (puste = narzędzie wyłączone). Ustaw w Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          NEXT_PUBLIC_GA4_ID: ${{ vars.NEXT_PUBLIC_GA4_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_ADS_ID }}
+          NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
+          NEXT_PUBLIC_LINKEDIN_PARTNER_ID: ${{ vars.NEXT_PUBLIC_LINKEDIN_PARTNER_ID }}
+          NEXT_PUBLIC_LINKEDIN_CONVERSION_ID: ${{ vars.NEXT_PUBLIC_LINKEDIN_CONVERSION_ID }}
+          NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID }}
+          NEXT_PUBLIC_TIKTOK_PIXEL_ID: ${{ vars.NEXT_PUBLIC_TIKTOK_PIXEL_ID }}
+          NEXT_PUBLIC_MS_UET_ID: ${{ vars.NEXT_PUBLIC_MS_UET_ID }}
+          NEXT_PUBLIC_HOTJAR_ID: ${{ vars.NEXT_PUBLIC_HOTJAR_ID }}
+          NEXT_PUBLIC_CONSENT_MODE: ${{ vars.NEXT_PUBLIC_CONSENT_MODE }}
+          NEXT_PUBLIC_TRACKING_DEBUG: ${{ vars.NEXT_PUBLIC_TRACKING_DEBUG }}
+      - run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

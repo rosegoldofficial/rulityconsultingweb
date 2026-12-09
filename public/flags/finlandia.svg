@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256"><defs><clipPath id="c"><circle cx="128" cy="128" r="120"/></clipPath></defs><g clip-path="url(#c)"><svg x="8" y="8" width="240" height="240" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice">
+  <path fill="#fff" d="M0 0h512v512H0z"/>
+  <path fill="#002f6c" d="M0 186.2h512v139.6H0z"/>
+  <path fill="#002f6c" d="M123.2 0h139.6v512H123.1z"/>
+</svg></g><circle cx="128" cy="128" r="124" fill="none" stroke="#ffffff" stroke-width="8"/></svg>
