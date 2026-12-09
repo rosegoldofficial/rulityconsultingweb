@@ -1,3 +1,4 @@
+import { archivo, sourceSerif } from '@/lib/fonts';
 import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 import { Header } from '@/components/layout/Header';
@@ -19,7 +20,15 @@ export function shellMetadata(locale: Locale): Metadata {
     metadataBase: new URL(SITE_URL),
     title: { default: locale === 'pl' ? 'Rulity Consulting – kancelaria prawna dla e-commerce' : 'Rulity Consulting – law firm for e-commerce', template: '%s | Rulity Consulting' },
     applicationName: 'Rulity Consulting',
-    icons: { icon: `${BASE_PATH}/brand/sygnet.svg` },
+    icons: {
+      icon: [
+        { url: `${BASE_PATH}/favicon.ico`, sizes: '48x48' },
+        { url: `${BASE_PATH}/icon.svg`, type: 'image/svg+xml' },
+        { url: `${BASE_PATH}/icon-32.png`, sizes: '32x32', type: 'image/png' },
+      ],
+      apple: [{ url: `${BASE_PATH}/apple-touch-icon.png`, sizes: '180x180' }],
+    },
+    manifest: `${BASE_PATH}/manifest.webmanifest`,
     robots: INDEXABLE ? undefined : { index: false, follow: false },
     formatDetection: { telephone: false },
   };
@@ -31,7 +40,7 @@ export const shellViewport: Viewport = { themeColor: '#1a3c58', width: 'device-w
 export function Shell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const pillars = getPillars(locale).map((p) => ({ key: p.key, name: p.name, slug: p.slug, icon: p.icon }));
   return (
-    <html lang={HTML_LANG[locale]}>
+    <html lang={HTML_LANG[locale]} className={`${archivo.variable} ${sourceSerif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentHeadScript() }} />
         <link rel="preload" href={`${BASE_PATH}/brand/logo-white.svg`} as="image" />

@@ -13,6 +13,7 @@ export const ROUTES = {
   epr: { pl: 'epr', en: 'epr' },
   terms: { pl: 'regulamin-sklepu', en: 'store-terms' },
   nis2: { pl: 'nis2-cyberbezpieczenstwo', en: 'nis2-cybersecurity' },
+  about: { pl: 'o-nas', en: 'about' },
   clients: { pl: 'klienci', en: 'clients' },
   team: { pl: 'zespol', en: 'team' },
   careers: { pl: 'kariera', en: 'careers' },

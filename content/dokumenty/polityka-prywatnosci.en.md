@@ -1,4 +1,5 @@
 ---
+description: 'Rulity Consulting sp. z o.o. privacy policy: who controls your personal data, why we process it and what rights you have.'
 title: Privacy policy
 source: https://rulity.pl/en/polityka-prywatnosci/
 ---

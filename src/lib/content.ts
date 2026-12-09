@@ -23,7 +23,7 @@ function readCollection<T>(dir: string, locale: Locale): Entry<T>[] {
     .filter((f) => f.endsWith(`.${locale}.md`))
     .map((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(full, f), 'utf8'));
-      return { ...(data as T), slug: f.replace(`.${locale}.md`, ''), body: content.trim() } as Entry<T>;
+      return { ...(data as T), slug: (data as { slug?: string }).slug ?? f.replace(`.${locale}.md`, ''), body: content.trim() } as Entry<T>;
     });
   cache.set(key, out);
   return out;
@@ -117,15 +117,23 @@ type HomeShape = {
 };
 export const getHome = (l: Locale) => readSingle<HomeShape>('strony/glowna', l);
 export const getIntro = (l: Locale, which: 'epr' | 'regulaminy') => readSingle<{ title: string }>(`strony/${which}-wstep`, l).body;
+export type AboutShape = {
+  seoTitle: string; seoDescription: string; kicker: string; title: string; lead: string;
+  storyKicker: string; storyTitle: string; story: string[]; storyExample?: boolean; factsTitle: string;
+  valuesKicker: string; valuesTitle: string; values: { icon: string; title: string; text: string }[];
+  milestonesKicker: string; milestonesTitle: string; milestones: { year: string; title: string; text: string }[]; milestonesExample?: boolean;
+  teamTitle: string; teamLead: string; officeTitle: string;
+};
+export const getAbout = (l: Locale) => readSingle<AboutShape>('strony/o-nas', l);
 export const getDocument = (l: Locale, which: 'polityka-prywatnosci' | 'regulamin') => readSingle<{ title: string; source: string }>(`dokumenty/${which}`, l);
 
 // ---------------------------------------------------------------- klienci i mapa
 export const CLIENT_LOGOS = [
-  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp' }, { name: 'SodaStream', file: 'sodastream.webp' }, { name: 'Wojas', file: 'wojas.webp' },
-  { name: 'Kussner', file: 'kussner.webp' }, { name: 'Nesstra', file: 'nesstra.webp' }, { name: 'Khortytsa', file: 'khortytsa.webp' },
-  { name: 'Hardy', file: 'hardy.webp' }, { name: 'Deltologic', file: 'deltologic.webp' }, { name: 'Jurga', file: 'jurga.webp' },
-  { name: 'MAX4', file: 'max4.webp' }, { name: 'Zakazany Długopis', file: 'zakazanydlugopis.webp' }, { name: 'Toys4Boys', file: 'toys4boys.webp' },
-  { name: 'Mr Cleaner', file: 'mrcleaner.webp' }, { name: 'Kaem', file: 'kaem.webp' }, { name: 'Konsmetal', file: 'konsmetal.webp' }, { name: 'Scley', file: 'scley.webp' },
+  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp', w: 600, h: 111 }, { name: 'SodaStream', file: 'sodastream.webp', w: 600, h: 73 }, { name: 'Wojas', file: 'wojas.webp', w: 600, h: 130 },
+  { name: 'Kussner', file: 'kussner.webp', w: 600, h: 103 }, { name: 'Nesstra', file: 'nesstra.webp', w: 600, h: 60 }, { name: 'Khortytsa', file: 'khortytsa.webp', w: 515, h: 150 },
+  { name: 'Hardy', file: 'hardy.webp', w: 300, h: 150 }, { name: 'Deltologic', file: 'deltologic.webp', w: 600, h: 136 }, { name: 'Jurga', file: 'jurga.webp', w: 399, h: 101 },
+  { name: 'MAX4', file: 'max4.webp', w: 600, h: 110 }, { name: 'Zakazany Długopis', file: 'zakazanydlugopis.webp', w: 600, h: 116 }, { name: 'Toys4Boys', file: 'toys4boys.webp', w: 329, h: 51 },
+  { name: 'Mr Cleaner', file: 'mrcleaner.webp', w: 223, h: 54 }, { name: 'Kaem', file: 'kaem.webp', w: 444, h: 150 }, { name: 'Konsmetal', file: 'konsmetal.webp', w: 600, h: 92 }, { name: 'Scley', file: 'scley.webp', w: 262, h: 150 },
 ];
 
 export type MapShape = { id: string; name: string; eu: boolean; d: string; tx: number; ty: number; cx: number; cy: number };

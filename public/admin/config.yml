@@ -40,6 +40,46 @@ collections:
     icon: web
     i18n: true
     files:
+      - name: o-nas
+        label: O nas
+        file: content/strony/o-nas.{{locale}}.md
+        i18n: true
+        preview_path: /o-nas/
+        fields:
+          - { name: seoTitle, label: Tytuł w Google, widget: string, i18n: true }
+          - { name: seoDescription, label: Opis w Google, widget: text, i18n: true }
+          - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+          - { name: title, label: 'Tytuł (*tekst* = kursywa w kolorze)', widget: string, i18n: true }
+          - { name: lead, label: Wprowadzenie, widget: text, i18n: true }
+          - { name: storyKicker, label: 'Sekcja „Kim jesteśmy” – nadtytuł', widget: string, i18n: true }
+          - { name: storyTitle, label: 'Sekcja „Kim jesteśmy” – tytuł', widget: string, i18n: true }
+          - { name: story, label: Akapity, widget: list, field: { name: p, label: Akapit, widget: text }, i18n: true }
+          - { name: storyExample, label: 'Pokaż plakietkę „Przykład – do podmiany”', widget: boolean, required: false, i18n: duplicate }
+          - { name: factsTitle, label: Nagłówek liczb (liczby liczą się same z treści), widget: string, i18n: true }
+          - { name: valuesKicker, label: Wartości – nadtytuł, widget: string, i18n: true }
+          - { name: valuesTitle, label: Wartości – tytuł, widget: string, i18n: true }
+          - name: values
+            label: Wartości
+            widget: list
+            i18n: true
+            fields:
+              - { name: icon, label: Ikona, widget: string, i18n: duplicate }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: text, label: Opis, widget: text, i18n: true }
+          - { name: milestonesKicker, label: Historia – nadtytuł, widget: string, i18n: true }
+          - { name: milestonesTitle, label: Historia – tytuł, widget: string, i18n: true }
+          - name: milestones
+            label: Kamienie milowe
+            widget: list
+            i18n: true
+            fields:
+              - { name: year, label: Rok, widget: string, i18n: duplicate }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: text, label: Opis, widget: text, i18n: true }
+          - { name: milestonesExample, label: 'Pokaż plakietkę „Przykład – do podmiany” przy historii', widget: boolean, required: false, i18n: duplicate }
+          - { name: teamTitle, label: Zespół – tytuł, widget: string, i18n: true }
+          - { name: teamLead, label: Zespół – opis, widget: string, i18n: true }
+          - { name: officeTitle, label: Biuro – tytuł, widget: string, i18n: true }
       - name: glowna
         label: Strona główna
         file: content/strony/glowna.{{locale}}.md

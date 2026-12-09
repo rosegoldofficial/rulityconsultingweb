@@ -8,7 +8,7 @@ import { ui } from '@/i18n/ui';
 import { Arrow } from '../icons/Icon';
 
 /** Karuzela rekomendacji: duży cytat szeryfowy (OFFICIAL) na jasnym tle, automatyczne przełączanie. */
-export function Testimonials({ items, locale }: { items: Reference[]; locale: Locale }) {
+export function Testimonials({ items, locale }: { items: Pick<Reference, 'slug' | 'company' | 'person' | 'role' | 'quote' | 'facts'>[]; locale: Locale }) {
   const t = ui(locale).section;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);

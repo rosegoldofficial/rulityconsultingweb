@@ -1,4 +1,5 @@
 ---
+description: 'Polityka prywatności Rulity Consulting sp. z o.o.: kto jest administratorem danych, w jakim celu je przetwarzamy i jakie prawa Państwu przysługują.'
 title: Polityka prywatności
 source: https://rulity.pl/polityka-prywatnosci/
 ---

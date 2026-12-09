@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { COMPANY, INDEXABLE, SITE_URL, SOCIAL } from './site';
+import { ogImagePath } from './og-registry';
 import { OG_LOCALE, switchPath, type Locale } from '@/i18n/config';
 
 /**
@@ -9,16 +10,28 @@ import { OG_LOCALE, switchPath, type Locale } from '@/i18n/config';
  */
 export function pageMeta({ title, description, path, locale, canonicalSource, image, type = 'website' }: { title: string; description?: string; path: string; locale: Locale; canonicalSource?: string; image?: string; type?: 'website' | 'article' }): Metadata {
   const url = `${SITE_URL}${path}`;
+  // Długie tytuły bez dopisku marki (Google i tak je utnie), opisy przycięte do ~160 znaków.
+  const og = `${SITE_URL}${ogImagePath(path, locale)}`;
+  const fullTitle = title.length > 44 ? { absolute: title } : title;
+  description = clampText(description);
   const pl = `${SITE_URL}${switchPath(path, 'pl')}`;
   const en = `${SITE_URL}${switchPath(path, 'en')}`;
   return {
-    title,
+    title: fullTitle,
     description,
     alternates: { canonical: canonicalSource || url, languages: canonicalSource ? undefined : { pl, en, 'x-default': pl } },
-    openGraph: { title, description, url, siteName: COMPANY.name, locale: OG_LOCALE[locale], type, images: image ? [{ url: image }] : undefined },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, siteName: COMPANY.name, locale: OG_LOCALE[locale], type, images: [{ url: image ?? og, width: 1200, height: 630, alt: title }] },
+    twitter: { card: 'summary_large_image', title, description, images: [image ?? og] },
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   };
+}
+
+export function clampText(t?: string, max = 160) {
+  if (!t) return t;
+  const clean = t.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–-]$/, '') + '…';
 }
 
 export function jsonLd(data: object) {

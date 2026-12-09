@@ -1,4 +1,5 @@
 ---
+description: 'Regulamin serwisu Rulity Consulting: zasady korzystania ze strony, formularzy kontaktowych i usług świadczonych drogą elektroniczną.'
 title: Regulamin
 source: https://rulity.pl/regulamin/
 ---

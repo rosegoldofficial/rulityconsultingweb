@@ -93,28 +93,28 @@ export function CookieBanner() {
             className="fixed inset-x-3 bottom-3 z-[80] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px]"
           >
             <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-20px_rgb(26_60_88/0.45)]">
-              <div className="bg-ink-gradient relative px-6 py-5 text-white">
+              <div className="bg-ink-gradient relative hidden px-6 py-5 text-white sm:block">
                 <div className="flex items-center gap-3">
                   <Icon name="bezpieczenstwo" size={26} fill="rgb(147 185 245 / 0.5)" />
                   <p className="font-semibold">{t.title}</p>
                 </div>
               </div>
-              <div className="px-6 py-5">
-                <p className="text-sm leading-relaxed text-muted">
+              <div className="px-5 py-4 sm:px-6 sm:py-5">
+                <p className="text-[13px] leading-relaxed text-muted sm:text-sm">
                   {t.text}{' '}
                   <Link href={href(locale, 'cookies')} className="font-medium text-blue underline underline-offset-2">
                     {t.policyLink}
                   </Link>
                   .
                 </p>
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => decide(DEFAULT_STATE, 'banner_reject_all')} className="rounded-full border border-ink/15 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40">
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5">
+                  <button type="button" onClick={() => decide(DEFAULT_STATE, 'banner_reject_all')} className="rounded-full border border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink transition-colors sm:py-3 hover:border-ink/40">
                     {t.reject}
                   </button>
-                  <button type="button" onClick={() => decide(ALL_GRANTED, 'banner_accept_all')} className="rounded-full bg-blue px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-600">
+                  <button type="button" onClick={() => decide(ALL_GRANTED, 'banner_accept_all')} className="rounded-full bg-blue px-4 py-2.5 text-sm font-semibold text-white transition-colors sm:py-3 hover:bg-blue-600">
                     {t.accept}
                   </button>
-                  <button type="button" onClick={() => setModal(true)} className="col-span-2 rounded-full px-4 py-2 text-sm font-semibold text-ink underline-offset-4 hover:underline">
+                  <button type="button" onClick={() => setModal(true)} className="col-span-2 rounded-full px-4 py-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline">
                     {t.customize}
                   </button>
                 </div>
@@ -174,7 +174,7 @@ export function CookieBanner() {
                           onClick={() => setState((s) => ({ ...s, [cat]: !s[cat] }))}
                           className={`relative mt-1 h-7 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-blue' : 'bg-ice'} ${info.required ? 'cursor-not-allowed opacity-60' : ''}`}
                         >
-                          <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-transform duration-300 ${on ? 'translate-x-6' : 'translate-x-1'}`} />
+                          <span className={`absolute left-0 top-1 size-5 rounded-full bg-white shadow transition-transform duration-300 ${on ? 'translate-x-6' : 'translate-x-1'}`} />
                         </button>
                       </div>
                       <button type="button" onClick={() => setExpanded(expanded === cat ? null : cat)} className="mt-3 text-xs font-semibold text-blue" aria-expanded={expanded === cat}>

@@ -30,6 +30,7 @@ export function Footer({ locale }: { locale: Locale }) {
       title: f.firm,
       links: [
         { label: f.packages, href: href(locale, 'offer') },
+        { label: t.nav.about, href: href(locale, 'about') },
         { label: f.clients, href: href(locale, 'clients') },
         { label: t.nav.team, href: href(locale, 'team') },
         { label: f.partners, href: href(locale, 'partners') },

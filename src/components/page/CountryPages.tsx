@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { PageHero } from './PageHero';
 import { ArticleBody } from './ArticleBody';
 import { CtaBand } from './CtaBand';
-import { EuropeMap } from '../home/EuropeMap';
+import { LazyMap } from '../home/LazyMap';
 import { mapCountries } from '../home/Sections';
 import { Flag } from '../ui/Flag';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -40,7 +40,7 @@ export function CountryHub({ kind, items, intro, hubMd, locale }: { kind: Kind; 
         title={intro.title}
         lead={intro.lead}
         size="lg"
-        aside={<EuropeMap countries={mapCountries(locale)} variant="dark" autoplay className="hidden aspect-[10/9] w-full lg:block" />}
+        aside={<LazyMap countries={mapCountries(locale)} variant="dark" autoplay className="hidden aspect-[10/9] w-full lg:block" />}
       />
       <section className="py-24" data-section="country_grid">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
@@ -97,7 +97,7 @@ export function CountryDetail({ kind, item, all, otherExists, locale }: { kind: 
         lead={item.description}
         aside={
           <div className="relative hidden lg:block">
-            <EuropeMap countries={mapCountries(locale)} variant="dark" focus={item.mapIdx} interactive={false} className="aspect-[10/9] w-full" />
+            <LazyMap countries={mapCountries(locale)} variant="dark" focus={item.mapIdx} interactive={false} className="aspect-[10/9] w-full" />
           </div>
         }
       >

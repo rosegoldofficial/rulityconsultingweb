@@ -1,3 +1,4 @@
+import { archivo, sourceSerif } from '@/lib/fonts';
 import './globals.css';
 import type { Metadata } from 'next';
 import { BASE_PATH } from '@/lib/site';
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: '404 – Rulity Consulting', robots: 
 /** Strona 404 dla obu języków (adresy, których nie ma w serwisie). */
 export default function GlobalNotFound() {
   return (
-    <html lang="pl">
+    <html lang="pl" className={`${archivo.variable} ${sourceSerif.variable}`}>
       <body className="bg-ink-gradient grid min-h-screen place-items-center px-6 text-white">
         <div className="max-w-xl text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}

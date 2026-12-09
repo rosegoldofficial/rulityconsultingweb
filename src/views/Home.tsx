@@ -54,7 +54,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <section data-section="testimonials" className="bg-paper-gradient py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading number="06" kicker={h.testimonials.kicker} title={h.testimonials.title} aside={<Button href={href(locale, 'clients')} variant="ghost" track="testimonials_all">{t.section.allReferences}</Button>} />
-          <Testimonials items={getReferences(locale)} locale={locale} />
+          <Testimonials items={getReferences(locale).map((r) => ({ slug: r.slug, company: r.company, person: r.person, role: r.role, quote: [r.quote.find((q) => q.length > 80 && q.length < 260) ?? r.quote[0]], facts: r.facts.slice(0, 1) }))} locale={locale} />
         </div>
       </section>
       <Ecosystem locale={locale} />

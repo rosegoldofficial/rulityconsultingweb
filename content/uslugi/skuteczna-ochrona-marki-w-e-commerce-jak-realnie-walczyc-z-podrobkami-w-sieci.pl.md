@@ -1,4 +1,5 @@
 ---
+description: 'Ochrona marki w e-commerce: monitoring marketplace, zgłoszenia naruszeń, usuwanie podróbek i ofert łamiących znak towarowy. Sprawdź, jak działamy.'
 title: Skuteczna ochrona marki w e-commerce – jak realnie walczyć z podróbkami w sieci
 name: Ochrona marki i podróbki w sieci
 excerpt: Procedury usuwania naruszeń, blokowanie podróbek i egzekwowanie praw do marki w internecie.

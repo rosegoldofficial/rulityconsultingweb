@@ -27,7 +27,7 @@ function buildNav(locale: Locale, pillars: NavPillar[]) {
     },
     { label: t.packages, href: href(locale, 'offer') },
     { label: t.clients, href: href(locale, 'clients') },
-    { label: t.team, href: href(locale, 'team') },
+    { label: t.about, href: href(locale, 'about') },
     { label: t.insights, href: href(locale, 'insights') },
     { label: t.careers, href: href(locale, 'careers') },
   ];
@@ -66,7 +66,7 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
     document.documentElement.style.overflow = mobile ? 'hidden' : '';
   }, [mobile]);
 
-  const light = !scrolled && !mobile;
+  const light = mobile || !scrolled;
   const home = href(locale, 'home');
   const otherHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${switchPath(pathname, other)}`;
 

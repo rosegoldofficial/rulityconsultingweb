@@ -4,7 +4,8 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useEffect, useRef, useState } from 'react';
 import { SplitWords } from '../motion/SplitWords';
 import { Magnetic } from '../motion/Magnetic';
-import { EuropeMap, type MapCountry } from './EuropeMap';
+import type { MapCountry } from './EuropeMap';
+import { LazyMap } from './LazyMap';
 import { Rich } from '../ui/Rich';
 import type { Locale } from '@/i18n/config';
 import { href } from '@/i18n/config';
@@ -46,22 +47,20 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
 
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:px-10">
         <motion.div style={{ y: textY }}>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+          <div className="anim-rise">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
               <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">{data.badge}</span>
               {data.tagline}
             </span>
-          </motion.div>
+          </div>
 
           <h1 className="display mt-8 text-[clamp(2.5rem,4.4vw,4.15rem)] leading-[1.03]">
             <SplitWords text={data.title} accentClass="text-kicker italic" delay={0.15} />
           </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-ice md:text-xl"
+          <div
+            style={{ animationDelay: '0.5s' }}
+            className="anim-rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-ice md:text-xl"
           >
             <span>{data.rotatorPrefix}</span>
             <span className="relative inline-flex h-10 min-w-[220px] items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] pl-1.5 pr-4 backdrop-blur" aria-live="polite">
@@ -79,22 +78,18 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
                 </motion.span>
               </AnimatePresence>
             </span>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice/90 md:text-lg"
+          <p
+            style={{ animationDelay: '0.6s' }}
+            className="anim-lift mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice/90 md:text-lg"
           >
             <Rich text={data.lead} strong="font-semibold text-white" />
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+          <div
+            style={{ animationDelay: '0.75s' }}
+            className="anim-rise mt-10 flex flex-wrap items-center gap-4"
           >
             <Magnetic>
               <Link href={href(locale, 'contact')} data-track="hero_consultation" className="group inline-flex items-center gap-3 rounded-full bg-blue py-2 pl-6 pr-2 font-semibold text-white shadow-[0_18px_50px_-15px_rgb(37_99_235/0.9)] transition-colors hover:bg-blue-600">
@@ -108,13 +103,13 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
               <Icon name="rynki-ue" size={20} fill="rgb(147 185 245 / 0.45)" />
               {data.ctaSecondary}
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
         <motion.div style={{ y: mapY }} className="relative">
-          <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}>
-            <EuropeMap countries={countries} variant="dark" autoplay className="aspect-[10/9] w-full" />
-          </motion.div>
+          <div className="anim-rise peer" style={{ animationDuration: '1.4s', animationDelay: '0.3s' }}>
+            <LazyMap eager countries={countries} variant="dark" autoplay autoTip={false} className="aspect-[10/9] w-full" />
+          </div>
 
           {/* pływające karty */}
           <FloatCard className="left-0 top-[6%] hidden sm:block" delay={1.2}>
@@ -151,15 +146,10 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
 
 function FloatCard({ children, className = '', delay = 1, float = 6 }: { children: React.ReactNode; className?: string; delay?: number; float?: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`absolute z-10 ${className}`}
-    >
+    <div style={{ animationDelay: `${delay}s` }} className={`anim-pop absolute z-10 transition-opacity duration-300 peer-hover:pointer-events-none peer-hover:opacity-0 ${className}`}>
       <div className="rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-white shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] backdrop-blur-xl" style={{ animation: `float ${float}s ease-in-out infinite` }}>
         {children}
       </div>
-    </motion.div>
+    </div>
   );
 }

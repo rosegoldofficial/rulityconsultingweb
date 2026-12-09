@@ -1,4 +1,5 @@
 ---
+description: 'Rulity Consulting terms of service: rules for using the website, contact forms and services provided electronically.'
 title: Terms of service
 source: https://rulity.pl/en/regulamin/
 ---

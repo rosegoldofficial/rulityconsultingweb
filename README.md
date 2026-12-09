@@ -101,14 +101,16 @@ Panel jest pod adresem **`/admin/`** (podgląd: https://rosegoldofficial.github.
 | `/regulamin-sklepu/`, `/regulamin-sklepu/[kraj]/` | Regulaminy sklepów na rynki europejskie | 1 + 30 |
 | `/nis2-cyberbezpieczenstwo/` | NIS2 i UKSC | 1 |
 | `/klienci/`, `/klienci/[firma]/` | Logotypy i pisemne referencje (z PDF) | 1 + 9 |
+| `/o-nas/` | O firmie: kim jesteśmy, liczby, obszary, zasady, historia, biuro | 1 |
 | `/zespol/` | Zespół i zasady pracy | 1 |
 | `/kariera/` | Otwarte rekrutacje | 1 |
-| `/wiedza/`, `/wiedza/[artykuł]/` | Publikacje z filtrem tematów | 1 + 26 |
+| `/wiedza/`, `/wiedza/[artykuł]/` | Publikacje z filtrem tematów | 1 + 25 |
 | `/partnerzy/` | Partnerzy według kategorii | 1 |
-| `/kontakt/` | Dane kontaktowe, opiekun klientów, formularz | 1 |
+| `/kontakt/` | Dane kontaktowe, opiekun klientów, formularz CRM Rulity | 1 |
 | `/polityka-cookies/` | Polityka cookies (generowana z rejestru) | 1 |
 | `/polityka-prywatnosci/`, `/regulamin/` | Dokumenty prawne (kopia z rulity.pl) | 2 |
 | `/en/…` | Ta sama struktura po angielsku | 136 |
+| `/og/…/og.png` | Obrazki do udostępniania linków (1200×630), jeden na podstronę | 262 |
 | `/admin/` | Panel treści (CMS) | – |
 
 ## Design
@@ -174,6 +176,10 @@ Teksty strony głównej, stron zbiorczych, nagłówków i kart są napisane od n
 - `sitemap.xml` zawiera tylko podstrony z własną treścią.
 - Na podglądzie strona ma `noindex` i blokadę w `robots.txt`. Zdejmuje je `NEXT_PUBLIC_INDEXABLE=1`.
 - Adresy kończą się „/” (tak jak na rulity.pl).
+- **Obrazki do udostępniania (Open Graph)** powstają przy budowaniu dla każdej podstrony: logo, nadtytuł, tytuł i flaga kraju (`src/app/og/[...path]/route.tsx`, lista w `src/lib/og-registry.ts`). Czcionki do obrazków są w `assets/og/`.
+- **Favicony:** `favicon.ico`, `icon.svg`, `icon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, wersja maskable i `manifest.webmanifest` w `public/`.
+- Długie tytuły (ponad 44 znaki) nie dostają dopisku „| Rulity Consulting”, a opisy są przycinane do 160 znaków.
+- **Wydajność:** tekst w hero animuje się w czystym CSS (widoczny bez JS), mapa Europy ładuje się dopiero przy przewijaniu, czcionki ładuje `next/font` (bez przeskoku układu). Pomiar mobilny z realnym spowolnieniem sieci: strona główna LCP 2,1 s, CLS 0.
 
 ## Cookies i pomiar
 
@@ -247,11 +253,12 @@ Na rulity.pl działa kontener `GTM-PG2G83NN`. Na nowej stronie pomiar jest przyg
 | Obszar | Co zostało | Gdzie |
 |---|---|---|
 | Zespół | 4 osoby to przykłady (lorem ipsum), oznaczone plakietką na stronie. Brakuje stanowiska Wojciecha Norka i zdjęć zespołu | panel CMS → Zespół |
-| Formularz kontaktowy | Nic nie wysyła, tylko mierzy kliknięcia. Do podłączenia jest formularz CRM Rulity z rulity.pl (`rulity-crm.vercel.app/w.html?f=www-form`) albo wysyłka e-mail | `src/components/page/ContactForm.tsx`, adres w panelu → Ustawienia firmy |
+| Formularz kontaktowy | Działa: osadzony formularz `www-form` z CRM Rulity (ten sam co na rulity.pl). CRM nie przyjmuje wysyłek z innych domen, więc nie da się go zastąpić własnym formularzem bez zmiany w CRM. Do decyzji: osobny formularz w CRM dla rulityconsulting.pl (np. `f=rulityconsulting`), wersja angielska formularza i zdarzenie „wysłano” (wymaga `postMessage` w widżecie CRM) | `src/components/page/ContactForm.tsx`, adres w panelu → Ustawienia firmy |
+| O nas | Historia firmy i kamienie milowe to przykłady (lorem ipsum) z plakietką | panel CMS → Strony → O nas |
 | Dokumenty prawne | Polityka prywatności i regulamin to kopia z rulity.pl. Do zmiany adres serwisu i zakres przetwarzania | panel CMS → Dokumenty prawne |
 | Cookies | Przed startem usunąć z rejestru narzędzia, których firma nie włączy | `src/lib/cookies-registry.ts` |
 | Pomiar | Wybór kontenera GTM (patrz [Decyzje do podjęcia](#decyzje-do-podjęcia)) | ustawienia repozytorium |
 | Teksty | Stopniowe przepisywanie przeniesionych treści i zdejmowanie canonical do rulity.pl | panel CMS, `content/` |
 | Wersja EN | Przegląd tłumaczeń przeniesionych z rulity.pl/en i wygenerowanych metadanych krajów | panel CMS |
 | Panel CMS | Logowanie OAuth (opcjonalnie, obecnie działa token) i nadanie dostępu osobom z zespołu | `docs/CMS.md` |
-| Domena | Podpięcie rulityconsulting.pl i włączenie indeksowania | hosting, zmienne środowiskowe |
+| Domena | Podpięcie rulityconsulting.pl i włączenie indeksowania. Obrazki do udostępniania wskazują już adresy na rulityconsulting.pl, więc podgląd linków zadziała po podpięciu domeny | hosting, zmienne środowiskowe |

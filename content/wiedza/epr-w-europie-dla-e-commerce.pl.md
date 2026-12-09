@@ -1,4 +1,5 @@
 ---
+description: 'EPR w Europie dla e-commerce: które kraje wymagają rejestracji, kiedy potrzebny jest upoważniony przedstawiciel i jak przygotować się do kontroli marketplace.'
 title: EPR w Europie dla e-commerce – obowiązki, rejestracja i ryzyko blokady sprzedaży
 date: '2026-07-07'
 updated: '2026-07-08'

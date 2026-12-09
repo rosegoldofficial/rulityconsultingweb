@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 
 /** Mapa strony – podstrony z własną treścią na rulityconsulting.pl, w obu językach, z alternatywami hreflang. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const keys: RouteKey[] = ['home', 'services', 'offer', 'clients', 'team', 'contact', 'cookies'];
+  const keys: RouteKey[] = ['home', 'services', 'offer', 'about', 'clients', 'team', 'contact', 'cookies'];
   const pairs = [...keys.map((k) => [href('pl', k), href('en', k)]), ...getPillars('pl').map((p) => [href('pl', 'offer', p.slug), href('en', 'offer', p.slug)])];
   const now = new Date();
   return pairs.flatMap(([pl, en]) =>

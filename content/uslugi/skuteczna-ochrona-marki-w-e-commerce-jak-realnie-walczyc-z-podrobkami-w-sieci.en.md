@@ -1,4 +1,5 @@
 ---
+description: 'Brand protection in e-commerce: marketplace monitoring, infringement reports and takedowns of counterfeits and listings that violate your trademark.'
 title: Brand protection and online counterfeits
 name: Brand protection and online counterfeits
 excerpt: Takedown procedures, blocking counterfeits and enforcing brand rights online.

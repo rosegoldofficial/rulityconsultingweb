@@ -12,7 +12,7 @@ import { Flag } from '../ui/Flag';
 import { Button, Kicker } from '../ui/Button';
 import { Sygnet } from '../ui/Logo';
 import { Rich } from '../ui/Rich';
-import { EuropeMap } from './EuropeMap';
+import { LazyMap } from './LazyMap';
 
 type L = { locale: Locale };
 
@@ -61,7 +61,7 @@ export function ClientLogos({ locale }: L) {
       <Marquee className="mt-10" speed={50}>
         {CLIENT_LOGOS.map((l) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} className="h-9 w-auto max-w-[170px] object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0 md:h-11" loading="lazy" />
+          <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="h-9 w-auto max-w-[170px] object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0 md:h-11" loading="lazy" />
         ))}
       </Marquee>
     </section>
@@ -138,7 +138,7 @@ export function MapSection({ locale }: L) {
         </div>
         <Reveal delay={0.1} className="relative">
           <div className="bg-paper-gradient relative overflow-hidden rounded-[40px] border border-ice p-4 sm:p-8">
-            <EuropeMap countries={mapCountries(locale)} variant="light" className="aspect-[10/9] w-full" />
+            <LazyMap countries={mapCountries(locale)} variant="light" className="aspect-[10/9] w-full" />
             <div className="absolute bottom-5 left-6 flex items-center gap-4 text-xs text-muted">
               <span className="flex items-center gap-2">
                 <span className="size-3 rounded-[3px] bg-[#a9c7e6]" />

@@ -6,16 +6,10 @@
    30% OFFICIAL (szeryfowe tytuły Source Serif 4, cienkie linie, numeracja)
    ------------------------------------------------------------------ */
 
-@font-face { font-family: 'Archivo'; src: url('../../public/fonts/Archivo-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Archivo'; src: url('../../public/fonts/Archivo-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Archivo'; src: url('../../public/fonts/Archivo-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Archivo'; src: url('../../public/fonts/Archivo-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Source Serif 4'; src: url('../../public/fonts/SourceSerif4-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Source Serif 4'; src: url('../../public/fonts/SourceSerif4-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 
 @theme {
-  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 
   /* MODERN */
   --color-ink: #1a3c58;
@@ -175,4 +169,14 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Wejścia hero w CSS: działają od pierwszego malowania, bez czekania na JS (LCP). */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes lift { from { transform: translateY(16px); } to { transform: none; } }
+@keyframes word-in { from { transform: translateY(110%) rotate(2deg); } to { transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: none; } }
+.anim-rise { animation: rise 0.9s var(--ease-out-expo) backwards; }
+.anim-lift { animation: lift 0.9s var(--ease-out-expo) backwards; }
+.anim-word { animation: word-in 1.05s var(--ease-out-expo) backwards; }
+.anim-pop { animation: pop-in 0.9s var(--ease-out-expo) backwards; }

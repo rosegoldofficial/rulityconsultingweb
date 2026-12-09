@@ -1,9 +1,8 @@
-'use client';
-import { motion, useReducedMotion } from 'motion/react';
-
-/** Tytuł pojawiający się słowo po słowie (maska + przesunięcie). Fragment w *gwiazdkach* = akcent. */
+/**
+ * Tytuł pojawiający się słowo po słowie (maska + przesunięcie, czysty CSS – tekst widoczny bez JS).
+ * Fragment w *gwiazdkach* = akcent.
+ */
 export function SplitWords({ text, className = '', delay = 0, accentClass = 'text-blue italic' }: { text: string; className?: string; delay?: number; accentClass?: string }) {
-  const reduce = useReducedMotion();
   const tokens = text.split(/(\*[^*]+\*|\n)/).filter(Boolean);
   let i = 0;
   return (
@@ -17,15 +16,10 @@ export function SplitWords({ text, className = '', delay = 0, accentClass = 'tex
           if (!w) return null;
           const idx = i++;
           return (
-            <span key={`${ti}-${wi}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-              <motion.span
-                className={`inline-block will-change-transform ${accent ? accentClass : ''}`}
-                initial={reduce ? false : { y: '110%', rotate: 2 }}
-                animate={{ y: '0%', rotate: 0 }}
-                transition={{ duration: 1.05, delay: delay + idx * 0.055, ease: [0.16, 1, 0.3, 1] }}
-              >
+            <span key={`${ti}-${wi}`} className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className={`anim-word inline-block ${accent ? accentClass : ''}`} style={{ animationDelay: `${(delay + idx * 0.055).toFixed(3)}s` }}>
                 {w}
-              </motion.span>
+              </span>
             </span>
           );
         });

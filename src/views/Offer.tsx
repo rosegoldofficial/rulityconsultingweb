@@ -103,7 +103,7 @@ export const pillarParams = (locale: Locale) => getPillars(locale).map((p) => ({
 export function pillarMeta(locale: Locale, slug: string) {
   const p = getPillars(locale).find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta({ title: p.name, description: p.lead, path: href(locale, 'offer', slug), locale });
+  return pageMeta({ title: locale === 'pl' ? `${p.name} – obszar praktyki i usługi` : `${p.name} – practice area and services`, description: p.lead, path: href(locale, 'offer', slug), locale });
 }
 
 export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {

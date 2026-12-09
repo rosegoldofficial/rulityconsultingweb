@@ -17,11 +17,14 @@ export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale 
   const p = pillars[active];
   return (
     <div className="mt-16 grid gap-8 lg:grid-cols-[0.9fr_1.6fr] lg:gap-14">
-      <div className="lg:sticky lg:top-28 lg:self-start" role="tablist" aria-label={t.section.serviceAreas}>
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div role="tablist" aria-label={t.section.serviceAreas}>
         {pillars.map((pl, i) => (
           <button
             key={pl.key}
             role="tab"
+            id={`tab-${pl.key}`}
+            aria-controls="pillar-panel"
             aria-selected={active === i}
             onClick={() => setActive(i)}
             onMouseEnter={() => setActive(i)}
@@ -29,10 +32,11 @@ export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale 
           >
             {active === i && <motion.span layoutId="pillar-line" className="absolute -top-px left-0 h-[2px] w-full bg-blue" />}
             <span className={`font-serif text-sm ${active === i ? 'text-blue' : 'text-muted'}`}>{pl.number}</span>
-            <span className={`flex-1 text-2xl font-bold tracking-[-0.02em] transition-colors md:text-[1.7rem] ${active === i ? 'text-ink' : 'text-ink/40 group-hover:text-ink/70'}`}>{pl.name}</span>
+            <span className={`flex-1 text-2xl font-bold tracking-[-0.02em] transition-colors md:text-[1.7rem] ${active === i ? 'text-ink' : 'text-muted group-hover:text-ink'}`}>{pl.name}</span>
             <ArrowUpRight size={22} className={`transition-all duration-500 ${active === i ? 'rotate-45 text-blue' : 'text-ink/30'}`} />
           </button>
         ))}
+        </div>
         <div className="border-t border-ice pt-6">
           <Link href={href(locale, 'services')} className="inline-flex items-center gap-2 font-semibold text-blue">
             {t.nav.mega.all} <Arrow size={16} />
@@ -44,6 +48,8 @@ export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale 
         <motion.div
           key={p.key}
           role="tabpanel"
+          id="pillar-panel"
+          aria-labelledby={`tab-${p.key}`}
           initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
