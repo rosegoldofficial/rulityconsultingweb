@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
-import { asset } from '@/lib/site';
+import { asset, mediaSrcSet } from '@/lib/site';
 import { track } from '@/lib/tracking';
 import { Arrow } from '../icons/Icon';
 
@@ -64,7 +64,7 @@ export function ArticleGrid({ articles, locale, categories, active = 'all' }: { 
               <Link href={href(locale, 'insights', first.slug)} className="group mt-10 grid overflow-hidden rounded-[32px] border border-ice bg-white md:grid-cols-2">
                 <div className="aspect-[16/11] overflow-hidden bg-ice md:aspect-auto">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {first.image && <img src={asset(first.image)} alt="" className="size-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />}
+                  {first.image && <img src={asset(first.image)} srcSet={mediaSrcSet(first.image)} sizes="(max-width: 768px) 100vw, 640px" alt="" className="size-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />}
                 </div>
                 <div className="flex flex-col justify-center p-8 lg:p-12">
                   <p className="kicker text-blue">{t.section.latest}</p>
@@ -94,7 +94,7 @@ export function ArticleGrid({ articles, locale, categories, active = 'all' }: { 
                   <Link key={a.slug} href={href(locale, 'insights', a.slug)} className="group flex flex-col overflow-hidden rounded-[24px] border border-ice bg-white transition-all hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                     <div className="aspect-[16/10] overflow-hidden bg-ice">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {a.image && <img src={asset(a.image)} alt="" className="size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" loading="lazy" />}
+                      {a.image && <img src={asset(a.image)} srcSet={mediaSrcSet(a.image)} sizes="(max-width: 768px) 100vw, 420px" alt="" className="size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" loading="lazy" />}
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <p className="text-xs text-muted">

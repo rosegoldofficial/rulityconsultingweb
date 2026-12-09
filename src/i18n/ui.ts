@@ -5,7 +5,7 @@ import type { Locale } from './config';
 const pl = {
   langName: 'Polski',
   otherLang: 'EN',
-  otherLangLabel: 'English version',
+  otherLangLabel: 'EN – English version',
   skip: 'Przejdź do treści',
   home: 'Strona główna',
   nav: {
@@ -181,7 +181,7 @@ type Dict = typeof pl;
 const en: Dict = {
   langName: 'English',
   otherLang: 'PL',
-  otherLangLabel: 'Wersja polska',
+  otherLangLabel: 'PL – wersja polska',
   skip: 'Skip to content',
   home: 'Home',
   nav: {

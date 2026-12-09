@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CLIENT_LOGOS, getArticles, getEpr, getHome, getMapCountries, getPartners, getRegulaminy, formatDate } from '@/lib/content';
-import { asset, CONTACT_PERSON, COMPANY, tel } from '@/lib/site';
+import { asset, CONTACT_PERSON, COMPANY, tel, mediaSrcSet } from '@/lib/site';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 import { Reveal, Stagger, StaggerItem } from '../motion/Reveal';
@@ -239,7 +239,7 @@ export function Knowledge({ locale }: L) {
                 <div className="aspect-[16/10] overflow-hidden bg-ice">
                   {a.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={asset(a.image)} alt="" className="size-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" loading="lazy" />
+                    <img src={asset(a.image)} srcSet={mediaSrcSet(a.image)} sizes="(max-width: 768px) 100vw, 420px" alt="" className="size-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" loading="lazy" />
                   )}
                 </div>
                 <div className="p-6">

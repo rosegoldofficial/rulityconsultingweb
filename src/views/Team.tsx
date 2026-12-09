@@ -39,7 +39,7 @@ export function TeamView({ locale }: { locale: Locale }) {
                       <span className="absolute bottom-6 left-7 text-xs text-kicker">{t.section.photoPlaceholder}</span>
                     </>
                   )}
-                  {m.example && <span className="absolute right-5 top-5 rounded-full bg-gold/90 px-3 py-1 text-xs font-semibold text-white">{t.section.exampleBadge}</span>}
+                  {m.example && <span className="absolute right-5 top-5 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">{t.section.exampleBadge}</span>}
                 </div>
                 <div className="p-7">
                   <p className="text-xl font-bold text-ink">{m.name}</p>

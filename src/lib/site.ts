@@ -39,3 +39,10 @@ export const SOCIAL = firma.social;
 export const LINKS = { calendly: firma.calendly, crmForm: firma.crmForm, rulity: 'https://rulity.pl' };
 
 export const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
+
+/** srcset dla obrazków treści: wersja 640 px (public/media/sm/) dla telefonów + oryginał. */
+export function mediaSrcSet(path: string): string | undefined {
+  if (!path.startsWith('/media/') || path.startsWith('/media/sm/')) return undefined;
+  const name = path.split('/').pop();
+  return `${asset(`/media/sm/${name}`)} 640w, ${asset(path)} 1280w`;
+}

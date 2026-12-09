@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { ARTICLE_CATEGORIES, formatDate, getArticles, getTeam, readingTime, type Article, type ArticleCategory } from '@/lib/content';
 import { ShareButtons } from '@/components/page/ShareButtons';
 import { Sygnet } from '@/components/ui/Logo';
-import { asset, SITE_URL, COMPANY } from '@/lib/site';
+import { asset, mediaSrcSet, SITE_URL, COMPANY } from '@/lib/site';
 import { jsonLd, pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
@@ -96,7 +96,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
         before={
           a.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={asset(a.image)} alt="" className="mb-12 aspect-[16/9] w-full max-w-[760px] rounded-[24px] border border-ice object-cover" />
+            <img src={asset(a.image)} srcSet={mediaSrcSet(a.image)} sizes="(max-width: 800px) 100vw, 760px" alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="mb-12 aspect-[16/9] h-auto w-full max-w-[760px] rounded-[24px] border border-ice object-cover" />
           ) : undefined
         }
         after={
@@ -132,7 +132,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
                 <Link key={r.slug} href={href(locale, 'insights', r.slug)} data-track="related_article" className="spotlight group flex h-full flex-col overflow-hidden rounded-[24px] border border-ice bg-white transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   {r.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={asset(r.image)} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                    <img src={asset(r.image)} srcSet={mediaSrcSet(r.image)} sizes="(max-width: 768px) 100vw, 420px" alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                   )}
                   <span className="flex flex-1 flex-col p-6">
                     <span className="text-xs text-muted">{formatDate(r.date, locale)}</span>

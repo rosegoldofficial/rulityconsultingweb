@@ -18,7 +18,7 @@ export function CaseStudy({ r, locale, compact = false }: { r: Reference; locale
       <div className="relative">
         <div className="flex flex-wrap items-center gap-3">
           <p className="kicker text-kicker">Case study</p>
-          {c.example && <span className="rounded-full bg-gold/90 px-3 py-1 text-xs font-semibold text-white">{ui(locale).section.exampleBadge}</span>}
+          {c.example && <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">{ui(locale).section.exampleBadge}</span>}
         </div>
         {compact && <p className="mt-3 text-2xl font-bold">{r.company}</p>}
         <ol className={`mt-8 grid gap-6 ${compact ? '' : 'md:grid-cols-3'}`}>

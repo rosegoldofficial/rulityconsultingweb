@@ -21,7 +21,7 @@ export function aboutMeta(locale: Locale) {
 }
 
 function ExampleBadge({ locale }: { locale: Locale }) {
-  return <span className="inline-flex rounded-full bg-gold/90 px-3 py-1 text-xs font-semibold text-white">{ui(locale).section.exampleBadge}</span>;
+  return <span className="inline-flex rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">{ui(locale).section.exampleBadge}</span>;
 }
 
 export function AboutView({ locale }: { locale: Locale }) {
