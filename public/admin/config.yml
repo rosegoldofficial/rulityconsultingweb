@@ -80,6 +80,28 @@ collections:
           - { name: teamTitle, label: Zespół – tytuł, widget: string, i18n: true }
           - { name: teamLead, label: Zespół – opis, widget: string, i18n: true }
           - { name: officeTitle, label: Biuro – tytuł, widget: string, i18n: true }
+      - name: kalendarz
+        label: Kalendarz zmian w przepisach
+        file: content/strony/kalendarz.{{locale}}.md
+        i18n: true
+        preview_path: /kalendarz-przepisow/
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - { name: lead, label: Wprowadzenie, widget: text, i18n: true }
+          - { name: seoTitle, label: Tytuł w Google, widget: string, i18n: true }
+          - { name: seoDescription, label: Opis w Google, widget: text, i18n: true }
+          - { name: verified, label: 'Daty zweryfikowane przez prawników (ukrywa plakietkę)', widget: boolean, required: false, i18n: duplicate }
+          - name: items
+            label: Terminy
+            widget: list
+            i18n: true
+            fields:
+              - { name: date, label: Data, widget: datetime, format: YYYY-MM-DD, time_format: false, i18n: duplicate }
+              - { name: tag, label: Etykieta (np. PPWR), widget: string, i18n: true }
+              - { name: title, label: Tytuł, widget: string, i18n: true }
+              - { name: text, label: Opis, widget: text, i18n: true }
+              - { name: who, label: Kogo dotyczy, widget: string, i18n: true }
+              - { name: link, label: 'Link (polska ścieżka bez ukośników, np. epr albo uslugi/rejestracja-znaku-towarowego)', widget: string, required: false, i18n: duplicate }
       - name: glowna
         label: Strona główna
         file: content/strony/glowna.{{locale}}.md
@@ -102,6 +124,23 @@ collections:
               - { name: cta, label: Przycisk główny, widget: string, i18n: true }
               - { name: ctaSecondary, label: Przycisk drugi, widget: string, i18n: true }
               - { name: cards, label: 'Pływające karty („góra|dół”)', widget: list, i18n: true }
+          - name: compare
+            label: 'Sekcja „Zwykle / Z Rulity”'
+            widget: object
+            i18n: true
+            fields:
+              - { name: kicker, label: Nadtytuł, widget: string, i18n: true }
+              - { name: title, label: 'Tytuł (*tekst* = kursywa)', widget: string, i18n: true }
+              - { name: lead, label: Opis, widget: text, i18n: true }
+              - { name: beforeLabel, label: 'Etykieta „Zwykle”', widget: string, i18n: true }
+              - { name: afterLabel, label: 'Etykieta „Z Rulity”', widget: string, i18n: true }
+              - name: items
+                label: Porównania
+                widget: list
+                i18n: true
+                fields:
+                  - { name: before, label: Zwykle, widget: string, i18n: true }
+                  - { name: after, label: Z Rulity, widget: string, i18n: true }
           - name: kpis
             label: Liczby pod hero
             widget: list
@@ -238,6 +277,51 @@ collections:
       - { name: faq, label: FAQ, widget: list, i18n: true, fields: [{ name: q, label: Pytanie, widget: string, i18n: true }, { name: a, label: Odpowiedź, widget: text, i18n: true }] }
       - { name: source, label: Źródło na rulity.pl, widget: string, required: false, i18n: duplicate }
 
+  - name: branze
+    label: Branże
+    label_singular: Branża
+    icon: category
+    folder: content/branze
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: '{{name}}'
+    summary: '{{name}}'
+    sortable_fields: [order, name]
+    preview_path: /branze/{{slug}}/
+    fields:
+      - { name: name, label: Nazwa, widget: string, i18n: true }
+      - { name: title, label: 'Tytuł (*tekst* = kursywa)', widget: string, i18n: true }
+      - { name: lead, label: Wprowadzenie, widget: text, i18n: true }
+      - { name: seoTitle, label: Tytuł w Google, widget: string, i18n: true }
+      - { name: seoDescription, label: Opis w Google, widget: text, i18n: true }
+      - { name: icon, label: Ikona, widget: string, i18n: duplicate }
+      - { name: order, label: Kolejność, widget: number, i18n: duplicate }
+      - name: problems
+        label: Typowe problemy
+        widget: list
+        i18n: true
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - { name: text, label: Opis, widget: text, i18n: true }
+      - name: obligations
+        label: Obowiązki
+        widget: list
+        i18n: true
+        fields:
+          - { name: title, label: Tytuł, widget: string, i18n: true }
+          - { name: text, label: Opis, widget: text, i18n: true }
+          - { name: link, label: 'Link (polska ścieżka, np. epr)', widget: string, required: false, i18n: duplicate }
+      - { name: services, label: Powiązane usługi, widget: relation, collection: uslugi, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true, i18n: duplicate }
+      - { name: case, label: Case study (referencja), widget: relation, collection: referencje, value_field: '{{slug}}', search_fields: [company], display_fields: [company], required: false, i18n: duplicate }
+      - name: faq
+        label: FAQ
+        widget: list
+        i18n: true
+        fields:
+          - { name: q, label: Pytanie, widget: string, i18n: true }
+          - { name: a, label: Odpowiedź, widget: text, i18n: true }
   - name: uslugi
     label: Usługi
     label_singular: Usługa

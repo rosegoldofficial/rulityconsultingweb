@@ -19,18 +19,37 @@ export function clientsMeta(locale: Locale) {
 
 export function ClientsView({ locale }: { locale: Locale }) {
   const p = ui(locale).pages.clients;
+  const refs = getReferences(locale);
   return (
     <>
       <PageHero locale={locale} crumbs={[{ name: p.crumb, path: href(locale, 'clients') }]} kicker={p.kicker} title={p.h1} lead={p.lead} />
       <section className="py-24" data-section="client_logos">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {CLIENT_LOGOS.map((l) => (
-              <StaggerItem key={l.file} className="group grid h-28 place-items-center rounded-[20px] border border-ice bg-white px-6 transition-colors hover:border-blue/30">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
-              </StaggerItem>
-            ))}
+            {CLIENT_LOGOS.map((l) => {
+              const ref = l.ref ? refs.find((r) => r.slug === l.ref) : undefined;
+              const inner = (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                  <span className="pointer-events-none absolute inset-x-3 bottom-2.5 translate-y-2 text-center text-[0.7rem] font-semibold leading-tight text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    {l.name}
+                    {ref && <span className="block font-medium text-blue">{ref.facts[0]?.value ?? ''} →</span>}
+                  </span>
+                </>
+              );
+              return (
+                <StaggerItem key={l.file} className="group relative grid h-28 place-items-center overflow-hidden rounded-[20px] border border-ice bg-white px-6 transition-colors hover:border-blue/30 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                  {ref ? (
+                    <Link href={href(locale, 'clients', ref.slug)} className="grid size-full place-items-center" data-track="client_logo_reference">
+                      {inner}
+                    </Link>
+                  ) : (
+                    inner
+                  )}
+                </StaggerItem>
+              );
+            })}
           </Stagger>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { EprMatrix } from '@/components/page/EprMatrix';
 import { EprCheckTeaser } from '@/components/tools/EprCheckTeaser';
 import { notFound } from 'next/navigation';
 import { CountryDetail, CountryHub } from '@/components/page/CountryPages';
@@ -24,6 +25,7 @@ export function CountryHubView({ kind, locale }: { kind: Kind; locale: Locale })
   return (
     <>
       <CountryHub kind={kind} locale={locale} items={list(kind, locale)} hubMd={getIntro(locale, kind === 'epr' ? 'epr' : 'regulaminy')} intro={{ title: p.h1, lead: p.lead }} />
+      {kind === 'epr' && <EprMatrix locale={locale} />}
       {kind === 'epr' && <EprCheckTeaser locale={locale} />}
     </>
   );

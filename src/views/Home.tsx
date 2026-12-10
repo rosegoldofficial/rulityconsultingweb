@@ -1,13 +1,16 @@
+import { NextDeadline } from '@/components/tools/DaysLeft';
+import { Compare } from '@/components/home/Compare';
 import { EprCheckTeaser } from '@/components/tools/EprCheckTeaser';
 import { Hero } from '@/components/home/Hero';
-import { ClientLogos, Ecosystem, FinalCta, KpiRow, Knowledge, MapSection, Problems, Process, mapCountries } from '@/components/home/Sections';
+import { ClientLogos, MarketsStrip, Ecosystem, FinalCta, KpiRow, Knowledge, MapSection, Problems, Process, mapCountries } from '@/components/home/Sections';
 import { PillarsTabs } from '@/components/home/PillarsTabs';
 import { Packages } from '@/components/home/Packages';
 import { Testimonials } from '@/components/home/Testimonials';
 import { Faq } from '@/components/home/Faq';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
-import { getHome, getPackages, getPillars, getReferences, servicesByPillar } from '@/lib/content';
+import { formatDate, getCalendar, getHome, getPackages, getPillars, getReferences, servicesByPillar } from '@/lib/content';
+import { asset } from '@/lib/site';
 import { faqLd, jsonLd, pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
@@ -35,8 +38,12 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <Hero data={h.hero} countries={mapCountries(locale)} locale={locale} />
       <KpiRow locale={locale} />
       <ClientLogos locale={locale} />
+      <MarketsStrip locale={locale} />
       <div className="cv-auto">
       <Problems locale={locale} />
+      </div>
+      <div className="cv-auto">
+      <Compare locale={locale} />
       </div>
       <div className="cv-auto">
       <section data-section="services" className="py-24 lg:py-32">
@@ -75,6 +82,13 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <Ecosystem locale={locale} />
       </div>
       <div className="cv-auto">
+      <div className="mx-auto mt-16 flex max-w-[1320px] justify-center px-6 lg:px-10">
+        <NextDeadline
+          locale={locale}
+          href={asset(href(locale, 'calendar'))}
+          items={getCalendar(locale).items.map((i) => ({ date: i.date, title: i.title, dateLabel: formatDate(i.date, locale) }))}
+        />
+      </div>
       <Knowledge locale={locale} />
       </div>
       <div className="cv-auto">

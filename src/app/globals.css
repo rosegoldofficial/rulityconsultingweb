@@ -275,3 +275,29 @@ html.js [data-stagger]:not([data-done]) > [data-si] { transition: opacity 0.8s v
 .sw-progress { display: none; }
 [data-sw-tab][data-on] .sw-progress { display: block; animation: a-line 7s linear both; }
 [data-paused] .sw-progress { display: none !important; }
+
+/* Gradient mesh w hero */
+.mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mesh-blob { position: absolute; border-radius: 9999px; will-change: transform; }
+.mesh-a { left: -18%; top: 0%; width: 62vw; height: 62vw; max-width: 900px; max-height: 900px; background: radial-gradient(closest-side, rgb(37 99 235 / 0.42), transparent); animation: mesh-a 24s ease-in-out infinite alternate; }
+.mesh-b { right: -12%; bottom: -20%; width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; background: radial-gradient(closest-side, rgb(147 185 245 / 0.26), transparent); animation: mesh-b 28s ease-in-out infinite alternate; }
+.mesh-c { left: 35%; top: 30%; width: 38vw; height: 38vw; max-width: 560px; max-height: 560px; background: radial-gradient(closest-side, rgb(99 102 241 / 0.18), transparent); animation: mesh-c 20s ease-in-out infinite alternate; }
+@keyframes mesh-a { to { transform: translate(18%, 12%) scale(1.12); } }
+@keyframes mesh-b { to { transform: translate(-16%, -14%) scale(0.92); } }
+@keyframes mesh-c { to { transform: translate(-30%, 18%) scale(1.2); } }
+
+/* Tryb czytania artykułów */
+html.reading [data-section="article_body"] > div { grid-template-columns: minmax(0, 1fr) !important; max-width: 860px; }
+html.reading [data-section="article_body"] aside { display: none; }
+html.reading .prose-rulity { max-width: none; font-size: 1.2rem; line-height: 1.85; }
+html.reading .prose-rulity p, html.reading .prose-rulity li { color: var(--color-ink); }
+/* Wyróżnione cytaty w artykułach (pull quote) */
+.prose-rulity blockquote { font-family: var(--font-serif); font-size: 1.35em; line-height: 1.4; border-left: 3px solid var(--color-blue); padding: 0.4em 0 0.4em 1.1em; margin: 2em 0; }
+
+/* Druk samej karty kraju */
+@media print {
+  html.print-card body * { visibility: hidden; }
+  html.print-card .country-card, html.print-card .country-card * { visibility: visible; }
+  html.print-card .country-card { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+  html.print-card .country-card button { display: none; }
+}

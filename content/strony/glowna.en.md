@@ -71,6 +71,23 @@ problems:
   - icon: oplaty
     title: A client won’t pay invoices
     text: Payment demands, court orders, enforcement. We recover B2B debts amicably and, when needed, in court.
+compare:
+  kicker: Not the usual way
+  title: A lawyer who *doesn’t slow down* your sales.
+  lead: This is what working with a typical lawyer and registration provider looks like. And this is how we work.
+  beforeLabel: Usually
+  afterLabel: With Rulity
+  items:
+    - before: A 12-page legal opinion that leads nowhere
+      after: A 3-point recommendation and a clear next step
+    - before: One lawyer for store terms, another firm for EPR, another adviser for expansion
+      after: One team and one adviser for law, EPR and entering new markets
+    - before: A surprise invoice after every call
+      after: A fixed package price – you know the cost upfront
+    - before: Explaining every time how marketplaces work
+      after: We know how Amazon, Allegro, Kaufland, eMAG and Temu work in practice
+    - before: An EPR reporting deadline missed because nobody tracked it
+      after: We track registration and reporting deadlines in every country
 services:
   kicker: Services
   title: Three areas, *one legal* partner.

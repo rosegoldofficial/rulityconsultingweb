@@ -1,3 +1,4 @@
+import { CountryCard } from './CountryCard';
 import Link from 'next/link';
 import { PageHero } from './PageHero';
 import { ArticleBody } from './ArticleBody';
@@ -107,6 +108,7 @@ export function CountryDetail({ kind, item, all, otherExists, locale }: { kind: 
           </Link>
         )}
       </PageHero>
+      {kind === 'epr' && <CountryCard item={item} locale={locale} />}
       <ArticleBody
         locale={locale}
         md={item.body}

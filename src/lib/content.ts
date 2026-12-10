@@ -110,6 +110,7 @@ export type HomeContent = ReturnType<typeof readSingle<HomeShape>>;
 type Item = { icon: string; title: string; text: string };
 type HomeShape = {
   seoTitle: string; seoDescription: string;
+  compare: { kicker: string; title: string; lead: string; beforeLabel: string; afterLabel: string; items: { before: string; after: string }[] };
   hero: { badge: string; tagline: string; title: string; rotatorPrefix: string; markets: string[]; lead: string; cta: string; ctaSecondary: string; cards: string[] };
   kpis: { value: number; suffix: string; label: string; desc: string; icon: string }[];
   logosTitle: string;
@@ -133,12 +134,19 @@ export type AboutShape = {
   milestonesKicker: string; milestonesTitle: string; milestones: { year: string; title: string; text: string }[]; milestonesExample?: boolean;
   teamTitle: string; teamLead: string; officeTitle: string;
 };
+export type Industry = Entry<{ name: string; title: string; lead: string; seoTitle: string; seoDescription: string; icon: string; order: number; problems: { title: string; text: string }[]; obligations: { title: string; text: string; link?: string }[]; services: string[]; faq: { q: string; a: string }[]; case?: string }>;
+export const getIndustries = (l: Locale): Industry[] => readCollection<Industry>('branze', l).sort(byOrder);
+export type CalendarItem = { date: string; tag: string; title: string; text: string; who: string; link?: string };
+export const getCalendar = (l: Locale) => {
+  const c = readSingle<{ title: string; lead: string; seoTitle: string; seoDescription: string; verified?: boolean; items: CalendarItem[] }>('strony/kalendarz', l);
+  return { ...c, items: (c.items ?? []).map((i) => ({ ...i, date: str(i.date) })).sort((a, b) => a.date.localeCompare(b.date)) };
+};
 export const getAbout = (l: Locale) => readSingle<AboutShape>('strony/o-nas', l);
 export const getDocument = (l: Locale, which: 'polityka-prywatnosci' | 'regulamin') => readSingle<{ title: string; source: string }>(`dokumenty/${which}`, l);
 
 // ---------------------------------------------------------------- klienci i mapa
-export const CLIENT_LOGOS = [
-  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp', w: 600, h: 111 }, { name: 'SodaStream', file: 'sodastream.webp', w: 600, h: 73 }, { name: 'Wojas', file: 'wojas.webp', w: 600, h: 130 },
+export const CLIENT_LOGOS: { name: string; file: string; w: number; h: number; ref?: string }[] = [
+  { name: 'KKS Lech Poznań', file: 'lech-pozna.webp', w: 600, h: 111, ref: 'kks-lech-poznan-s-a' }, { name: 'SodaStream', file: 'sodastream.webp', w: 600, h: 73 }, { name: 'Wojas', file: 'wojas.webp', w: 600, h: 130 },
   { name: 'Kussner', file: 'kussner.webp', w: 600, h: 103 }, { name: 'Nesstra', file: 'nesstra.webp', w: 600, h: 60 }, { name: 'Khortytsa', file: 'khortytsa.webp', w: 515, h: 150 },
   { name: 'Hardy', file: 'hardy.webp', w: 300, h: 150 }, { name: 'Deltologic', file: 'deltologic.webp', w: 600, h: 136 }, { name: 'Jurga', file: 'jurga.webp', w: 399, h: 101 },
   { name: 'MAX4', file: 'max4.webp', w: 600, h: 110 }, { name: 'Zakazany Długopis', file: 'zakazanydlugopis.webp', w: 600, h: 116 }, { name: 'Toys4Boys', file: 'toys4boys.webp', w: 329, h: 51 },

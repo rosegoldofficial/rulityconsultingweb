@@ -23,6 +23,8 @@ export function Footer({ locale }: { locale: Locale }) {
         { label: t.nav.mega.eprTitle, href: href(locale, 'epr') },
         { label: t.nav.mega.termsTitle, href: href(locale, 'terms') },
         { label: t.nav.mega.nis2Title, href: href(locale, 'nis2') },
+        { label: locale === 'pl' ? 'Branże' : 'Industries', href: href(locale, 'industries') },
+        { label: locale === 'pl' ? 'Kalendarz przepisów' : 'Regulatory calendar', href: href(locale, 'calendar') },
         { label: f.allServices, href: href(locale, 'services') },
       ],
     },

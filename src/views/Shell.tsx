@@ -12,7 +12,7 @@ import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { CookieBanner } from '@/components/consent/CookieBanner';
 import { Tracker } from '@/components/consent/Tracker';
 import { consentHeadScript } from '@/components/consent/headScript';
-import { getPillars } from '@/lib/content';
+import { getIndustries, getPillars } from '@/lib/content';
 import { jsonLd, orgLd } from '@/lib/seo';
 import { BASE_PATH, INDEXABLE, SITE_URL } from '@/lib/site';
 import { TRACKING } from '@/lib/tracking';
@@ -70,7 +70,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
         <ScrollProgress />
         <RevealObserver />
         <SmoothScroll />
-        <Header locale={locale} pillars={pillars} />
+        <Header locale={locale} pillars={pillars} industries={getIndustries(locale).map((i) => ({ slug: i.slug, name: i.name, icon: i.icon }))} />
         <MobileCta locale={locale} />
         <BackToTop />
         <main id="tresc">{children}</main>

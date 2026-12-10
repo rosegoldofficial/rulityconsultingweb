@@ -12,12 +12,17 @@ import { Magnetic } from '../motion/Magnetic';
 
 export type NavPillar = { key: 'ecommerce' | 'crossborder' | 'biznes'; name: string; slug: string; icon: string };
 
-function buildNav(locale: Locale, pillars: NavPillar[]) {
+type NavIndustry = { slug: string; name: string; icon: string };
+type NavItem = { label: string; href: string; children?: { label: string; href: string; desc?: string; icon?: string }[]; panel?: { kicker: string; title: string; cta: string; href: string } };
+
+function buildNav(locale: Locale, pillars: NavPillar[], industries: NavIndustry[]): NavItem[] {
   const t = ui(locale).nav;
+  const pl = locale === 'pl';
   return [
     {
       label: t.services,
       href: href(locale, 'services'),
+      panel: { kicker: t.services, title: t.mega.panelTitle, cta: t.mega.all, href: href(locale, 'services') },
       children: [
         ...pillars.map((p) => ({ label: p.name, href: href(locale, 'offer', p.slug), desc: t.mega.pillarDesc[p.key], icon: p.icon })),
         { label: t.mega.eprTitle, href: href(locale, 'epr'), desc: t.mega.eprDesc, icon: 'recykling' },
@@ -26,18 +31,35 @@ function buildNav(locale: Locale, pillars: NavPillar[]) {
         { label: t.mega.nis2Title, href: href(locale, 'nis2'), desc: t.mega.nis2Desc, icon: 'bezpieczenstwo' },
       ],
     },
+    {
+      label: pl ? 'Branże' : 'Industries',
+      href: href(locale, 'industries'),
+      panel: { kicker: pl ? 'Branże' : 'Industries', title: pl ? 'Obowiązki prawne i EPR dla Twojej kategorii produktów.' : 'Legal and EPR obligations for your product category.', cta: pl ? 'Wszystkie branże' : 'All industries', href: href(locale, 'industries') },
+      children: industries.map((i) => ({ label: i.name, href: href(locale, 'industries', i.slug), icon: i.icon })),
+    },
     { label: t.packages, href: href(locale, 'offer') },
     { label: t.clients, href: href(locale, 'clients') },
     { label: t.about, href: href(locale, 'about') },
-    { label: t.insights, href: href(locale, 'insights') },
-    { label: t.careers, href: href(locale, 'careers') },
+    {
+      label: t.insights,
+      href: href(locale, 'insights'),
+      panel: { kicker: t.insights, title: pl ? 'Wiedza i narzędzia, które pomagają sprzedawać legalnie.' : 'Knowledge and tools that help you sell legally.', cta: pl ? 'Wszystkie publikacje' : 'All insights', href: href(locale, 'insights') },
+      children: [
+        { label: pl ? 'Publikacje' : 'Insights', href: href(locale, 'insights'), desc: pl ? 'Analizy i komentarze do przepisów' : 'Analysis and commentary', icon: 'raport' },
+        { label: pl ? 'Kalendarz zmian w przepisach' : 'Regulatory calendar', href: href(locale, 'calendar'), desc: pl ? 'Terminy PPWR, baterii, GPSR, ViDA' : 'PPWR, battery, GPSR, ViDA deadlines', icon: 'termin' },
+        { label: pl ? 'Sprawdź obowiązki EPR' : 'Check EPR obligations', href: href(locale, 'epr', EPR_CHECK_SLUG[locale]), desc: pl ? 'Narzędzie: 3 pytania, 1 minuta' : 'Tool: 3 questions, 1 minute', icon: 'checklista' },
+        { label: pl ? 'Karty krajów EPR' : 'EPR country cards', href: href(locale, 'epr'), desc: pl ? '27 przewodników z kartą do pobrania' : '27 guides with downloadable cards', icon: 'rynki-ue' },
+        { label: pl ? 'Regulaminy w Europie' : 'Store terms in Europe', href: href(locale, 'terms'), desc: pl ? 'Wymogi na 30 rynkach' : 'Requirements in 30 markets', icon: 'przepisy' },
+        { label: pl ? 'Alerty prawne' : 'Legal alerts', href: href(locale, 'contact'), desc: pl ? 'Przypomnienia o terminach dla Twojej firmy' : 'Deadline reminders for your business', icon: 'email' },
+      ],
+    },
   ];
 }
 
-export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar[] }) {
+export function Header({ locale, pillars, industries }: { locale: Locale; pillars: NavPillar[]; industries: NavIndustry[] }) {
   const pathname = usePathname();
   const t = ui(locale);
-  const NAV = buildNav(locale, pillars);
+  const NAV = buildNav(locale, pillars, industries);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -46,6 +68,7 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
   useEffect(() => {
     if (open) setLastOpen(open);
   }, [open]);
+  const megaItem = NAV.find((n) => n.label === (open ?? lastOpen));
   const mega = usePresence(!!open && !!NAV.find((n) => n.label === open)?.children, 300);
   const menu = usePresence(mobile, 600);
   const other: Locale = locale === 'pl' ? 'en' : 'pl';
@@ -152,14 +175,14 @@ export function Header({ locale, pillars }: { locale: Locale; pillars: NavPillar
               <div className="grid grid-cols-[1.2fr_2fr] overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-30px_rgb(26_60_88/0.45)]">
                 <div className="bg-ink-gradient relative overflow-hidden p-8 text-white">
                   <div className="grid-lines absolute inset-0 opacity-60" />
-                  <p className="kicker relative text-kicker">{t.nav.services}</p>
-                  <p className="display relative mt-4 text-3xl">{t.nav.mega.panelTitle}</p>
-                  <Link href={href(locale, 'services')} className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
-                    {t.nav.mega.all} <ArrowUpRight size={16} />
+                  <p className="kicker relative text-kicker">{megaItem?.panel?.kicker}</p>
+                  <p className="display relative mt-4 text-3xl">{megaItem?.panel?.title}</p>
+                  <Link href={megaItem?.panel?.href ?? href(locale, 'services')} className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                    {megaItem?.panel?.cta} <ArrowUpRight size={16} />
                   </Link>
                 </div>
                 <div className="grid grid-cols-2 gap-1 p-3">
-                  {NAV.find((n) => n.label === (open ?? lastOpen))?.children?.map((c) => (
+                  {megaItem?.children?.map((c) => (
                     <Link key={c.href} href={c.href} className="spotlight group flex gap-4 rounded-2xl p-4 transition-colors hover:bg-paper">
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper text-ink transition-colors group-hover:bg-white">
                         <Icon name={c.icon ?? 'informacja'} size={24} />

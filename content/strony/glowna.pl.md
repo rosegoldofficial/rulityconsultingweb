@@ -71,6 +71,23 @@ problems:
   - icon: oplaty
     title: Kontrahent nie płaci faktur
     text: Wezwania, nakaz zapłaty, egzekucja. Odzyskujemy należności B2B polubownie, a gdy trzeba – w sądzie.
+compare:
+  kicker: Inaczej niż zwykle
+  title: Prawnik, który *nie spowalnia* sprzedaży.
+  lead: Tak wygląda typowa współpraca z prawnikiem i firmą od rejestracji. A tak pracujemy my.
+  beforeLabel: Zwykle
+  afterLabel: Z Rulity
+  items:
+    - before: Opinia prawna na 12 stron, z której nic nie wynika
+      after: Rekomendacja w 3 punktach i jasny następny krok
+    - before: Osobny prawnik od regulaminu, osobna firma od EPR, osobny doradca od ekspansji
+      after: Jeden zespół i jeden opiekun od prawa, EPR i wejścia na nowy rynek
+    - before: Faktura z niespodzianką po każdej rozmowie
+      after: Stała cena pakietu – wiesz z góry, ile zapłacisz
+    - before: Za każdym razem tłumaczysz od nowa, jak działa marketplace
+      after: Znamy praktykę Amazon, Allegro, Kauflandu, eMAG i Temu
+    - before: Termin raportu EPR mija, bo nikt go nie pilnował
+      after: Pilnujemy terminów rejestracji i raportów w każdym kraju
 services:
   kicker: Usługi
   title: Trzy obszary, *jeden partner* prawny.

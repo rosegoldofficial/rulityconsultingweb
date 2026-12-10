@@ -1,5 +1,5 @@
 import 'server-only';
-import { ARTICLE_CATEGORIES, getAbout, getArticles, getEpr, getHome, getPillars, getReferences, getRegulaminy, getServices } from './content';
+import { ARTICLE_CATEGORIES, getAbout, getCalendar, getIndustries, getArticles, getEpr, getHome, getPillars, getReferences, getRegulaminy, getServices } from './content';
 import { EPR_CHECK_SLUG, href, LOCALES, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 
@@ -32,6 +32,9 @@ export function ogEntries(): Map<string, OgEntry> {
     add({ path: href(l, 'contact'), locale: l, kicker: pg.contact.kicker, title: strip(pg.contact.h1) });
     add({ path: href(l, 'about'), locale: l, kicker: getAbout(l).kicker, title: strip(getAbout(l).title) });
     add({ path: href(l, 'epr', EPR_CHECK_SLUG[l]), locale: l, kicker: pl ? 'Bezpłatne narzędzie' : 'Free tool', title: pl ? 'Sprawdź, jakie obowiązki EPR Cię dotyczą' : 'Check which EPR obligations apply to you' });
+    add({ path: href(l, 'industries'), locale: l, kicker: pl ? 'Branże' : 'Industries', title: pl ? 'Prawo dopasowane do Twojej branży' : 'Law tailored to your industry' });
+    for (const i of getIndustries(l)) add({ path: href(l, 'industries', i.slug), locale: l, kicker: pl ? 'Branża' : 'Industry', title: i.name });
+    add({ path: href(l, 'calendar'), locale: l, kicker: pl ? 'Alerty prawne' : 'Legal alerts', title: getCalendar(l).title });
     add({ path: href(l, 'nis2'), locale: l, kicker: 'NIS2', title: pl ? 'NIS2 i cyberbezpieczeństwo dla firm' : 'NIS2 and cybersecurity for businesses' });
     for (const p of getPillars(l)) add({ path: href(l, 'offer', p.slug), locale: l, kicker: pl ? `Obszar ${p.number}` : `Practice area ${p.number}`, title: p.name });
     const pillarName = Object.fromEntries(getPillars(l).map((p) => [p.key, p.name]));

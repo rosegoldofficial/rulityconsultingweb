@@ -1,3 +1,4 @@
+import { PackageCalculator } from '@/components/tools/PackageCalculator';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
@@ -30,6 +31,11 @@ export function OfferView({ locale }: { locale: Locale }) {
       <section className="py-24" data-section="packages">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <Packages items={pk} locale={locale} />
+        </div>
+      </section>
+      <section className="pb-24" data-section="calculator">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <PackageCalculator locale={locale} contactHref={href(locale, 'contact')} packages={pk.map((x) => ({ id: x.id, name: x.name, audience: x.audience, response: x.response }))} />
         </div>
       </section>
       <section className="bg-paper-gradient py-24" data-section="package_matrix">

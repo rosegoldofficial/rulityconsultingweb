@@ -98,6 +98,8 @@ Panel jest pod adresem **`/admin/`** (podgląd: https://rosegoldofficial.github.
 | `/oferta/` | Pakiety Start / Core / Pro i tabela porównania | 1 |
 | `/oferta/[obszar]/` | Obsługa prawna e-commerce, Doradztwo cross-border, Obsługa biznesu | 3 |
 | `/epr/`, `/epr/[kraj]/` | Rejestracja EPR – mapa i przewodniki krajowe | 1 + 27 |
+| `/branze/`, `/branze/[branża]/` | 6 stron branżowych: problemy, obowiązki, usługi, FAQ, case study | 1 + 6 |
+| `/kalendarz-przepisow/` | Kalendarz zmian w przepisach z odliczaniem dni | 1 |
 | `/epr/sprawdz-obowiazki/` | Narzędzie „Sprawdź obowiązki EPR”: 3 pytania, wynik dla każdego kraju | 1 |
 | `/regulamin-sklepu/`, `/regulamin-sklepu/[kraj]/` | Regulaminy sklepów na rynki europejskie | 1 + 30 |
 | `/nis2-cyberbezpieczenstwo/` | NIS2 i UKSC | 1 |
@@ -251,6 +253,20 @@ Na rulity.pl działa kontener `GTM-PG2G83NN`. Na nowej stronie pomiar jest przyg
 
 - **Ten sam kontener co rulity.pl.** Pomiar rusza od razu po wpisaniu ID, ale obie domeny trafiają do tych samych raportów i trzeba je rozdzielać po nazwie hosta.
 - **Nowy kontener dla rulityconsulting.pl** (rekomendowane), albo przynajmniej osobny strumień danych w GA4. Wymaga osobnej konfiguracji w GTM według `docs/TRACKING.md`.
+
+## Do weryfikacji przez prawników
+
+Elementy dodane na podstawie propozycji z `docs/PROPOZYCJE.md`. Na stronie mają plakietkę „do weryfikacji”, a po sprawdzeniu zmienia się je w panelu.
+
+| Element | Gdzie edytować |
+|---|---|
+| Karta kraju na górze przewodników EPR. Pola są wyciągane automatycznie z treści przewodnika | treść przewodnika w panelu → EPR |
+| Matryca „kraje × strumienie EPR”. Kraje z EPR dla tekstyliów i mebli to krótka lista | `src/lib/epr-card.ts` (`TEXTILE_EPR`, `FURNITURE_EPR`) |
+| Kalendarz zmian w przepisach: daty i opisy. Plakietkę ukrywa pole „zweryfikowane” | panel → Strony → Kalendarz |
+| Strony branżowe: obowiązki, FAQ i stwierdzenia prawne | panel → Branże |
+| Sekcja „Zwykle / Z Rulity” na stronie głównej | panel → Strony → Strona główna |
+| Reguły kalkulatora pakietu | `src/components/tools/PackageCalculator.tsx` |
+| Narzędzie „Sprawdź obowiązki EPR” | `src/components/tools/EprChecker.tsx` |
 
 ## Do zrobienia
 

@@ -22,9 +22,12 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
   return (
     <section data-section="hero" className="bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
       <div className="grid-lines absolute inset-0" aria-hidden />
-      {/* poświata */}
-      <div aria-hidden className="absolute -left-40 top-20 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.40),transparent)] scale-150" />
-      <div aria-hidden className="absolute -right-20 bottom-0 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(147_185_245/0.24),transparent)] scale-150" />
+      {/* animowany gradient (mesh): trzy poświaty dryfujące powoli – tylko transform, bez kosztu dla wydajności */}
+      <div aria-hidden className="mesh">
+        <span className="mesh-blob mesh-a" />
+        <span className="mesh-blob mesh-b" />
+        <span className="mesh-blob mesh-c" />
+      </div>
       <Parallax rotate={[14.88, 30]} style={{ transform: 'rotate(14.88deg)' }} className="pointer-events-none absolute -right-40 -top-32 hidden opacity-[0.05] lg:block">
         <Sygnet variant="white" className="h-[760px] w-auto" />
       </Parallax>

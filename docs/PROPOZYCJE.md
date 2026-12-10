@@ -1,5 +1,22 @@
 # Propozycje rozwoju wyglądu i UX – na podstawie konkurencji i inspiracji
 
+> **Status (10 grudnia 2026):**
+> - **Wdrożone:**
+>   - sekcja „Zwykle / Z Rulity”;
+>   - karta kraju (z pobraniem PDF);
+>   - matryca pokrycia;
+>   - kalendarz zmian w przepisach (z paskiem „Następny termin”);
+>   - 6 stron branżowych;
+>   - bento grid na „O nas”;
+>   - kolorowe logotypy z etykietą;
+>   - kalkulator pakietu;
+>   - mega menu „Wiedza” (hub formatów) i „Branże”;
+>   - animowany gradient w hero;
+>   - pasek flag rynków;
+>   - tryb czytania z wyróżnionymi cytatami.
+> - **Czeka na materiały:** sesja zdjęciowa, wideo-rekomendacje, newsletter (narzędzie do wysyłki), e-booki i wzory dokumentów.
+> - **Do weryfikacji przez prawników:** lista w README → „Do weryfikacji przez prawników”.
+
 Grudzień 2026. Przegląd:
 
 - kancelarii e-commerce w Polsce: creativa.legal, rpms.pl, Grant Thornton (e-commerce); ecommercelegal.pl blokuje automatyczne odczyty, więc oceniłem go wcześniej ręcznie;

@@ -68,6 +68,24 @@ export function ClientLogos({ locale }: L) {
   );
 }
 
+/* -------------------------------------------------- pasek rynków (flagi) */
+export function MarketsStrip({ locale }: L) {
+  const items = getEpr(locale);
+  return (
+    <section data-section="markets_strip" aria-label={locale === 'pl' ? 'Rynki, na których działamy' : 'Markets we cover'} className="border-y border-ice bg-paper/60 py-5">
+      <Marquee speed={60} reverse>
+        {items.map((c) => (
+          <Link key={c.slug} href={href(locale, 'epr', c.slug)} className="group inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-ink/70 transition-colors hover:text-ink" data-track="markets_strip">
+            <Flag code={c.flag} size={22} />
+            {c.country}
+            <span className="text-xs font-medium text-muted transition-colors group-hover:text-blue">EPR</span>
+          </Link>
+        ))}
+      </Marquee>
+    </section>
+  );
+}
+
 /* -------------------------------------------------- problemy */
 export function Problems({ locale }: L) {
   const p = getHome(locale).problems;

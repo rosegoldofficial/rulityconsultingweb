@@ -8,9 +8,10 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/icons/Icon';
 import { Rich } from '@/components/ui/Rich';
 import { Sygnet } from '@/components/ui/Logo';
-import { getAbout, getEpr, getPartners, getPillars, getReferences, getRegulaminy, getServices, getTeam } from '@/lib/content';
+import { CLIENT_LOGOS, getAbout, getEpr, getPartners, getPillars, getReferences, getRegulaminy, getServices, getTeam } from '@/lib/content';
 import Link from 'next/link';
-import { COMPANY } from '@/lib/site';
+import { asset, COMPANY } from '@/lib/site';
+import { Flag } from '@/components/ui/Flag';
 import { pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
@@ -36,6 +37,8 @@ export function AboutView({ locale }: { locale: Locale }) {
     { v: getReferences(locale).length, l: pl ? 'pisemnych rekomendacji klientów' : 'written client references' },
   ];
   const team = getTeam(locale).filter((m) => !m.example);
+  const lech = getReferences(locale)[0];
+  const quote = lech ? { text: lech.quote.find((q) => q.length > 80 && q.length < 220) ?? lech.quote[0], person: lech.person, company: lech.company } : undefined;
   return (
     <>
       <PageHero locale={locale} crumbs={[{ name: a.kicker, path: href(locale, 'about') }]} kicker={a.kicker} title={a.title} lead={a.lead} size="lg" />
@@ -55,22 +58,51 @@ export function AboutView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Liczby */}
+      {/* Liczby – bento */}
       <section className="px-3 md:px-4" data-section="about_facts">
         <div className="bg-ink-gradient grain relative overflow-hidden rounded-[40px] py-20 text-white lg:py-24">
           <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />
           <Sygnet variant="white" className="pointer-events-none absolute -bottom-24 -right-10 h-[420px] w-auto rotate-[14.88deg] opacity-[0.06]" />
           <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
             <p className="kicker text-kicker">{a.factsTitle}</p>
-            <Stagger className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
-              {facts.map((f) => (
-                <StaggerItem key={f.l} className="border-t border-white/15 pt-6">
-                  <p className="display text-6xl">
+            <Stagger className="mt-10 grid auto-rows-[minmax(170px,auto)] gap-4 md:grid-cols-4">
+              <StaggerItem className="flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.06] p-7 md:col-span-2 md:row-span-2">
+                <div>
+                  <p className="display text-[clamp(4rem,8vw,7rem)] leading-none">
+                    <CountUp to={facts[0].v} />
+                  </p>
+                  <p className="mt-3 max-w-xs text-ice">{facts[0].l}</p>
+                </div>
+                <div className="mt-8 flex flex-wrap gap-1.5">
+                  {getEpr(locale).map((c) => (
+                    <Link key={c.slug} href={href(locale, 'epr', c.slug)} title={c.country} className="transition-transform hover:-translate-y-0.5">
+                      <Flag code={c.flag} size={26} />
+                    </Link>
+                  ))}
+                </div>
+              </StaggerItem>
+              {facts.slice(1).map((f) => (
+                <StaggerItem key={f.l} className="flex flex-col justify-end rounded-[28px] border border-white/10 bg-white/[0.06] p-7">
+                  <p className="display text-5xl">
                     <CountUp to={f.v} />
                   </p>
-                  <p className="mt-3 text-sm text-ice">{f.l}</p>
+                  <p className="mt-2 text-sm text-ice">{f.l}</p>
                 </StaggerItem>
               ))}
+              {quote && (
+                <StaggerItem className="flex flex-col justify-between rounded-[28px] bg-white p-7 text-ink md:col-span-4 lg:col-span-2">
+                  <p className="display text-xl leading-snug md:text-2xl">„{quote.text}”</p>
+                  <p className="mt-6 text-sm text-muted">
+                    {quote.person} · {quote.company}
+                  </p>
+                </StaggerItem>
+              )}
+              <StaggerItem className="flex items-center justify-center gap-8 rounded-[28px] border border-white/10 bg-white p-7 md:col-span-4 lg:col-span-2">
+                {CLIENT_LOGOS.slice(0, 4).map((l) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} loading="lazy" className="h-8 w-auto max-w-[110px] object-contain opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0" />
+                ))}
+              </StaggerItem>
             </Stagger>
           </div>
         </div>

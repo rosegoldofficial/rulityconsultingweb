@@ -6,6 +6,7 @@ import { CtaBand } from '@/components/page/CtaBand';
 import Link from 'next/link';
 import { ARTICLE_CATEGORIES, formatDate, getArticles, getTeam, readingTime, type Article, type ArticleCategory } from '@/lib/content';
 import { ShareButtons } from '@/components/page/ShareButtons';
+import { ReadingMode } from '@/components/page/ReadingMode';
 import { Sygnet } from '@/components/ui/Logo';
 import { asset, mediaSrcSet, SITE_URL, COMPANY } from '@/lib/site';
 import { jsonLd, pageMeta } from '@/lib/seo';
@@ -94,10 +95,16 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
         locale={locale}
         md={a.body}
         before={
-          a.image ? (
+          <>
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <ReadingMode label={pl ? 'Tryb czytania' : 'Reading mode'} offLabel={pl ? 'Zwykły widok' : 'Normal view'} />
+            <span className="text-sm text-muted">{pl ? 'Stan prawny na dzień' : 'Legal status as of'} {formatDate(stateDate, locale)}</span>
+          </div>
+          {a.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={asset(a.image)} srcSet={mediaSrcSet(a.image)} sizes="(max-width: 800px) 100vw, 760px" alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="mb-12 aspect-[16/9] h-auto w-full max-w-[760px] rounded-[24px] border border-ice object-cover" />
-          ) : undefined
+          ) : null}
+          </>
         }
         after={
           <div className="mt-14 max-w-[760px] space-y-6 border-t border-ice pt-10">
