@@ -343,3 +343,16 @@ p, li, dd { text-wrap: pretty; }
 
 /* Szkielet ładowania */
 .skeleton { background: linear-gradient(90deg, rgb(26 60 88 / 0.06) 0%, rgb(26 60 88 / 0.12) 50%, rgb(26 60 88 / 0.06) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+/* Strona 404: protokół wjeżdża, paragrafy pojawiają się po kolei, pieczątka „spada” na dokument */
+@keyframes nf-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes nf-par { from { opacity: 0; transform: translateY(8px); } }
+@keyframes nf-stamp {
+  0% { opacity: 0; transform: rotate(-14deg) scale(2.2); }
+  60% { opacity: 1; transform: rotate(-11deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-11deg) scale(1); }
+}
+.nf-doc { animation: nf-rise 0.7s var(--ease-out-expo) both; }
+.nf-par { animation: nf-par 0.6s var(--ease-out-expo) both; }
+.nf-stamp { transform: rotate(-11deg); animation: nf-stamp 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.1s both; mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: reduce) { .nf-doc, .nf-par, .nf-stamp { animation: none; } }
