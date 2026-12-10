@@ -2,7 +2,7 @@ import { PageHero } from '@/components/page/PageHero';
 import { CtaBand } from '@/components/page/CtaBand';
 import { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ArrowUpRight } from '@/components/icons/Icon';
-import { getPartners } from '@/lib/content';
+import { getPartners, isDark } from '@/lib/content';
 import { asset } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
 import { href, type Locale } from '@/i18n/config';
@@ -33,10 +33,10 @@ export function PartnersView({ locale }: { locale: Locale }) {
                 {all.filter((x) => x.category === c).map((x) => {
                   const inner = (
                     <>
-                      <div className="grid h-16 place-items-start">
+                      <div className="grid h-24 place-items-center rounded-2xl px-5" style={{ background: x.tile || '#ffffff' }}>
                         {x.logo ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={asset(x.logo)} alt={x.name} className="max-h-12 w-auto max-w-[180px] object-contain" loading="lazy" />
+                          <img src={asset(x.logo)} alt={x.name} className={`max-h-12 w-auto max-w-[180px] object-contain ${isDark(x.tile) ? '' : 'mix-blend-multiply'}`} loading="lazy" />
                         ) : (
                           <span className="text-2xl font-bold text-ink">{x.name}</span>
                         )}

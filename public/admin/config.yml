@@ -510,6 +510,7 @@ collections:
       - { name: category, label: Kategoria, widget: string, i18n: true }
       - { name: description, label: Opis, widget: text, i18n: true }
       - { name: logo, label: Logo, widget: image, required: false, i18n: duplicate }
+      - { name: tile, label: "Tło kafelka z logo (kolor, np. #e9f6ee; ciemne dla logotypów z białym tekstem)", widget: color, required: false, i18n: duplicate }
       - { name: href, label: Strona partnera, widget: string, required: false, i18n: duplicate }
       - { name: order, label: Kolejność, widget: number, i18n: duplicate }
 

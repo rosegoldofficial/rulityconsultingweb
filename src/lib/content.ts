@@ -91,7 +91,7 @@ export const getReferences = (l: Locale): Reference[] =>
     .sort(byOrder);
 
 // ---------------------------------------------------------------- partnerzy, zespół, kariera, pakiety
-export type Partner = Entry<{ name: string; category: string; description: string; logo?: string; href?: string; order: number }>;
+export type Partner = Entry<{ name: string; category: string; description: string; logo?: string; tile?: string; href?: string; order: number }>;
 export const getPartners = (l: Locale): Partner[] => readCollection<Partner>('partnerzy', l).sort(byOrder);
 
 export type TeamMember = Entry<{ name: string; role: string; initials: string; photo?: string; email?: string; phone?: string; tags: string[]; example?: boolean; order: number }>;
@@ -170,3 +170,12 @@ export function formatDate(iso: string, l: Locale) {
   return new Date(iso).toLocaleDateString(l === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 export const readingTime = (md: string) => Math.max(2, Math.round(md.split(/\s+/).length / 200));
+
+/** Czy kolor tła kafelka jest ciemny (wtedy logo bez mieszania „multiply”, żeby nie zniknęło). */
+export function isDark(hex?: string): boolean {
+  const m = hex?.match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b < 110;
+}

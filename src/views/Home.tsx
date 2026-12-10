@@ -21,6 +21,13 @@ export function meta(locale: Locale) {
   return pageMeta({ title: h.seoTitle, description: h.seoDescription, path: href(locale, 'home'), locale });
 }
 
+/** Fragment referencji na stronę główną: krótki cytat i ciąg dalszy (ucinany zanikaniem w komponencie). */
+function excerptQuote(q: string[]): string[] {
+  const i = Math.max(0, q.findIndex((x) => x.length > 80 && x.length < 260));
+  const from = q.slice(i).join(' ').length >= 900 ? i : 0; // krótka referencja: bierzemy całość od początku
+  return [q.slice(from).join(' ').slice(0, 1200)];
+}
+
 export default function HomeView({ locale }: { locale: Locale }) {
   const h = getHome(locale);
   const t = ui(locale);
@@ -75,7 +82,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <section data-section="testimonials" className="bg-paper-gradient py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading kicker={h.testimonials.kicker} title={h.testimonials.title} aside={<Button href={href(locale, 'clients')} variant="ghost" track="testimonials_all">{t.section.allReferences}</Button>} />
-          <Testimonials items={getReferences(locale).map((r) => ({ slug: r.slug, company: r.company, person: r.person, role: r.role, quote: [r.quote.find((q) => q.length > 80 && q.length < 260) ?? r.quote[0]], facts: r.facts.slice(0, 1) }))} locale={locale} />
+          <Testimonials items={getReferences(locale).map((r) => ({ slug: r.slug, company: r.company, person: r.person, role: r.role, quote: excerptQuote(r.quote), facts: r.facts.slice(0, 1) }))} locale={locale} />
         </div>
       </section>
       </div>

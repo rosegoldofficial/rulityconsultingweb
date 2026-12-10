@@ -13,14 +13,17 @@ export function Testimonials({ items, locale }: { items: Pick<Reference, 'slug' 
   const t = ui(locale).section;
   return (
     <Switcher count={items.length} interval={7000} className="mt-16 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-      <div className="relative min-h-[320px]">
+      <div className="relative min-h-[320px] lg:min-h-0">
         <span aria-hidden className="absolute -left-2 -top-10 font-serif text-[9rem] leading-none text-blue/15">“</span>
         {items.map((r, k) => {
-          const short = r.quote.find((q) => q.length > 80 && q.length < 260) ?? r.quote[0];
+          const text = r.quote.join(' ');
           return (
-            <figure key={r.slug} data-sw-panel={k} data-on={k === 0 ? '' : undefined} className="a-enter" style={{ '--ad': '0.6s', '--ab': '8px' } as React.CSSProperties}>
-              <blockquote className="display relative text-[clamp(1.45rem,2.3vw,2.05rem)] leading-[1.25] text-ink">{short}</blockquote>
-              <figcaption className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <figure key={r.slug} data-sw-panel={k} data-on={k === 0 ? '' : undefined} className="a-enter flex flex-col lg:absolute lg:inset-0" style={{ '--ad': '0.6s', '--ab': '8px' } as React.CSSProperties}>
+              {/* fragment referencji: ostatnie linie zanikają, żeby było widać, że to wycinek pełnego tekstu */}
+              <blockquote className="display relative max-h-[15rem] overflow-hidden text-[clamp(1.45rem,2.3vw,2.05rem)] leading-[1.25] text-ink [mask-image:linear-gradient(to_bottom,#000_calc(100%-6rem),transparent)] lg:max-h-none lg:min-h-0 lg:flex-1">
+                {text}
+              </blockquote>
+              <figcaption className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <span className="grid size-14 place-items-center rounded-full bg-ink font-serif text-xl text-white">{r.company.slice(0, 1)}</span>
                 <span>
                   <span className="block font-semibold text-ink">{r.person || r.company}</span>

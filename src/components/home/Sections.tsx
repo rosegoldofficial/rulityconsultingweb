@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CLIENT_LOGOS, getArticles, getEpr, getHome, getMapCountries, getPartners, getRegulaminy, formatDate } from '@/lib/content';
+import { CLIENT_LOGOS, isDark, getArticles, getEpr, getHome, getMapCountries, getPartners, getRegulaminy, formatDate } from '@/lib/content';
 import { asset, CONTACT_PERSON, COMPANY, tel, mediaSrcSet } from '@/lib/site';
 import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
@@ -210,9 +210,9 @@ export function Ecosystem({ locale }: L) {
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {getPartners(locale).filter((p) => p.logo).slice(0, 9).map((p) => (
-                <div key={p.slug} className="grid h-20 place-items-center rounded-2xl bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] px-4" title={p.name}>
+                <div key={p.slug} className="grid h-20 place-items-center rounded-2xl px-4 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)]" style={{ background: p.tile || '#ffffff' }} title={p.name}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(p.logo!)} alt={p.name} className="max-h-9 w-auto max-w-full object-contain" loading="lazy" />
+                  <img src={asset(p.logo!)} alt={p.name} className={`max-h-9 w-auto max-w-full object-contain ${isDark(p.tile) ? '' : 'mix-blend-multiply'}`} loading="lazy" />
                 </div>
               ))}
             </div>

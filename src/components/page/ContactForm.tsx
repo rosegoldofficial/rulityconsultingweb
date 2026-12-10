@@ -4,6 +4,8 @@ import { track } from '@/lib/tracking';
 import { LINKS } from '@/lib/site';
 import { useLocale } from '@/i18n/useLocale';
 import { ui } from '@/i18n/ui';
+import { individualLabels, PACKAGE_NAMES, selectionMessage } from '@/lib/individual';
+import { toast } from '@/components/ui/Toaster';
 
 /**
  * Formularz kontaktowy = formularz „www-form” z CRM Rulity (ten sam co na rulity.pl/kontakt/).
@@ -16,6 +18,22 @@ export function ContactForm() {
   const t = ui(locale).form;
   const ref = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(false);
+  const [src, setSrc] = useState<string | null>(null);
+  const [pick, setPick] = useState<{ pkg: string; ids: string[]; msg: string } | null>(null);
+
+  // Wybór pakietu z poprzedniej strony (?pakiet=core albo ?pakiet=individual&uslugi=epr,vat).
+  // Widżet CRM nie wypełnia jeszcze pól z adresu, więc pokazujemy wybór nad formularzem z przyciskiem „Kopiuj”;
+  // parametr `msg` dla widżetu jest już przekazywany na wypadek, gdy CRM zacznie go obsługiwać.
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const pkg = q.get('pakiet') ?? '';
+    const ids = (q.get('uslugi') ?? '').split(',').filter(Boolean);
+    if (pkg && PACKAGE_NAMES[pkg]) {
+      const msg = selectionMessage(pkg, ids, locale);
+      setPick({ pkg, ids, msg });
+      setSrc(`${LINKS.crmForm}&msg=${encodeURIComponent(msg)}`);
+    } else setSrc(LINKS.crmForm);
+  }, [locale]);
 
   useEffect(() => {
     let started = false;
@@ -35,6 +53,37 @@ export function ContactForm() {
       <p className="kicker text-blue">{t.kicker}</p>
       <h2 className="display mt-3 text-3xl text-ink">{t.title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">{t.lead}</p>
+      {pick && (
+        <div className="mt-6 rounded-2xl bg-paper p-5" data-section="contact_selection">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-ink">
+              {locale === 'pl' ? 'Twój wybór:' : 'Your selection:'} <span className="text-blue">{locale === 'pl' ? 'pakiet' : 'package'} {PACKAGE_NAMES[pick.pkg]}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(pick.msg).then(() => toast(locale === 'pl' ? 'Skopiowano – wklej w polu wiadomości' : 'Copied – paste it into the message field'));
+                track('contact_selection_copy', { package: pick.pkg, count: pick.ids.length });
+              }}
+              className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-blue"
+            >
+              {locale === 'pl' ? 'Kopiuj do wiadomości' : 'Copy to message'}
+            </button>
+          </div>
+          {pick.ids.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {individualLabels(pick.ids, locale).map((l) => (
+                <li key={l} className="rounded-full bg-white px-3 py-1 text-xs text-ink">
+                  ✓ {l}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-3 text-xs text-muted">
+            {locale === 'pl' ? 'Kliknij „Kopiuj do wiadomości” i wklej treść w polu wiadomości poniżej.' : 'Click “Copy to message” and paste it into the message field below.'}
+          </p>
+        </div>
+      )}
       <div className="relative mt-6 -mx-2">
         {!loaded && (
           // szkielet formularza (kształt pól CRM) zamiast paska ładowania
@@ -66,9 +115,9 @@ export function ContactForm() {
             <div className="skeleton mx-auto h-11 w-36 rounded-full" />
           </div>
         )}
-        <iframe
+        {src && <iframe
           ref={ref}
-          src={LINKS.crmForm}
+          src={src}
           title={t.iframeTitle}
           loading="lazy"
           onLoad={() => {
@@ -76,7 +125,7 @@ export function ContactForm() {
             track('form_view', { form_name: 'contact', form_provider: 'rulity_crm' });
           }}
           className="block h-[960px] w-full border-0 sm:h-[700px]"
-        />
+        />}
       </div>
     </div>
   );

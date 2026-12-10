@@ -273,6 +273,7 @@ Elementy dodane na podstawie propozycji z `docs/PROPOZYCJE.md`. Na stronie mają
 | Obszar | Co zostało | Gdzie |
 |---|---|---|
 | Zespół | 4 osoby to przykłady (lorem ipsum), oznaczone plakietką na stronie. Brakuje stanowiska Wojciecha Norka i zdjęć zespołu | panel CMS → Zespół |
+| Pakiet Individual | Wybór usług z pakietu Individual (i pakietu Start/Core/Pro) trafia na stronę kontaktu jako karta „Twój wybór” z przyciskiem „Kopiuj do wiadomości”. Żeby pole wiadomości w CRM wypełniało się samo, widżet CRM musi odczytywać parametr `msg` z adresu (już go przekazujemy) | `src/lib/individual.ts`, `src/components/page/ContactForm.tsx`, widżet CRM |
 | Formularz kontaktowy | Działa: osadzony formularz `www-form` z CRM Rulity (ten sam co na rulity.pl). CRM nie przyjmuje wysyłek z innych domen, więc nie da się go zastąpić własnym formularzem bez zmiany w CRM. Do decyzji: osobny formularz w CRM dla rulityconsulting.pl (np. `f=rulityconsulting`), wersja angielska formularza i zdarzenie „wysłano” (wymaga `postMessage` w widżecie CRM) | `src/components/page/ContactForm.tsx`, adres w panelu → Ustawienia firmy |
 | O nas | Historia firmy i kamienie milowe to przykłady (lorem ipsum) z plakietką | panel CMS → Strony → O nas |
 | Dokumenty prawne | Polityka prywatności i regulamin to kopia z rulity.pl. Do zmiany adres serwisu i zakres przetwarzania | panel CMS → Dokumenty prawne |

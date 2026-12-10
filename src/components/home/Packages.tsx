@@ -4,10 +4,12 @@ import { href, type Locale } from '@/i18n/config';
 import { ui } from '@/i18n/ui';
 import { Stagger, StaggerItem } from '../motion/Reveal';
 import { Icon, ArrowUpRight } from '../icons/Icon';
+import { IndividualPackage } from './IndividualPackage';
 
 export function Packages({ items, locale, compact = false }: { items: Package[]; locale: Locale; compact?: boolean }) {
   const t = ui(locale);
   return (
+    <>
     <Stagger className="grid gap-4 lg:grid-cols-3">
       {items.map((p) => (
         <StaggerItem
@@ -42,7 +44,7 @@ export function Packages({ items, locale, compact = false }: { items: Package[];
             </ul>
           )}
           <Link
-            href={href(locale, 'contact')}
+            href={`${href(locale, 'contact')}?pakiet=${p.id}`}
             data-track={`package_${p.id}`}
             className={`relative mt-8 inline-flex items-center justify-between rounded-full px-6 py-3.5 font-semibold transition-colors ${p.featured ? 'bg-white text-ink hover:bg-kicker' : 'bg-ink text-white hover:bg-blue'}`}
           >
@@ -52,5 +54,7 @@ export function Packages({ items, locale, compact = false }: { items: Package[];
         </StaggerItem>
       ))}
     </Stagger>
+    <IndividualPackage locale={locale} />
+    </>
   );
 }
