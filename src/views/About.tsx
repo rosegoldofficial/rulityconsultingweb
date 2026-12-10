@@ -65,8 +65,8 @@ export function AboutView({ locale }: { locale: Locale }) {
           <Sygnet variant="white" className="pointer-events-none absolute -bottom-24 -right-10 h-[420px] w-auto rotate-[14.88deg] opacity-[0.06]" />
           <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
             <p className="kicker text-kicker">{a.factsTitle}</p>
-            <Stagger className="mt-10 grid auto-rows-[minmax(170px,auto)] gap-4 md:grid-cols-4">
-              <StaggerItem className="flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.06] p-7 md:col-span-2 md:row-span-2">
+            <Stagger className="mt-10 grid grid-cols-2 auto-rows-[minmax(150px,auto)] gap-3 md:grid-cols-4 md:gap-4">
+              <StaggerItem className="col-span-2 flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.06] p-7 md:row-span-2">
                 <div>
                   <p className="display text-[clamp(4rem,8vw,7rem)] leading-none">
                     <CountUp to={facts[0].v} />
@@ -82,22 +82,22 @@ export function AboutView({ locale }: { locale: Locale }) {
                 </div>
               </StaggerItem>
               {facts.slice(1).map((f) => (
-                <StaggerItem key={f.l} className="flex flex-col justify-end rounded-[28px] border border-white/10 bg-white/[0.06] p-7">
-                  <p className="display text-5xl">
+                <StaggerItem key={f.l} className="flex flex-col justify-end rounded-[24px] border border-white/10 bg-white/[0.06] p-5 md:rounded-[28px] md:p-7">
+                  <p className="display text-4xl md:text-5xl">
                     <CountUp to={f.v} />
                   </p>
                   <p className="mt-2 text-sm text-ice">{f.l}</p>
                 </StaggerItem>
               ))}
               {quote && (
-                <StaggerItem className="flex flex-col justify-between rounded-[28px] bg-white p-7 text-ink md:col-span-4 lg:col-span-2">
+                <StaggerItem className="col-span-2 flex flex-col justify-between rounded-[28px] bg-white p-7 text-ink md:col-span-4 lg:col-span-2">
                   <p className="display text-xl leading-snug md:text-2xl">„{quote.text}”</p>
                   <p className="mt-6 text-sm text-muted">
                     {quote.person} · {quote.company}
                   </p>
                 </StaggerItem>
               )}
-              <StaggerItem className="flex items-center justify-center gap-8 rounded-[28px] border border-white/10 bg-white p-7 md:col-span-4 lg:col-span-2">
+              <StaggerItem className="col-span-2 flex flex-wrap items-center justify-center gap-6 rounded-[28px] border border-white/10 bg-white p-7 md:col-span-4 md:gap-8 lg:col-span-2">
                 {CLIENT_LOGOS.slice(0, 4).map((l) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} loading="lazy" className="h-8 w-auto max-w-[110px] object-contain opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0" />

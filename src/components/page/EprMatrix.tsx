@@ -15,7 +15,7 @@ export function EprMatrix({ locale }: { locale: Locale }) {
   const items = getEpr(locale);
   const map = streamsBySlug(getEpr('pl'), getEpr('en'));
   return (
-    <section className="py-24" data-section="epr_matrix">
+    <section className="cv-auto py-24" data-section="epr_matrix">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
         <SectionHeading
           kicker={pl ? 'Matryca pokrycia' : 'Coverage matrix'}

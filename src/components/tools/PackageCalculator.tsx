@@ -52,7 +52,7 @@ export function PackageCalculator({ packages, locale, contactHref }: { packages:
   const seg = (opts: readonly string[], val: number, set: (n: number) => void, name: string) => (
     <div className="mt-3 grid grid-cols-3 gap-1 rounded-full border border-ice bg-paper p-1" role="radiogroup" aria-label={name}>
       {opts.map((o, i) => (
-        <button key={o} type="button" role="radio" aria-checked={val === i} onClick={() => set(i)} className="rounded-full px-3 py-2 text-sm font-semibold text-ink/70 transition-colors aria-checked:bg-ink aria-checked:text-white">
+        <button key={o} type="button" role="radio" aria-checked={val === i} onClick={() => set(i)} className="rounded-full px-2 py-2 text-xs font-semibold text-ink/70 sm:px-3 sm:text-sm transition-colors aria-checked:bg-ink aria-checked:text-white">
           {o}
         </button>
       ))}

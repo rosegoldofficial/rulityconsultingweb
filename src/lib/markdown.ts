@@ -45,5 +45,6 @@ export function slugify(s: string) {
 }
 
 export function withHeadingIds(html: string): string {
-  return html.replace(/<h2>(.*?)<\/h2>/g, (_m, inner: string) => `<h2 id="${slugify(inner.replace(/<[^>]+>/g, ''))}">${inner}</h2>`);
+  const decode = (t: string) => t.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  return html.replace(/<h2>(.*?)<\/h2>/g, (_m, inner: string) => `<h2 id="${slugify(decode(inner.replace(/<[^>]+>/g, '')))}">${inner}</h2>`);
 }

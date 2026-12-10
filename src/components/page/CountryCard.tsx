@@ -41,12 +41,12 @@ export function CountryCard({ item, locale }: { item: CountryPage; locale: Local
           </div>
           <dl className="grid gap-px bg-ice sm:grid-cols-2">
             {fields.map((f) => (
-              <div key={f.key} className="flex gap-4 bg-white p-6 sm:px-8">
-                <Icon name={ICONS[f.key] ?? 'informacja'} size={28} className="shrink-0 text-ink" />
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{f.label}</dt>
-                  <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink">{f.text}</dd>
-                </div>
+              <div key={f.key} className="bg-white p-6 sm:px-8">
+                <dt className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <Icon name={ICONS[f.key] ?? 'informacja'} size={24} className="shrink-0 text-ink" />
+                  {f.label}
+                </dt>
+                <dd className="mt-2 pl-9 text-[0.95rem] leading-relaxed text-ink">{f.text}</dd>
               </div>
             ))}
           </dl>
