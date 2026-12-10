@@ -118,7 +118,12 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div aria-hidden className="mt-24 select-none overflow-hidden">
-          <p className="display whitespace-nowrap text-[clamp(3rem,11.6vw,11.5rem)] leading-[0.8] text-white/[0.07]">Rulity Consulting</p>
+          {/* SVG z textLength: napis zawsze wypełnia dokładnie szerokość kontenera, niezależnie od ekranu */}
+          <svg viewBox="0 0 1000 128" className="block h-auto w-full" preserveAspectRatio="xMidYMid meet">
+            <text x="2" y="100" textLength="996" lengthAdjust="spacing" className="font-serif" fontSize="122" fontWeight="500" fill="rgb(255 255 255 / 0.07)">
+              Rulity Consulting
+            </text>
+          </svg>
         </div>
         <div className="flex flex-col gap-6 border-t border-white/10 py-8 text-xs text-ice/80 md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl leading-relaxed">

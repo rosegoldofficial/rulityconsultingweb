@@ -1,8 +1,9 @@
+import { calendarLink } from '@/views/Calendar';
 import { NextDeadline } from '@/components/tools/DaysLeft';
 import { Compare } from '@/components/home/Compare';
 import { EprCheckTeaser } from '@/components/tools/EprCheckTeaser';
 import { Hero } from '@/components/home/Hero';
-import { ClientLogos, MarketsStrip, Ecosystem, FinalCta, KpiRow, Knowledge, MapSection, Problems, Process, mapCountries } from '@/components/home/Sections';
+import { ClientLogos, Ecosystem, FinalCta, KpiRow, Knowledge, MapSection, Problems, Process, mapCountries } from '@/components/home/Sections';
 import { PillarsTabs } from '@/components/home/PillarsTabs';
 import { Packages } from '@/components/home/Packages';
 import { Testimonials } from '@/components/home/Testimonials';
@@ -32,13 +33,13 @@ export default function HomeView({ locale }: { locale: Locale }) {
     number: p.number,
     items: servicesByPillar(locale, p.key).map((s) => ({ slug: s.slug, name: s.name, excerpt: s.excerpt, icon: s.icon })),
   }));
+  const cal = getCalendar(locale).items;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(h.faq.items))} />
       <Hero data={h.hero} countries={mapCountries(locale)} locale={locale} />
       <KpiRow locale={locale} />
       <ClientLogos locale={locale} />
-      <MarketsStrip locale={locale} />
       <div className="cv-auto">
       <Problems locale={locale} />
       </div>
@@ -82,13 +83,16 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <Ecosystem locale={locale} />
       </div>
       <div className="cv-auto">
-      <div className="mx-auto mt-16 flex max-w-[1320px] justify-center px-6 lg:px-10">
-        <NextDeadline
-          locale={locale}
-          href={asset(href(locale, 'calendar'))}
-          items={getCalendar(locale).items.map((i) => ({ date: i.date, title: i.title, dateLabel: formatDate(i.date, locale) }))}
-        />
-      </div>
+      <section data-section="next_deadline" className="px-3 pt-16 md:px-4">
+        <div className="mx-auto max-w-[1400px]">
+          <NextDeadline
+            locale={locale}
+            href={asset(href(locale, 'calendar'))}
+            initial={cal.findIndex((i) => i.date >= new Date().toISOString().slice(0, 10))}
+            items={cal.map((i) => ({ date: i.date, title: i.title, text: i.text, tag: i.tag, who: i.who, dateLabel: formatDate(i.date, locale), link: calendarLink(locale, i.link) ? asset(calendarLink(locale, i.link)!) : undefined }))}
+          />
+        </div>
+      </section>
       <Knowledge locale={locale} />
       </div>
       <div className="cv-auto">

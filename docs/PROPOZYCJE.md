@@ -12,7 +12,7 @@
 >   - kalkulator pakietu;
 >   - mega menu „Wiedza” (hub formatów) i „Branże”;
 >   - animowany gradient w hero;
->   - pasek flag rynków;
+>   - pasek flag rynków (później usunięty na prośbę klienta);
 >   - tryb czytania z wyróżnionymi cytatami.
 > - **Czeka na materiały:** sesja zdjęciowa, wideo-rekomendacje, newsletter (narzędzie do wysyłki), e-booki i wzory dokumentów.
 > - **Do weryfikacji przez prawników:** lista w README → „Do weryfikacji przez prawników”.

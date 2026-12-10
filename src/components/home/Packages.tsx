@@ -19,11 +19,11 @@ export function Packages({ items, locale, compact = false }: { items: Package[];
           {p.featured && <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />}
           <div className="relative flex items-center justify-between">
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] ${p.featured ? 'bg-white/10 text-kicker' : 'bg-paper text-blue'}`}>
-              <span className="size-1.5 rounded-full bg-current" /> {t.section.package} {p.name}
+              <span className="size-1.5 rounded-full bg-current" /> {t.section.package}
             </span>
             {p.featured && <span className="rounded-full bg-blue px-3 py-1 text-xs font-semibold">{t.section.mostChosen}</span>}
           </div>
-          <p className={`relative mt-8 font-serif text-[2.6rem] leading-none ${p.featured ? 'text-white' : 'text-ink'}`}>{t.cta.askPrice}</p>
+          <p className={`relative mt-8 font-serif text-[3.4rem] leading-none ${p.featured ? 'text-white' : 'text-ink'}`}>{p.name}</p>
           <p className={`relative mt-3 text-sm ${p.featured ? 'text-ice' : 'text-muted'}`}>{p.audience}</p>
           <div className={`relative mt-6 flex items-center gap-3 rounded-2xl px-4 py-3 ${p.featured ? 'bg-white/[0.07]' : 'bg-paper'}`}>
             <Icon name="termin" size={22} className={p.featured ? 'text-white' : 'text-ink'} fill={p.featured ? 'rgb(147 185 245 / 0.45)' : undefined} />
