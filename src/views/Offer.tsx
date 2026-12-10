@@ -40,7 +40,7 @@ export function OfferView({ locale }: { locale: Locale }) {
       </section>
       <section className="bg-paper-gradient py-24" data-section="package_matrix">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={p.compare} title={matrix.title} />
+          <SectionHeading kicker={p.compare} title={matrix.title} />
           <Reveal className="mt-12 overflow-x-auto rounded-[28px] border border-ice bg-white">
             <table className="w-full min-w-[760px] text-left">
               <thead>
@@ -83,12 +83,11 @@ export function OfferView({ locale }: { locale: Locale }) {
       </section>
       <section className="py-24" data-section="pillars">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="02" kicker={p.areas} title={p.areasTitle} lead={p.areasLead} />
+          <SectionHeading kicker={p.areas} title={p.areasTitle} lead={p.areasLead} />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {getPillars(locale).map((pl) => (
               <Link key={pl.slug} href={href(locale, 'offer', pl.slug)} className="spotlight group flex flex-col rounded-[28px] border border-ice p-8 transition-all hover:-translate-y-1 hover:border-blue/40">
-                <div className="flex items-center justify-between">
-                  <span className="font-serif text-sm text-muted">{pl.number}</span>
+                <div className="flex items-center justify-end">
                   <ArrowUpRight size={20} className="text-blue transition-transform group-hover:rotate-45" />
                 </div>
                 <Icon name={pl.icon} size={48} className="mt-8 text-ink" />
@@ -128,7 +127,7 @@ export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {
         ]}
         kicker={
           <>
-            <span className="font-serif normal-case tracking-normal">{p.number}</span> {p.short}
+            {p.short}
           </>
         }
         title={p.name}
@@ -141,7 +140,7 @@ export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {
       </PageHero>
       <section className="py-24" data-section="pillar_services">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={lp.services} title={lp.servicesTitle} />
+          <SectionHeading kicker={lp.services} title={lp.servicesTitle} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
             {servicesByPillar(locale, p.key).map((s) => (
               <StaggerItem key={s.slug}>
@@ -178,7 +177,7 @@ export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {
       <section className="bg-ink-gradient grain relative overflow-hidden rounded-[40px] py-24 text-white md:mx-4 md:rounded-[56px]" data-section="pillar_help">
         <div className="grid-lines absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading dark number="02" kicker={lp.help} title={lp.helpTitle} />
+          <SectionHeading dark kicker={lp.help} title={lp.helpTitle} />
           <div className="mt-14 grid gap-10 lg:grid-cols-3">
             {p.help.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.08}>
@@ -201,7 +200,7 @@ export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {
       <section className="py-24" data-section="pillar_faq">
         <div className="mx-auto grid max-w-[1320px] gap-14 px-6 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading number="03" kicker={lp.faq} title={lp.faqTitle} />
+            <SectionHeading kicker={lp.faq} title={lp.faqTitle} />
           </div>
           <Faq items={p.faq} />
         </div>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Kicker } from './Button';
 import { Reveal } from '../motion/Reveal';
-import { Rich } from './Rich';
+import { Rich, noPeriod } from './Rich';
 
 /** Nagłówek sekcji: kicker (MODERN) + numer i szeryfowy tytuł (OFFICIAL). */
 export function SectionHeading({
@@ -28,13 +28,11 @@ export function SectionHeading({
       <div className={`max-w-3xl ${align === 'center' ? 'mx-auto' : ''}`}>
         <Reveal>
           <div className={`flex items-center gap-4 ${align === 'center' ? 'justify-center' : ''}`}>
-            {number && <span className={`font-serif text-sm ${dark ? 'text-white/50' : 'text-muted'}`}>{number}</span>}
-            {number && <span className={`h-px w-10 ${dark ? 'bg-white/25' : 'bg-ink/20'}`} />}
             {kicker && <Kicker tone={dark ? 'light' : 'blue'}>{kicker}</Kicker>}
           </div>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className={`display mt-5 text-balance text-[clamp(2.1rem,4.6vw,3.9rem)] ${dark ? 'text-white' : 'text-ink'}`}>{typeof title === 'string' ? <Rich text={title} accent={dark ? 'text-kicker' : 'text-blue'} /> : title}</h2>
+          <h2 className={`display mt-5 text-balance text-[clamp(2.1rem,4.6vw,3.9rem)] ${dark ? 'text-white' : 'text-ink'}`}>{typeof title === 'string' ? <Rich text={noPeriod(title)} accent={dark ? 'text-kicker not-italic' : 'text-blue not-italic'} /> : title}</h2>
         </Reveal>
         {lead && (
           <Reveal delay={0.1}>

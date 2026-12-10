@@ -14,3 +14,6 @@ export function Rich({ text, accent = 'text-blue', strong = 'font-semibold text-
     </>
   );
 }
+
+/** Nagłówki bez kropki na końcu (także przed zamykającą gwiazdką akcentu): „…rynki.*” → „…rynki*”. */
+export const noPeriod = (t: string) => t.replace(/\.(\*?)\s*$/, '$1');

@@ -6,12 +6,12 @@ import { Switcher } from '../motion/Switcher';
 import { Sygnet } from '../ui/Logo';
 
 const X = () => (
-  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-white/35" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-white/35" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
     <path d="M6 6l12 12M18 6L6 18" />
   </svg>
 );
 const V = () => (
-  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-kicker" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-kicker" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m4.5 12.5 5 5 10-11" />
   </svg>
 );

@@ -20,8 +20,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
   });
   const cards = data.cards.map((c) => c.split('|'));
   return (
-    <section data-section="hero" className="bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
-      <div className="grid-lines absolute inset-0" aria-hidden />
+    <section data-section="hero" className="bg-ink-hero grain relative isolate overflow-hidden rounded-b-[40px] pb-40 pt-32 text-white md:rounded-b-[56px] lg:pb-48 lg:pt-40">
       {/* animowany gradient (mesh): trzy poświaty dryfujące powoli – tylko transform, bez kosztu dla wydajności */}
       <div aria-hidden className="mesh">
         <span className="mesh-blob mesh-a" />
@@ -106,10 +105,6 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
                 <p className="font-semibold">{cards[1]?.[1]}</p>
               </div>
             </div>
-          </FloatCard>
-          <FloatCard className="-bottom-6 left-[8%] hidden max-w-[300px] md:block" delay={1.7} float={8}>
-            <p className="text-sm leading-snug text-white/90">{cards[2]?.[0]}</p>
-            <p className="mt-2 text-xs text-kicker">{cards[2]?.[1]}</p>
           </FloatCard>
         </Parallax>
       </div>

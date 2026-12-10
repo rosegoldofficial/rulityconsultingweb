@@ -45,7 +45,7 @@ export function CountryHub({ kind, items, intro, hubMd, locale }: { kind: Kind; 
       />
       <section className="py-24" data-section="country_grid">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={t.pages.countryGrid.kicker} title={t.pages.countryGrid.title} lead={t.pages.countryGrid.lead} />
+          <SectionHeading kicker={t.pages.countryGrid.kicker} title={t.pages.countryGrid.title} lead={t.pages.countryGrid.lead} />
           <Stagger className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {items.map((it) => (
               <StaggerItem key={it.slug}>

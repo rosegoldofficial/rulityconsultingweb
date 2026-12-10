@@ -39,7 +39,7 @@ export function MobileCta({ locale }: { locale: Locale }) {
   return (
     <div
       aria-hidden={!show}
-      className={`fixed inset-x-3 bottom-3 z-40 grid grid-cols-[auto_1fr] gap-2 rounded-full border border-ink/10 bg-white/90 p-1.5 shadow-[0_20px_50px_-15px_rgb(26_60_88/0.5)] backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] lg:hidden ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-[140%] opacity-0'}`}
+      className={`fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-[auto_1fr] gap-2 rounded-full border border-ink/10 bg-white/90 p-1.5 shadow-[0_20px_50px_-15px_rgb(26_60_88/0.5)] backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] lg:hidden ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-[140%] opacity-0'}`}
     >
       <a href={tel(COMPANY.mainPhone)} data-track="mobile_bar_call" tabIndex={show ? 0 : -1} className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-3 text-sm font-semibold text-ink">
         <Icon name="telefon" size={18} /> {locale === 'pl' ? 'Zadzwoń' : 'Call'}

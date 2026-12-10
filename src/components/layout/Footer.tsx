@@ -43,7 +43,7 @@ export function Footer({ locale }: { locale: Locale }) {
     },
   ];
   return (
-    <footer className="bg-ink-gradient grain relative overflow-hidden text-white" data-section="footer">
+    <footer className="bg-ink-hero grain relative overflow-hidden text-white" data-section="footer">
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
       <Sygnet variant="white" className="pointer-events-none absolute -right-24 -top-10 h-[560px] w-auto rotate-[14.88deg] opacity-[0.035]" />
       <div className="relative mx-auto max-w-[1320px] px-6 pt-24 lg:px-10">
@@ -72,7 +72,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <ul className="mt-6 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="link-underline text-ice transition-colors hover:text-white">
+                    <Link href={l.href} className="link-underline inline-block py-1.5 text-ice transition-colors hover:text-white">
                       {l.label}
                     </Link>
                   </li>

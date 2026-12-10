@@ -6,6 +6,50 @@
 
 - **Squircle (`corner-shape: squircle`) na przyciskach, polach i przełącznikach.** Działa w Chrome i Edge, a inne przeglądarki pokazują zwykłe zaokrąglenie. Uwaga: lista „AI design slop” wymienia squircle jako znak rozpoznawczy, więc stosujemy go tylko na przyciskach, a nie na kartach.
 
+## Status (10 grudnia 2026)
+
+### Wdrożone (szybkie zmiany)
+
+- **Nagłówki:**
+  - bez kropek na końcu, także w treściach z panelu – kropka jest usuwana automatycznie;
+  - bez numeracji sekcji („01 —”) i bez dekoracyjnych numerów na kartach i zakładkach obszarów (zostały tylko kroki procesu, bo mają znaczenie);
+  - akcent kolorem bez kursywy – kursywa została tylko w hero strony głównej i w CTA „Porozmawiajmy”.
+- **Etykiety (eyebrows):** zwykła pisownia zamiast wersalików i bez szerokiego rozstrzelenia. Etykieta pakietu bez pigułki.
+- **Gradient:** zostaje tylko w hero, nagłówkach podstron, CTA i stopce (liczony w OKLCH). Pozostałe ciemne sekcje mają jednolity granat.
+- **Typografia i liczby:**
+  - ramki kart półprzezroczyste (alpha borders);
+  - `tabular-nums` na liczbach i datach;
+  - `text-wrap: balance/pretty` (bez pojedynczych słów w ostatniej linii).
+- **Telefon:**
+  - safe area na iPhonie dla paska CTA, banera i okna cookies oraz menu;
+  - `dvh` i `viewport-fit=cover`;
+  - większe pola kliknięcia (stopka, okruszki, „Pokaż dostawców” w cookies).
+- **Detale wizualne:**
+  - multiply na logotypach klientów (białe tła znikają);
+  - wygaszone krawędzie karuzeli „Brzmi znajomo?” i matrycy EPR na telefonie;
+  - jednolita grubość kreski strzałek i znaczników ✓/✕;
+  - zamiana etykiety z rozmyciem („Kopiuj link” → „✓ Skopiowano”, tryb czytania).
+- **Hero:** bez karty z cytatem i bez siatki linii.
+- **Mega menu:** rozwija się od pozycji wskazanej w menu (origin-aware).
+
+### Zostało do decyzji / omówienia
+
+| Punkt | Dlaczego czeka | Nakład |
+|---|---|---|
+| **Ograniczenie etykiet** tam, gdzie powtarzają nagłówek | Wymaga decyzji, które etykiety zostają (styl już nie krzyczy wersalikami) | S |
+| **Skrócenie leadów sekcji do 1 zdania** | Zmiana treści – do akceptacji redakcji | M |
+| **Mniej ramek i separatorów** w listach kart (np. usługi w obszarze) | Zmiana charakteru strony – warto zobaczyć próbkę | M |
+| **Tokeny przezroczystości** (~50 wariantów → 6–8) | Porządek w kodzie, mała zmiana wizualna | M |
+| **Concentric radius** – dopasowanie zaokrągleń elementów wewnątrz kart | Przegląd wszystkich kart | M |
+| **Ujemny kerning** tylko przy dużych nagłówkach | Kosmetyka | S |
+| **Optyczne wyśrodkowanie strzałek** w okrągłych przyciskach | Kosmetyka | S |
+| **Hamburger → ✕ z rozmyciem** | Kosmetyka | S |
+| **Toast** (kopiowanie linku, zapis zgód) | Nowy komponent | S |
+| **Bottom sheet z uchwytem** dla ustawień cookies na telefonie | Nowy komponent | S |
+| **Szkielet formularza** CRM zamiast paska ładowania | Nowy komponent | S |
+| **Shared element transition** – zdjęcie z karty artykułu przechodzi w nagłówek | Większa zmiana przejść | M |
+| **Paginacja / „Pokaż więcej”** w Wiedzy | Potrzebne przy > 30 publikacjach | S |
+
 ## 1. Sygnały „AI design slop” – co mamy i co zrobić
 
 | # | Sygnał | Stan na stronie | Rekomendacja | Nakład |

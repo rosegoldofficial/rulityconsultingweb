@@ -18,7 +18,7 @@ export function Packages({ items, locale, compact = false }: { items: Package[];
         >
           {p.featured && <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />}
           <div className="relative flex items-center justify-between">
-            <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] ${p.featured ? 'bg-white/10 text-kicker' : 'bg-paper text-blue'}`}>
+            <span className={`inline-flex items-center gap-2 text-sm font-semibold ${p.featured ? 'text-kicker' : 'text-blue'}`}>
               <span className="size-1.5 rounded-full bg-current" /> {t.section.package}
             </span>
             {p.featured && <span className="rounded-full bg-blue px-3 py-1 text-xs font-semibold">{t.section.mostChosen}</span>}

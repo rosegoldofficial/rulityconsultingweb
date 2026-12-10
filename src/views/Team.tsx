@@ -72,7 +72,7 @@ export function TeamView({ locale }: { locale: Locale }) {
       </section>
       <section className="bg-paper-gradient py-24" data-section="values">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={p.valuesKicker} title={p.valuesTitle} aside={<Button href={href(locale, 'careers')} variant="ghost">{p.join}</Button>} />
+          <SectionHeading kicker={p.valuesKicker} title={p.valuesTitle} aside={<Button href={href(locale, 'careers')} variant="ghost">{p.join}</Button>} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {p.values.map((v) => (
               <StaggerItem key={v.t} className="rounded-[24px] border border-ice bg-white p-7">

@@ -46,7 +46,6 @@ export function ServicesHub({ locale }: { locale: Locale }) {
         <section key={pl.key} className={`py-20 lg:py-24 ${idx % 2 === 0 ? 'bg-paper-gradient' : ''}`} data-section={`services_${pl.key}`}>
           <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
             <SectionHeading
-              number={pl.number}
               kicker={pl.short}
               title={pl.name}
               lead={pl.lead}

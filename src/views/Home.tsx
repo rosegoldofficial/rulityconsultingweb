@@ -49,7 +49,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <div className="cv-auto">
       <section data-section="services" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="02" kicker={h.services.kicker} title={h.services.title} lead={h.services.lead} />
+          <SectionHeading kicker={h.services.kicker} title={h.services.title} lead={h.services.lead} />
           <PillarsTabs pillars={pillars} locale={locale} />
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <div className="cv-auto">
       <section data-section="packages" className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="05" kicker={h.packages.kicker} title={h.packages.title} lead={h.packages.lead} aside={<Button href={href(locale, 'offer')} variant="ghost" track="packages_compare">{t.pages.offer.comparePackages}</Button>} />
+          <SectionHeading kicker={h.packages.kicker} title={h.packages.title} lead={h.packages.lead} aside={<Button href={href(locale, 'offer')} variant="ghost" track="packages_compare">{t.pages.offer.comparePackages}</Button>} />
           <div className="mt-16">
             <Packages items={getPackages(locale)} locale={locale} />
           </div>
@@ -74,7 +74,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <div>
       <section data-section="testimonials" className="bg-paper-gradient py-24 lg:py-32">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="06" kicker={h.testimonials.kicker} title={h.testimonials.title} aside={<Button href={href(locale, 'clients')} variant="ghost" track="testimonials_all">{t.section.allReferences}</Button>} />
+          <SectionHeading kicker={h.testimonials.kicker} title={h.testimonials.title} aside={<Button href={href(locale, 'clients')} variant="ghost" track="testimonials_all">{t.section.allReferences}</Button>} />
           <Testimonials items={getReferences(locale).map((r) => ({ slug: r.slug, company: r.company, person: r.person, role: r.role, quote: [r.quote.find((q) => q.length > 80 && q.length < 260) ?? r.quote[0]], facts: r.facts.slice(0, 1) }))} locale={locale} />
         </div>
       </section>
@@ -99,7 +99,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <section data-section="faq" className="py-24 lg:py-32">
         <div className="mx-auto grid max-w-[1320px] gap-14 px-6 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading number="09" kicker={h.faq.kicker} title={h.faq.title} lead={h.faq.lead} />
+            <SectionHeading kicker={h.faq.kicker} title={h.faq.title} lead={h.faq.lead} />
           </div>
           <Faq items={h.faq.items} />
         </div>

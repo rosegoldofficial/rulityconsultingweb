@@ -87,7 +87,7 @@ export function CookieBanner() {
             role="dialog"
             aria-live="polite"
             aria-label={t.title}
-            className={`fixed inset-x-3 bottom-3 z-[80] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px] ${bannerP.closing ? 'a-leave' : 'a-enter'}`}
+            className={`fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[80] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[460px] ${bannerP.closing ? 'a-leave' : 'a-enter'}`}
             style={{ '--ay': '40px', '--ly': '40px', '--ad': '0.6s', '--adelay': '0.8s', '--ab': '0px' } as React.CSSProperties}
           >
             <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-20px_rgb(26_60_88/0.45)]">
@@ -122,7 +122,7 @@ export function CookieBanner() {
       )}
 
       {modalP.mounted && (
-          <div className={`fixed inset-0 z-[90] flex items-end justify-center bg-ink-3/60 p-3 backdrop-blur-sm sm:items-center ${modalP.closing ? 'a-fade-out' : 'a-fade'}`} onClick={() => setModal(false)}>
+          <div className={`fixed inset-0 z-[90] flex items-end justify-center bg-ink-3/60 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm sm:items-center ${modalP.closing ? 'a-fade-out' : 'a-fade'}`} onClick={() => setModal(false)}>
             <div
               role="dialog"
               aria-modal="true"
@@ -170,7 +170,7 @@ export function CookieBanner() {
                           <span className={`absolute left-0 top-1 size-5 rounded-full bg-white shadow transition-transform duration-300 ${on ? 'translate-x-6' : 'translate-x-1'}`} />
                         </button>
                       </div>
-                      <button type="button" onClick={() => setExpanded(expanded === cat ? null : cat)} className="mt-3 text-xs font-semibold text-blue" aria-expanded={expanded === cat}>
+                      <button type="button" onClick={() => setExpanded(expanded === cat ? null : cat)} className="mt-1 py-2.5 text-xs font-semibold text-blue" aria-expanded={expanded === cat}>
                         {expanded === cat ? t.hide : t.show(items.length)}
                       </button>
                       {expanded === cat && (

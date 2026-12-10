@@ -70,10 +70,9 @@ body {
 /* ---------- typografia ---------- */
 .kicker {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
 }
 .display {
   font-family: var(--font-serif);
@@ -85,7 +84,9 @@ body {
 .text-pretty { text-wrap: pretty; }
 
 /* ---------- tła ---------- */
-.bg-ink-gradient { background: linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-2) 100%); }
+.bg-ink-gradient { background: var(--color-ink); }
+/* Gradient tylko w hero, nagłówkach stron, CTA i stopce – liczony w OKLCH (bez szarego środka) */
+.bg-ink-hero { background: linear-gradient(180deg in oklch, var(--color-ink) 0%, var(--color-ink-2) 100%); }
 .bg-paper-gradient { background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%); }
 
 .grain::after {
@@ -313,3 +314,20 @@ html.reading .prose-rulity p, html.reading .prose-rulity li { color: var(--color
   a.rounded-full, button.rounded-full, input.rounded-full, label.rounded-full > input,
   [role="tablist"].rounded-full, [role="radiogroup"].rounded-full { corner-shape: squircle; }
 }
+
+/* Detale typograficzne */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.display, [data-n], time, .tabular { font-variant-numeric: tabular-nums; }
+/* Ramki kart: przezroczyste (alpha) zamiast stałego koloru – dobrze wyglądają na białym i szarym tle */
+.border-ice { border-color: rgb(26 60 88 / 0.11); }
+/* Wygaszone krawędzie przewijanych w poziomie list na telefonie */
+@media (max-width: 767px) { .mask-x { mask-image: linear-gradient(to right, #000 0, #000 82%, transparent); -webkit-mask-image: linear-gradient(to right, #000 0, #000 82%, transparent); } }
+/* Zamiana ikony/etykiety z lekkim rozmyciem */
+@keyframes swap-in { from { opacity: 0; filter: blur(3px); transform: scale(0.96); } to { opacity: 1; filter: none; transform: none; } }
+.swap-in { animation: swap-in 0.28s var(--ease-out-expo) both; display: inline-block; }
+/* Mega menu rozwija się od pozycji klikniętej pozycji menu */
+@keyframes mega-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.mega-in { animation: mega-in 0.32s var(--ease-out-expo) both; }
+/* Etykiety (dawniej wersalikami) zaczynają się wielką literą */
+.kicker::first-letter { text-transform: uppercase; }

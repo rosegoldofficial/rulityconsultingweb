@@ -11,7 +11,7 @@ import { Icon, ArrowUpRight, Arrow } from '../icons/Icon';
 import { Flag } from '../ui/Flag';
 import { Button, Kicker } from '../ui/Button';
 import { Sygnet } from '../ui/Logo';
-import { Rich } from '../ui/Rich';
+import { Rich, noPeriod } from '../ui/Rich';
 import { LazyMap } from './LazyMap';
 
 type L = { locale: Locale };
@@ -61,7 +61,7 @@ export function ClientLogos({ locale }: L) {
       <Marquee className="mt-10" speed={50}>
         {CLIENT_LOGOS.map((l) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="h-9 w-auto max-w-[170px] object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0 md:h-11" loading="lazy" />
+          <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="mix-blend-multiply h-9 w-auto max-w-[170px] object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0 md:h-11" loading="lazy" />
         ))}
       </Marquee>
     </section>
@@ -75,13 +75,12 @@ export function Problems({ locale }: L) {
     <section data-section="problems" className="bg-paper-gradient relative overflow-hidden py-24 lg:py-32">
       <div className="grid-lines-light absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-        <SectionHeading number="01" kicker={p.kicker} title={p.title} lead={p.lead} />
-        <Stagger className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <SectionHeading kicker={p.kicker} title={p.title} lead={p.lead} />
+        <Stagger className="mask-x -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {p.items.map((it, i) => (
             <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] border border-ice bg-white p-7 md:w-auto transition-all duration-500 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
               <div className="flex items-center justify-between">
                 <Icon name={it.icon} size={44} className="text-ink" />
-                <span className="font-serif text-sm text-muted/70">0{i + 1}</span>
               </div>
               <h3 className="mt-8 text-xl font-bold leading-snug tracking-[-0.01em] text-ink">{it.title}</h3>
               <p className="mt-3 text-[0.97rem] leading-relaxed text-muted">{it.text}</p>
@@ -103,7 +102,7 @@ export function MapSection({ locale }: L) {
     <section id="mapa" data-section="map" className="relative overflow-hidden py-24 lg:py-32">
       <div className="mx-auto grid max-w-[1320px] items-center gap-14 px-6 lg:grid-cols-[1fr_1.15fr] lg:px-10">
         <div>
-          <SectionHeading number="03" kicker={m.kicker} title={m.title} lead={m.lead} />
+          <SectionHeading kicker={m.kicker} title={m.title} lead={m.lead} />
           <Reveal delay={0.15}>
             <div className="mt-10 grid grid-cols-2 gap-3">
               {[
@@ -163,7 +162,7 @@ export function Process({ locale }: L) {
     <section data-section="process" className="bg-ink-gradient grain relative overflow-hidden rounded-[40px] py-24 text-white md:mx-4 md:rounded-[56px] lg:py-32">
       <div className="grid-lines absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-        <SectionHeading dark number="04" kicker={p.kicker} title={p.title} aside={<Button href={href(locale, 'contact')} variant="light" track="process_cta">{p.cta}</Button>} />
+        <SectionHeading dark kicker={p.kicker} title={p.title} aside={<Button href={href(locale, 'contact')} variant="light" track="process_cta">{p.cta}</Button>} />
         <Stagger className="relative mt-20 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           <div aria-hidden className="absolute left-0 right-0 top-[27px] hidden h-px bg-gradient-to-r from-kicker/60 via-white/20 to-transparent lg:block" />
           {p.steps.map((s, i) => (
@@ -189,12 +188,12 @@ export function Ecosystem({ locale }: L) {
   return (
     <section data-section="ecosystem" className="py-24 lg:py-32">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-        <SectionHeading number="07" kicker={e.kicker} title={e.title} lead={e.lead} />
+        <SectionHeading kicker={e.kicker} title={e.title} lead={e.lead} />
         <div className="mt-16 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
           <Reveal className="bg-ink-gradient grain relative overflow-hidden rounded-[32px] p-8 text-white lg:p-12">
             <Sygnet variant="white" className="absolute -bottom-20 -right-16 h-80 w-auto rotate-[14.88deg] opacity-10" />
             <Kicker tone="light">Rulity Finance</Kicker>
-            <h3 className="display mt-5 max-w-md text-4xl">{e.financeTitle}</h3>
+            <h3 className="display mt-5 max-w-md text-4xl">{noPeriod(e.financeTitle)}</h3>
             <p className="mt-5 max-w-md text-ice">{e.financeText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={href(locale, 'services', 'ksiegowosc-dla-e-commerce-rulity-finance')} variant="light" track="finance_cta">
@@ -231,7 +230,7 @@ export function Knowledge({ locale }: L) {
   return (
     <section data-section="knowledge" className="bg-paper-gradient py-24 lg:py-32">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-        <SectionHeading number="08" kicker={k.kicker} title={k.title} aside={<Button href={href(locale, 'insights')} variant="ghost" track="knowledge_all">{t.cta.seeAll}</Button>} />
+        <SectionHeading kicker={k.kicker} title={k.title} aside={<Button href={href(locale, 'insights')} variant="ghost" track="knowledge_all">{t.cta.seeAll}</Button>} />
         <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
           {getArticles(locale).slice(0, 3).map((a) => (
             <StaggerItem key={a.slug} as="article">
@@ -263,7 +262,7 @@ export function FinalCta({ locale }: L) {
   const c = getHome(locale).finalCta;
   return (
     <section data-section="final_cta" className="px-3 py-20 md:px-4 lg:py-28">
-      <div className="bg-ink-gradient grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[40px] px-6 py-16 text-white md:rounded-[56px] lg:px-16 lg:py-24">
+      <div className="bg-ink-hero grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[40px] px-6 py-16 text-white md:rounded-[56px] lg:px-16 lg:py-24">
         <div className="grid-lines absolute inset-0" aria-hidden />
         <div aria-hidden className="absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.48),transparent)] scale-150" />
         <Sygnet variant="white" className="pointer-events-none absolute -right-10 top-1/2 hidden h-[520px] w-auto -translate-y-1/2 rotate-[14.88deg] opacity-[0.08] lg:block" />
@@ -271,7 +270,7 @@ export function FinalCta({ locale }: L) {
           <div>
             <Kicker tone="light">{c.kicker}</Kicker>
             <h2 className="display mt-6 text-[clamp(2.4rem,5.5vw,4.8rem)]">
-              <Rich text={c.title} accent="text-kicker" />
+              <Rich text={noPeriod(c.title)} accent="text-kicker" />
             </h2>
             <p className="mt-6 max-w-xl text-lg text-ice">{c.text}</p>
             <div className="mt-10 flex flex-wrap gap-3">

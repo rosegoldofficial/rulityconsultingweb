@@ -28,7 +28,7 @@ export function ShareButtons({ title, label, copyLabel, copiedLabel }: { title: 
           } catch {}
         }}
       >
-        <span aria-live="polite">{copied ? copiedLabel : copyLabel}</span>
+        <span aria-live="polite" key={String(copied)} className="swap-in">{copied ? `✓ ${copiedLabel}` : copyLabel}</span>
       </button>
     </div>
   );

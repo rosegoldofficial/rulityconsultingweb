@@ -23,7 +23,7 @@ export function EprMatrix({ locale }: { locale: Locale }) {
           lead={pl ? 'Strumienie EPR, które obsługujemy w każdym kraju UE. Kliknij kraj, żeby otworzyć przewodnik.' : 'EPR streams we handle in every EU country. Click a country to open its guide.'}
           aside={<span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">{pl ? 'Dane do weryfikacji' : 'Data under review'}</span>}
         />
-        <Reveal className="mt-12 overflow-x-auto rounded-[24px] border border-ice bg-white">
+        <Reveal className="mask-x mt-12 overflow-x-auto rounded-[24px] border border-ice bg-white">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="bg-paper text-left">
@@ -52,7 +52,7 @@ export function EprMatrix({ locale }: { locale: Locale }) {
                       <td key={col} className="px-4 py-3 text-center">
                         {s.includes(col) ? (
                           <span className="inline-grid size-7 place-items-center rounded-full bg-blue text-white" title={`${STREAM_LABEL[col][locale]} – ${c.country}`}>
-                            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                               <path d="m5 12.5 4.5 4.5L19 7.5" />
                             </svg>
                             <span className="sr-only">{pl ? 'tak' : 'yes'}</span>

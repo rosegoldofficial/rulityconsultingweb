@@ -31,7 +31,7 @@ export function ClientsView({ locale }: { locale: Locale }) {
               const inner = (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                  <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="mix-blend-multiply max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
                   <span className="pointer-events-none absolute inset-x-3 bottom-2.5 translate-y-2 text-center text-[0.7rem] font-semibold leading-tight text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     {l.name}
                     {ref && <span className="block font-medium text-blue">{ref.facts[0]?.value ?? ''} →</span>}
@@ -71,7 +71,7 @@ export function ClientsView({ locale }: { locale: Locale }) {
       </section>
       <section className="bg-paper-gradient py-24" data-section="references">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={p.refsKicker} title={p.refsTitle} lead={p.refsLead} />
+          <SectionHeading kicker={p.refsKicker} title={p.refsTitle} lead={p.refsLead} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {getReferences(locale).map((r) => (
               <StaggerItem key={r.slug}>

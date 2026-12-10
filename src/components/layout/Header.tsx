@@ -65,6 +65,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [lastOpen, setLastOpen] = useState<string | null>(null);
+  const [originX, setOriginX] = useState(0);
   useEffect(() => {
     if (open) setLastOpen(open);
   }, [open]);
@@ -118,7 +119,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
             {NAV.map((item) => {
               const active = pathname.startsWith(item.href) || (item.children?.some((c) => pathname.startsWith(c.href)) ?? false);
               return (
-                <div key={item.href} className="relative" onMouseEnter={() => setOpen(item.children ? item.label : null)}>
+                <div key={item.href} className="relative" onMouseEnter={(e) => { setOpen(item.children ? item.label : null); const r = e.currentTarget.getBoundingClientRect(); setOriginX(r.left + r.width / 2 - Math.max(0, (window.innerWidth - 1320) / 2)); }}>
                   <Link
                     href={item.href}
                     className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-4 ${light ? 'text-white/85 hover:text-white' : 'text-ink/75 hover:text-ink'} ${active ? (light ? 'text-white' : 'text-ink') : ''}`}
@@ -169,14 +170,14 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
 
         {mega.mounted && (
             <div
-              className={`mx-auto mt-2 hidden max-w-[1320px] px-4 lg:block ${mega.closing ? 'a-leave' : 'a-enter'}`}
-              style={{ '--ay': '-8px', '--ad': '0.35s' } as React.CSSProperties}
+              className={`mx-auto mt-2 hidden max-w-[1320px] px-4 lg:block ${mega.closing ? 'a-leave' : 'mega-in'}`}
+              style={{ transformOrigin: `${originX}px top` }}
             >
               <div className="grid grid-cols-[1.2fr_2fr] overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-30px_rgb(26_60_88/0.45)]">
                 <div className="bg-ink-gradient relative overflow-hidden p-8 text-white">
                   <div className="grid-lines absolute inset-0 opacity-60" />
                   <p className="kicker relative text-kicker">{megaItem?.panel?.kicker}</p>
-                  <p className="display relative mt-4 text-3xl">{megaItem?.panel?.title}</p>
+                  <p className="display relative mt-4 text-3xl">{megaItem?.panel?.title?.replace(/\.$/, '')}</p>
                   <Link href={megaItem?.panel?.href ?? href(locale, 'services')} className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
                     {megaItem?.panel?.cta} <ArrowUpRight size={16} />
                   </Link>
@@ -200,7 +201,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
       </header>
 
       {menu.mounted && (
-          <div className={`bg-ink-gradient fixed inset-0 z-40 overflow-y-auto px-6 pb-10 pt-28 text-white lg:hidden ${menu.closing ? 'menu-out' : 'menu-in'}`}>
+          <div className={`bg-ink-gradient fixed inset-0 z-40 overflow-y-auto px-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-28 text-white lg:hidden ${menu.closing ? 'menu-out' : 'menu-in'}`}>
             <nav className="flex flex-col" aria-label={t.nav.mobileMenu}>
               {[{ label: t.home, href: home }, ...NAV, { label: t.nav.contact, href: href(locale, 'contact') }].map((item, i) => (
                 <div key={item.href} className="a-enter" style={{ '--adelay': `${0.15 + i * 0.05}s`, '--ab': '0px' } as React.CSSProperties}>

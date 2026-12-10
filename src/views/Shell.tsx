@@ -38,7 +38,7 @@ export function shellMetadata(locale: Locale): Metadata {
   };
 }
 
-export const shellViewport: Viewport = { themeColor: '#1a3c58', width: 'device-width', initialScale: 1 };
+export const shellViewport: Viewport = { themeColor: '#1a3c58', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 /** Wspólny szkielet strony (html, nagłówek, stopka, zgody, pomiar) dla obu języków. */
 export function Shell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -53,7 +53,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
         <link rel="preload" href={`${BASE_PATH}/brand/logo-white.svg`} as="image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(orgLd(locale))} />
       </head>
-      <body className="min-h-screen bg-white">
+      <body className="min-h-dvh bg-white">
         {TRACKING.gtm && (
           <noscript>
             <iframe src={`https://www.googletagmanager.com/ns.html?id=${TRACKING.gtm}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} title="gtm" />

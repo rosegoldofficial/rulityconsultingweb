@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: '404 – Rulity Consulting', descript
 export default function GlobalNotFound() {
   return (
     <html lang="pl" className={`${archivo.variable} ${sourceSerif.variable}`}>
-      <body className="bg-ink-gradient grid min-h-screen place-items-center px-6 text-white">
+      <body className="bg-ink-hero grid min-h-screen place-items-center px-6 text-white">
         <div className="max-w-xl text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${BASE_PATH}/brand/logo-white.svg`} alt="Rulity Consulting" className="mx-auto h-12 w-auto" />

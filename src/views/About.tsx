@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { CountUp } from '@/components/motion/CountUp';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/icons/Icon';
-import { Rich } from '@/components/ui/Rich';
+import { Rich, noPeriod } from '@/components/ui/Rich';
 import { Sygnet } from '@/components/ui/Logo';
 import { CLIENT_LOGOS, getAbout, getEpr, getPartners, getPillars, getReferences, getRegulaminy, getServices, getTeam } from '@/lib/content';
 import Link from 'next/link';
@@ -100,7 +100,7 @@ export function AboutView({ locale }: { locale: Locale }) {
               <StaggerItem className="col-span-2 flex flex-wrap items-center justify-center gap-6 rounded-[28px] border border-white/10 bg-white p-7 md:col-span-4 md:gap-8 lg:col-span-2">
                 {CLIENT_LOGOS.slice(0, 4).map((l) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} loading="lazy" className="h-8 w-auto max-w-[110px] object-contain opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0" />
+                  <img key={l.file} src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} loading="lazy" className="mix-blend-multiply h-8 w-auto max-w-[110px] object-contain opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0" />
                 ))}
               </StaggerItem>
             </Stagger>
@@ -119,7 +119,6 @@ export function AboutView({ locale }: { locale: Locale }) {
                     <span className="grid size-14 place-items-center rounded-2xl bg-paper text-ink">
                       <Icon name={p.icon} size={30} />
                     </span>
-                    <span className="font-serif text-sm text-blue">{p.number}</span>
                   </div>
                   <p className="mt-8 text-2xl font-bold tracking-[-0.02em] text-ink">{p.name}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.lead}</p>
@@ -171,7 +170,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         <div className="mx-auto grid max-w-[1320px] gap-5 px-6 lg:grid-cols-[1.4fr_1fr] lg:px-10">
           <Reveal className="rounded-[28px] border border-ice bg-white p-8 lg:p-10">
             <h2 className="display text-4xl text-ink">
-              <Rich text={a.teamTitle} accent="text-blue italic" />
+              <Rich text={noPeriod(a.teamTitle)} accent="text-blue not-italic" />
             </h2>
             <p className="mt-3 text-muted">{a.teamLead}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">

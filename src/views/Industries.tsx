@@ -101,8 +101,7 @@ export function IndustryView({ locale, slug }: { locale: Locale; slug: string })
           <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
             {it.problems.map((p, i) => (
               <StaggerItem key={p.title} className="rounded-[24px] border border-ice bg-white p-7">
-                <span className="font-serif text-sm text-blue">{String(i + 1).padStart(2, '0')}</span>
-                <p className="mt-4 text-lg font-bold text-ink">{p.title}</p>
+                <p className="text-lg font-bold text-ink">{p.title}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
               </StaggerItem>
             ))}

@@ -100,7 +100,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
       </PageHero>
       <section className="py-24" data-section="nis2_who">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="01" kicker={t.who} title={t.whoTitle} lead={t.whoLead} />
+          <SectionHeading kicker={t.who} title={t.whoTitle} lead={t.whoLead} />
           <div className="mt-12 grid gap-4 lg:grid-cols-4">
             <Reveal className="rounded-[28px] bg-blue p-8 text-white">
               <p className="text-6xl font-bold tracking-tight"><CountUp to={45} suffix="%" /></p>
@@ -125,7 +125,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
       </section>
       <section className="bg-paper-gradient py-24" data-section="nis2_sectors">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="02" kicker={t.sectors} title={t.sectorsTitle} />
+          <SectionHeading kicker={t.sectors} title={t.sectorsTitle} />
           <Stagger className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-ice bg-ice sm:grid-cols-3 lg:grid-cols-5">
             {t.sectorList.map((s, i) => (
               <StaggerItem key={s} className="bg-white p-6">
@@ -138,7 +138,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
       </section>
       <section className="py-24" data-section="nis2_requirements">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="03" kicker={t.req} title={t.reqTitle} />
+          <SectionHeading kicker={t.req} title={t.reqTitle} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {t.reqs.map((r) => (
               <StaggerItem key={r.t} className="spotlight rounded-[24px] border border-ice p-7">
@@ -153,7 +153,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
       <section className="bg-ink-gradient grain relative overflow-hidden rounded-[40px] py-24 text-white md:mx-4 md:rounded-[56px]" data-section="nis2_fines">
         <div className="grid-lines absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading dark number="04" kicker={t.fines} title={t.finesTitle} lead={t.finesLead} />
+          <SectionHeading dark kicker={t.fines} title={t.finesTitle} lead={t.finesLead} />
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {t.fineRows.map((x) => (
               <Reveal key={x.t} className="rounded-[28px] border border-white/15 bg-white/[0.05] p-8">
@@ -171,7 +171,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
       </section>
       <section className="py-24" data-section="nis2_steps">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <SectionHeading number="05" kicker={t.steps} title={t.stepsTitle} />
+          <SectionHeading kicker={t.steps} title={t.stepsTitle} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-3">
             {t.stepList.map((s, i) => (
               <StaggerItem key={s.t} className="border-t-2 border-off-navy pt-6">

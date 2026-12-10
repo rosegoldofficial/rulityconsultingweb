@@ -31,7 +31,7 @@ export function PageHero({
   const t = ui(locale);
   const all = [{ name: t.home, path: href(locale, 'home') }, ...crumbs];
   return (
-    <section data-section="page_hero" className={`bg-ink-gradient grain relative isolate overflow-hidden rounded-b-[40px] pt-36 text-white md:rounded-b-[56px] ${size === 'lg' ? 'pb-36 lg:pb-44' : 'pb-20 lg:pb-28'}`}>
+    <section data-section="page_hero" className={`bg-ink-hero grain relative isolate overflow-hidden rounded-b-[40px] pt-36 text-white md:rounded-b-[56px] ${size === 'lg' ? 'pb-36 lg:pb-44' : 'pb-20 lg:pb-28'}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(all))} />
       <div className="grid-lines absolute inset-0" aria-hidden />
       <div aria-hidden className="absolute -left-32 top-10 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.40),transparent)] scale-150" />
@@ -44,7 +44,7 @@ export function PageHero({
                 <span key={c.path} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden className="text-white/30">/</span>}
                   {i < all.length - 1 ? (
-                    <Link href={c.path} className="hover:text-white">
+                    <Link href={c.path} className="inline-block py-2 hover:text-white">
                       {c.name}
                     </Link>
                   ) : (
@@ -62,7 +62,7 @@ export function PageHero({
             </div>
           )}
           <h1 className={`display mt-5 max-w-4xl text-balance ${title.length > 70 ? 'text-[clamp(2rem,3.6vw,3.2rem)]' : title.length > 40 ? 'text-[clamp(2.2rem,4.4vw,3.9rem)]' : 'text-[clamp(2.4rem,5.4vw,4.6rem)]'}`}>
-            <SplitWords text={title} accentClass="text-kicker italic" />
+            <SplitWords text={title} accentClass="text-kicker" />
           </h1>
           {lead && (
             <div className="anim-lift" style={{ animationDelay: '0.25s' }}>
