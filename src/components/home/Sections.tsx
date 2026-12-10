@@ -76,9 +76,9 @@ export function Problems({ locale }: L) {
       <div className="grid-lines-light absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
         <SectionHeading kicker={p.kicker} title={p.title} lead={p.lead} />
-        <Stagger className="mask-x -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <Stagger className="mask-x -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-6 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:gap-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {p.items.map((it, i) => (
-            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] bg-transparent py-2 pr-6 md:w-auto transition-all duration-500">
+            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] bg-transparent py-2 pr-6 md:w-auto md:p-6 transition-all duration-500 hover:bg-white/70 hover:shadow-[0_24px_60px_-40px_rgb(26_60_88/0.4)]">
               <div className="flex items-center justify-between">
                 <Icon name={it.icon} size={44} className="text-ink" />
               </div>
