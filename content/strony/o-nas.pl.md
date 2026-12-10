@@ -3,7 +3,7 @@ seoTitle: O nas – Rulity Consulting, kancelaria dla e-commerce z Poznania
 seoDescription: 'Rulity Consulting to zespół prawników i specjalistów e-commerce z Poznania. Obsługujemy sklepy i sprzedawców marketplace w Polsce i w 27 krajach UE.'
 kicker: O nas
 title: Prawo, które *pracuje na sprzedaż.*
-lead: 'Rulity Consulting to zespół prawników i specjalistów od e-commerce z Poznania. Pomagamy sklepom internetowym i sprzedawcom na marketplace sprzedawać legalnie w Polsce i w całej Europie.'
+lead: 'Zespół prawników i specjalistów e-commerce z Poznania, który pomaga sprzedawać legalnie w Polsce i w całej Europie.'
 storyKicker: Kim jesteśmy
 storyTitle: 'Jeden partner od *prawa, EPR i ekspansji*'
 story:

@@ -111,13 +111,13 @@ export function CookiesView({ locale }: { locale: Locale }) {
               <div key={cat}>
                 <div className="flex items-baseline justify-between gap-4 border-t-2 border-off-navy pt-5">
                   <h3 className="font-serif text-2xl text-ink">{cats[cat].title}</h3>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{cat === 'necessary' ? t.always : t.consent}</span>
+                  <span className="text-xs font-semibold tracking-[0.01em] text-muted">{cat === 'necessary' ? t.always : t.consent}</span>
                 </div>
                 <p className="mt-3 text-muted">{cats[cat].desc}</p>
                 <div className="mt-5 overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
-                      <tr className="border-b border-ice text-xs uppercase tracking-[0.12em] text-muted">
+                      <tr className="border-b border-ice text-xs tracking-[0.01em] text-muted">
                         {t.cols.map((c) => (
                           <th key={c} className="py-3 pr-4 font-semibold">{c}</th>
                         ))}

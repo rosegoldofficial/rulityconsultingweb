@@ -1,6 +1,6 @@
 ---
 title: 'Regulatory calendar'
-lead: 'Key EU deadlines for e-commerce: EPR, packaging, batteries, product safety, VAT and accessibility. Dates to be verified by our lawyers before publication.'
+lead: 'Key EU deadlines for e-commerce: EPR, packaging, batteries, product safety, VAT and accessibility.'
 seoTitle: 'E-commerce regulatory calendar 2025–2030'
 seoDescription: 'PPWR, Battery Regulation, GPSR, textile EPR, ViDA and KSeF deadlines in one place. See what changes for online stores and marketplace sellers.'
 verified: false

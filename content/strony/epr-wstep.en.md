@@ -24,7 +24,7 @@ Selling on foreign markets is a huge opportunity, but also a regulatory challeng
 
 Does a single EPR number work in all EU countries?
 
-Unfortunately **no.**EPR is regulated by EU directives, but each country has implemented them locally. This means you must have a separate registration and a unique number for each country where you sell (e.g., separately for Germany, France, or Italy).
+Unfortunately **no.** EPR is regulated by EU directives, but each country has implemented them locally. This means you must have a separate registration and a unique number for each country where you sell (e.g., separately for Germany, France, or Italy).
 
 What happens if I do not register in EPR systems?
 

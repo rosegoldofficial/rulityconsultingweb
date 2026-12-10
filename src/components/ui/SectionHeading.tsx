@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
-import { Kicker } from './Button';
 import { Reveal } from '../motion/Reveal';
 import { Rich, noPeriod } from './Rich';
 
-/** Nagłówek sekcji: kicker (MODERN) + numer i szeryfowy tytuł (OFFICIAL). */
+/** Nagłówek sekcji: szeryfowy tytuł (OFFICIAL) i krótki lead. Etykiety nad tytułem usunięte – powtarzały nagłówek (prop kicker zostaje dla zgodności). */
 export function SectionHeading({
   kicker,
   title,
@@ -26,13 +25,8 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-8 md:flex-row md:items-end md:justify-between ${align === 'center' ? 'items-center text-center md:flex-col md:items-center' : ''} ${className}`}>
       <div className={`max-w-3xl ${align === 'center' ? 'mx-auto' : ''}`}>
-        <Reveal>
-          <div className={`flex items-center gap-4 ${align === 'center' ? 'justify-center' : ''}`}>
-            {kicker && <Kicker tone={dark ? 'light' : 'blue'}>{kicker}</Kicker>}
-          </div>
-        </Reveal>
         <Reveal delay={0.05}>
-          <h2 className={`display mt-5 text-balance text-[clamp(2.1rem,4.6vw,3.9rem)] ${dark ? 'text-white' : 'text-ink'}`}>{typeof title === 'string' ? <Rich text={noPeriod(title)} accent={dark ? 'text-kicker not-italic' : 'text-blue not-italic'} /> : title}</h2>
+          <h2 className={`display text-balance text-[clamp(2.1rem,4.6vw,3.9rem)] ${dark ? 'text-white' : 'text-ink'}`}>{typeof title === 'string' ? <Rich text={noPeriod(title)} accent={dark ? 'text-kicker not-italic' : 'text-blue not-italic'} /> : title}</h2>
         </Reveal>
         {lead && (
           <Reveal delay={0.1}>

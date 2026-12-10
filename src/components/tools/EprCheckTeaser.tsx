@@ -7,7 +7,7 @@ import { Sygnet } from '../ui/Logo';
 export function EprCheckTeaser({ locale }: { locale: Locale }) {
   const pl = locale === 'pl';
   return (
-    <section className="px-3 py-10 md:px-4" data-section="epr_check_teaser">
+    <section className="px-3 pb-20 pt-10 md:px-4" data-section="epr_check_teaser">
       <Link
         href={href(locale, 'epr', EPR_CHECK_SLUG[locale])}
         data-track="epr_check_teaser"

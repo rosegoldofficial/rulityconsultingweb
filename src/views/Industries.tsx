@@ -33,14 +33,14 @@ export function IndustriesView({ locale }: { locale: Locale }) {
         crumbs={[{ name: pl ? 'Branże' : 'Industries', path: href(locale, 'industries') }]}
         kicker={pl ? 'Branże' : 'Industries'}
         title={pl ? 'Prawo dopasowane *do Twojej branży.*' : 'Law tailored *to your industry.*'}
-        lead={pl ? 'Każda kategoria produktów ma inne obowiązki: od EPR dla tekstyliów i elektroniki, przez osobę odpowiedzialną za kosmetyki, po ochronę marki sportowej.' : 'Every product category has different obligations: from textile and electronics EPR, through the responsible person for cosmetics, to sports brand protection.'}
+        lead={pl ? 'Każda kategoria produktów ma inne obowiązki – od EPR dla tekstyliów po ochronę marki sportowej.' : 'Every product category has different obligations – from textile EPR to sports brand protection.'}
       />
       <section className="py-24" data-section="industries">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {getIndustries(locale).map((it) => (
               <StaggerItem key={it.slug}>
-                <Link href={href(locale, 'industries', it.slug)} className="spotlight group flex h-full flex-col rounded-[28px] border border-ice bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]" data-track="industry_card">
+                <Link href={href(locale, 'industries', it.slug)} className="spotlight group flex h-full flex-col rounded-[28px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]" data-track="industry_card">
                   <div className="flex items-center justify-between">
                     <span className="grid size-14 place-items-center rounded-2xl bg-paper text-ink">
                       <Icon name={it.icon} size={30} />
@@ -100,7 +100,7 @@ export function IndustryView({ locale, slug }: { locale: Locale; slug: string })
           <SectionHeading kicker={pl ? 'Typowe problemy' : 'Typical problems'} title={pl ? 'Z czym przychodzą *do nas klienci*' : 'What clients *come to us with*'} />
           <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
             {it.problems.map((p, i) => (
-              <StaggerItem key={p.title} className="rounded-[24px] border border-ice bg-white p-7">
+              <StaggerItem key={p.title} className="rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7">
                 <p className="text-lg font-bold text-ink">{p.title}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
               </StaggerItem>
@@ -128,11 +128,11 @@ export function IndustryView({ locale, slug }: { locale: Locale; slug: string })
               return (
                 <StaggerItem key={o.title}>
                   {link ? (
-                    <Link href={link} className="group flex h-full gap-4 rounded-[20px] border border-ice bg-white p-6 transition-colors hover:border-blue/40" data-track="industry_obligation">
+                    <Link href={link} className="group flex h-full gap-4 rounded-[20px] bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-6 transition-colors" data-track="industry_obligation">
                       {body}
                     </Link>
                   ) : (
-                    <div className="flex h-full gap-4 rounded-[20px] border border-ice bg-white p-6">{body}</div>
+                    <div className="flex h-full gap-4 rounded-[20px] bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-6">{body}</div>
                   )}
                 </StaggerItem>
               );
@@ -147,7 +147,7 @@ export function IndustryView({ locale, slug }: { locale: Locale; slug: string })
             <SectionHeading kicker={pl ? 'Usługi' : 'Services'} title={pl ? 'Jak *pomagamy*' : 'How we *help*'} />
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((s) => (
-                <Link key={s.slug} href={href(locale, 'services', s.slug)} className="spotlight group flex h-full flex-col rounded-[20px] border border-ice bg-white p-6 transition-all hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                <Link key={s.slug} href={href(locale, 'services', s.slug)} className="spotlight group flex h-full flex-col rounded-[20px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-6 transition-all hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   <Icon name={s.icon} size={32} className="text-ink" />
                   <span className="mt-5 font-semibold text-ink">{s.name}</span>
                   <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.excerpt}</span>

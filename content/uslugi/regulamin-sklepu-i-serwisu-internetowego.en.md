@@ -21,15 +21,10 @@ Match the scope of legal protection to the scale of your business.
 ### MINIMUM package
 
 - Adapted Rules of Procedure
-
 - Tailored Privacy & Cookies Policy
-
 - Necessary instructions and forms for documents
-
 - Free upgrade option for 12 months
-
 - Free consultation of the documents produced
-
 - 2 legal and business consultations on e-commerce
 
 [Contact ![](/media/2025-04-ne-fff.svg)](/en/kontakt/)
@@ -37,17 +32,11 @@ Match the scope of legal protection to the scale of your business.
 ### Medium package
 
 - Adapted Rules of Procedure
-
 - Tailored Privacy & Cookies Policy
-
 - Necessary instructions and forms for documents
-
 - Free upgrade option for 12 months
-
 - Free consultation of the documents produced
-
 - 2 legal and business consultations for your e-commerce business
-
 - Audit and recommend changes to the shop/website for regulatory compliance
 
 [Contact ![](/media/2025-04-ne-fff.svg)](/en/kontakt/)
@@ -55,37 +44,24 @@ Match the scope of legal protection to the scale of your business.
 ### PREMIUM package
 
 - Adapted Rules of Procedure
-
 - Tailored Privacy & Cookies Policy
-
 - Necessary instructions and forms for documents
-
 - Free upgrade option for 12 months
-
 - Free consultation of the documents produced
-
 - 4 legal and business consultations for your e-commerce business
-
 - Audit and recommend changes to the shop/website for regulatory compliance
-
 - Access to model documents on the marketplace
 
 [Contact ![](/media/2025-04-ne-fff.svg)](/en/kontakt/)
 
-**The services in the specified packages include:**
-
-/wp:post-content wp:list
-
-wp:list-item
-- **Creation of dedicated legal documents**- After analysing your business model, we draw up clear legal documents for your online shop (website/marketplace) that are in line with current legislation, which protect the interests of the seller and regulate customer purchases. When drafting the documents, we pay particular attention to issues relating to consumer law, personal data protection (RODO) and the seller's information obligations. /wp:list-item  wp:list-item / wp:list-item
-- **Adaptation of legal documents to marketplace requirements** - we tailor legal documentation to the specific requirements of sales platforms such as Amazon, Allegro, eBay, or Etsy. We take into account the internal rules of these platforms and ensure compliance with international legal standards /wp:list-item  wp:list-item
-- **Legal advice and consultation** - we provide ongoing professional support, helping to effectively resolve any issues that arise and minimise the risk of potential disputes /wp:list-item
+## The services in the specified packages include:
+- **Creation of dedicated legal documents**- After analysing your business model, we draw up clear legal documents for your online shop (website/marketplace) that are in line with current legislation, which protect the interests of the seller and regulate customer purchases. When drafting the documents, we pay particular attention to issues relating to consumer law, personal data protection (RODO) and the seller's information obligations.
+- **Adaptation of legal documents to marketplace requirements** - we tailor legal documentation to the specific requirements of sales platforms such as Amazon, Allegro, eBay, or Etsy. We take into account the internal rules of these platforms and ensure compliance with international legal standards
+- **Legal advice and consultation** - we provide ongoing professional support, helping to effectively resolve any issues that arise and minimise the risk of potential disputes
 
 In addition, we also offer **Analysis and updating of existing legal documents** - We carry out detailed legal audits of existing legal documents, including rules of procedure and privacy policies. We identify areas for improvement and adapt the documents to the latest legislative and market changes, ensuring that they comply with the current state of the law. We invite you to contact us free of charge for an individual quote.
 
-/wp:list wp:paragraph
-
-FAQ
+## FAQ
 
 1. Why can ready-made model terms and conditions be dangerous for an e-shop?
 

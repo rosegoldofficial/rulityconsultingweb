@@ -53,9 +53,9 @@ export function PartnersView({ locale }: { locale: Locale }) {
                   return (
                     <StaggerItem key={x.slug} className="h-full">
                       {x.href ? (
-                        <a href={x.href} target="_blank" rel="noopener" className="spotlight block h-full rounded-[24px] border border-ice bg-white p-7 transition-all hover:-translate-y-1 hover:border-blue/40">{inner}</a>
+                        <a href={x.href} target="_blank" rel="noopener" className="spotlight block h-full rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7 transition-all hover:-translate-y-1">{inner}</a>
                       ) : (
-                        <div className="h-full rounded-[24px] border border-ice bg-white p-7">{inner}</div>
+                        <div className="h-full rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7">{inner}</div>
                       )}
                     </StaggerItem>
                   );

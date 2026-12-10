@@ -40,15 +40,15 @@ export function NextDeadline({ items, locale, href, initial }: { items: DL[]; lo
         <div className="flex flex-col justify-between">
           <p className="kicker text-kicker">{pl ? 'Kalendarz przepisów · następny termin' : 'Regulatory calendar · next deadline'}</p>
           <div className="mt-6">
-            <p className="display text-[clamp(4.5rem,11vw,9rem)] leading-[0.85]">
+            <p className="display flex items-baseline gap-3 text-[clamp(4.5rem,11vw,9rem)] leading-[0.85]">
               {days ?? '–'}
-              <span className="ml-3 align-top text-[0.32em] text-kicker">{pl ? (days === 1 ? 'dzień' : 'dni') : days === 1 ? 'day' : 'days'}</span>
+              <span className="text-[0.32em] text-kicker">{pl ? (days === 1 ? 'dzień' : 'dni') : days === 1 ? 'day' : 'days'}</span>
             </p>
             <p className="mt-4 text-lg text-ice">{next.dateLabel}</p>
           </div>
         </div>
         <div>
-          <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-kicker">{next.tag}</span>
+          <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.01em] text-kicker">{next.tag}</span>
           <h2 className="display mt-4 text-3xl md:text-4xl">{next.title}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ice">{next.text}</p>
           <p className="mt-3 text-sm text-ice/80">

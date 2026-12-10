@@ -49,7 +49,7 @@ export function CountryHub({ kind, items, intro, hubMd, locale }: { kind: Kind; 
           <Stagger className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {items.map((it) => (
               <StaggerItem key={it.slug}>
-                <Link href={href(locale, c.route, it.slug)} className="spotlight group flex h-full flex-col rounded-[20px] border border-ice bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
+                <Link href={href(locale, c.route, it.slug)} className="spotlight group flex h-full flex-col rounded-[20px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-5 transition-all hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                   <div className="flex items-center justify-between">
                     <Flag code={it.flag} size={40} alt={it.country} />
                     <ArrowUpRight size={16} className="text-ink/25 transition-all group-hover:rotate-45 group-hover:text-blue" />
@@ -116,7 +116,7 @@ export function CountryDetail({ kind, item, all, otherExists, locale }: { kind: 
         after={
           <div className="mt-20 grid gap-3 border-t border-ice pt-10 sm:grid-cols-2" data-section="country_nav">
             {neighbours.map((n, i) => (
-              <Link key={n.slug} href={href(locale, c.route, n.slug)} className={`group flex items-center gap-4 rounded-2xl border border-ice p-5 hover:border-blue/40 ${i === 1 ? 'sm:flex-row-reverse sm:text-right' : ''}`}>
+              <Link key={n.slug} href={href(locale, c.route, n.slug)} className={`bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] group flex items-center gap-4 rounded-2xl p-5 ${i === 1 ? 'sm:flex-row-reverse sm:text-right' : ''}`}>
                 <Flag code={n.flag} size={36} />
                 <span>
                   <span className="block text-xs text-muted">{i === 0 ? t.prevCountry : t.nextCountry}</span>

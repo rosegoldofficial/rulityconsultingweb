@@ -24,7 +24,7 @@ const PALETTE: Record<Variant, { other: string; eu: string; active: string; hove
  * Kraje z rejestracją EPR są podświetlone; najechanie pokazuje kartę z linkami.
  * Tryb „autoplay” podświetla kolejne kraje (hero).
  */
-export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, autoTip = true, syncHero = false, fadeEdges = false, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; autoTip?: boolean; syncHero?: boolean; fadeEdges?: boolean; className?: string }) {
+export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, autoTip = true, syncHero = false, fadeEdges = true, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; autoTip?: boolean; syncHero?: boolean; fadeEdges?: boolean; className?: string }) {
   const t = ui(useLocale()).section;
   const c = PALETTE[variant];
   const [reduce, setReduce] = useState(false);

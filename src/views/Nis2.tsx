@@ -141,7 +141,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
           <SectionHeading kicker={t.req} title={t.reqTitle} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {t.reqs.map((r) => (
-              <StaggerItem key={r.t} className="spotlight rounded-[24px] border border-ice p-7">
+              <StaggerItem key={r.t} className="bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] spotlight rounded-[24px] p-7">
                 <Icon name={r.icon} size={44} className="text-ink" />
                 <p className="mt-6 text-lg font-bold text-ink">{r.t}</p>
                 <p className="mt-2 leading-relaxed text-muted">{r.d}</p>

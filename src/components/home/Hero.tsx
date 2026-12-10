@@ -35,7 +35,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
         <Parallax y={-60}>
           <div className="anim-rise">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
-              <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">{data.badge}</span>
+              <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] tracking-[0.01em]">{data.badge}</span>
               {data.tagline}
             </span>
           </div>

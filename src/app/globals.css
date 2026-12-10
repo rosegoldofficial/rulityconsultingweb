@@ -160,7 +160,7 @@ body {
 .prose-rulity img { border-radius: 1rem; border: 1px solid var(--color-ice); width: 100%; height: auto; }
 .prose-rulity table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
 .prose-rulity th, .prose-rulity td { border-bottom: 1px solid var(--color-ice); padding: 0.75rem 0.75rem; text-align: left; vertical-align: top; }
-.prose-rulity th { color: var(--color-muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.prose-rulity th { color: var(--color-ink); font-size: 0.85rem; font-weight: 600; }
 .prose-rulity blockquote { border-left: 3px solid var(--color-blue); padding-left: 1rem; color: var(--color-ink); }
 .prose-rulity :first-child { margin-top: 0; }
 .prose-rulity h2:first-child { border-top: 0; padding-top: 0; }
@@ -313,6 +313,10 @@ html.reading .prose-rulity p, html.reading .prose-rulity li { color: var(--color
 @supports (corner-shape: squircle) {
   a.rounded-full, button.rounded-full, input.rounded-full, label.rounded-full > input,
   [role="tablist"].rounded-full, [role="radiogroup"].rounded-full { corner-shape: squircle; }
+  /* Okrągłe przyciski-ikony i wszystko w okrągłej „pigułce” nagłówka zostaje okrągłe
+     (squircle w kole wygląda jak kwadrat, a w pigułce gryzie się z jej obrysem). */
+  header .rounded-full, .rounded-full[class*="size-"], .rounded-full.aspect-square,
+  .rounded-full.min-w-10, .rounded-full.min-w-11, .round-keep { corner-shape: round; }
 }
 
 /* Detale typograficzne */

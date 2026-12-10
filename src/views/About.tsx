@@ -114,7 +114,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           <Stagger className="grid gap-5 md:grid-cols-3">
             {getPillars(locale).map((p) => (
               <StaggerItem key={p.key}>
-                <Link href={href(locale, 'offer', p.slug)} className="spotlight group flex h-full flex-col rounded-[28px] border border-ice bg-white p-8 transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                <Link href={href(locale, 'offer', p.slug)} className="spotlight group flex h-full flex-col rounded-[28px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-8 transition-all duration-300 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   <div className="flex items-center justify-between">
                     <span className="grid size-14 place-items-center rounded-2xl bg-paper text-ink">
                       <Icon name={p.icon} size={30} />
@@ -136,7 +136,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           <SectionHeading kicker={a.valuesKicker} title={a.valuesTitle} />
           <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {a.values.map((v) => (
-              <StaggerItem key={v.title} className="rounded-[28px] border border-ice bg-white p-7">
+              <StaggerItem key={v.title} className="rounded-[28px] bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7">
                 <Icon name={v.icon} size={34} className="text-ink" fill="rgb(37 99 235 / 0.18)" />
                 <p className="mt-6 text-lg font-bold text-ink">{v.title}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{v.text}</p>
@@ -168,7 +168,7 @@ export function AboutView({ locale }: { locale: Locale }) {
       {/* Zespół + biuro */}
       <section className="pb-8" data-section="about_team">
         <div className="mx-auto grid max-w-[1320px] gap-5 px-6 lg:grid-cols-[1.4fr_1fr] lg:px-10">
-          <Reveal className="rounded-[28px] border border-ice bg-white p-8 lg:p-10">
+          <Reveal className="rounded-[28px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-8 lg:p-10">
             <h2 className="display text-4xl text-ink">
               <Rich text={noPeriod(a.teamTitle)} accent="text-blue not-italic" />
             </h2>

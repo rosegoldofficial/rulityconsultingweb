@@ -135,7 +135,7 @@ These most often include symbols identifying the packaging material, the crossed
 
 Enterprises placing products on the Dutch market should provide users with information regarding the proper handling of waste. This information can be conveyed in the product manual, on the packaging, or via digital communication, for example, through information posted on the product page or in an e-mail sent after the purchase.
 
-In the case of electronic equipment, **"old for new"**principle is of particular importance, according to which consumers have the option to return a used device when purchasing a new product.
+In the case of electronic equipment, **"old for new"** principle is of particular importance, according to which consumers have the option to return a used device when purchasing a new product.
 
 #### Consequences of non-compliance
 

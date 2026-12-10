@@ -21,15 +21,10 @@ Dopasuj zakres ochrony prawnej do skali swojego biznesu.
 ### Pakiet MINIMUM
 
 - Dostosowany Regulamin
-
 - Dopasowana Polityka Prywatności & Cookies
-
 - Niezbędne pouczenia i formularze do dokumentów
-
 - Bezpłatna możliwość aktualizacji przez 12 miesięcy
-
 - Bezpłatne konsultacje związane z wykonanymi dokumentami
-
 - 2 konsultacje prawno-biznesowe dot. e-commerce
 
 [Kontakt ![](/media/2025-04-ne-fff.svg)](/kontakt/)
@@ -37,17 +32,11 @@ Dopasuj zakres ochrony prawnej do skali swojego biznesu.
 ### Pakiet ŚREDNI
 
 - Dostosowany Regulamin
-
 - Dopasowana Polityka Prywatności & Cookies
-
 - Niezbędne pouczenia i formularze do dokumentów
-
 - Bezpłatna możliwość aktualizacji przez 12 miesięcy
-
 - Bezpłatne konsultacje związane z wykonanymi dokumentami
-
 - 2 konsultacje prawno-biznesowe dot. Twojego biznesu e-commerce
-
 - Audyt i zalecenia zmian w sklepie/stronie internetowej pod kątem zgodności z przepisami
 
 [Kontakt ![](/media/2025-04-ne-fff.svg)](/kontakt/)
@@ -55,37 +44,24 @@ Dopasuj zakres ochrony prawnej do skali swojego biznesu.
 ### Pakiet PREMIUM
 
 - Dostosowany Regulamin
-
 - Dopasowana Polityka Prywatności & Cookies
-
 - Niezbędne pouczenia i formularze do dokumentów
-
 - Bezpłatna możliwość aktualizacji przez 12 miesięcy
-
 - Bezpłatne konsultacje związane z wykonanymi dokumentami
-
 - 4 konsultacje prawno-biznesowe dot. Twojego biznesu e-commerce
-
 - Audyt i zalecenia zmian w sklepie/stronie internetowej pod kątem zgodności z przepisami
-
 - Dostęp do wzorów dokumentów na marketplace
 
 [Kontakt ![](/media/2025-04-ne-fff.svg)](/kontakt/)
 
-**W ramach usług z określonych pakietów oferujemy m.in.:**
-
-/wp:post-content wp:list
-
-wp:list-item
-- **stworzenie dedykowanych dokumentów prawnych**– po analizie posiadanego modelu biznesowego sporządzamy przejrzyste, zgodne z obowiązującymi przepisami dokumenty prawne do sklepu internetowego (strona internetowa/marketplace), które chronią interes sprzedawcy oraz regulują zasady zakupów dokonywanych przez klientów. Opracowując dokumenty, zwracamy szczególną uwagę na kwestie związane z prawem konsumenckim, ochroną danych osobowych (RODO) oraz obowiązkami informacyjnymi sprzedawcy. /wp:list-item  wp:list-item / wp:list-item
-- **dostosowanie dokumentów prawnych do wymogów marketplace** – oferujemy dostosowanie dokumentacji prawnej do specyficznych wymagań platform sprzedażowych, takich jak Amazon, Allegro, eBay czy Etsy. Uwzględniamy regulacje obowiązujące na tych platformach, jak również zapewniamy zgodność z międzynarodowymi standardami prawa. /wp:list-item  wp:list-item
-- **doradztwo prawne i konsultacje** – zapewniamy bieżące wsparcie merytoryczne, pomagając skutecznie rozwiązywać pojawiające się problemy oraz minimalizować ryzyko ewentualnych sporów. /wp:list-item
+## W ramach usług z określonych pakietów oferujemy m.in.:
+- **stworzenie dedykowanych dokumentów prawnych**– po analizie posiadanego modelu biznesowego sporządzamy przejrzyste, zgodne z obowiązującymi przepisami dokumenty prawne do sklepu internetowego (strona internetowa/marketplace), które chronią interes sprzedawcy oraz regulują zasady zakupów dokonywanych przez klientów. Opracowując dokumenty, zwracamy szczególną uwagę na kwestie związane z prawem konsumenckim, ochroną danych osobowych (RODO) oraz obowiązkami informacyjnymi sprzedawcy.
+- **dostosowanie dokumentów prawnych do wymogów marketplace** – oferujemy dostosowanie dokumentacji prawnej do specyficznych wymagań platform sprzedażowych, takich jak Amazon, Allegro, eBay czy Etsy. Uwzględniamy regulacje obowiązujące na tych platformach, jak również zapewniamy zgodność z międzynarodowymi standardami prawa.
+- **doradztwo prawne i konsultacje** – zapewniamy bieżące wsparcie merytoryczne, pomagając skutecznie rozwiązywać pojawiające się problemy oraz minimalizować ryzyko ewentualnych sporów.
 
 Dodatkowo, oferujemy także **analizę oraz aktualizację posiadanych dokumentów prawnych** – przeprowadzamy szczegółowe audyty prawne istniejących dokumentów prawnych, w tym regulaminów oraz polityk prywatności. Wskazujemy obszary wymagające poprawy oraz dostosowujemy dokumenty do najnowszych zmian legislacyjnych i rynkowych, zapewniając ich zgodność z aktualnym stanem prawnym. Zapraszamy do bezpłatnego kontaktu w celu indywidualnej wyceny.
 
-/wp:list wp:paragraph
-
-FAQ
+## FAQ
 
 1. Dlaczego gotowe wzory regulaminów mogą być niebezpieczne dla e-sklepu?
 

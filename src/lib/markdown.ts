@@ -5,6 +5,8 @@ import { localizeContentHref, type Locale } from '@/i18n/config';
 marked.setOptions({ gfm: true, breaks: false });
 
 /** Markdown → HTML: tłumaczenie adresów wewnętrznych, basePath, linki zewnętrzne w nowej karcie, lazy-loading obrazów. */
+const orphans = (html: string) => html.replace(/>([^<]+)</g, (_m, t: string) => '>' + t.replace(/(^|[\s(„"])([aiouwzAIOUWZ]) /g, '$1$2\u00a0') + '<');
+
 export function renderMarkdown(md: string, locale: Locale = 'pl'): string {
   let html = marked.parse(md, { async: false }) as string;
   html = html
@@ -13,7 +15,7 @@ export function renderMarkdown(md: string, locale: Locale = 'pl'): string {
     .replace(/<a href="(https?:\/\/(?!rulityconsulting\.pl)[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"')
     .replace(/<img /g, '<img loading="lazy" decoding="async" ')
     .replace(/<a href="[^"]*">\s*<\/a>/g, '');
-  return normalizeHeadings(html);
+  return orphans(normalizeHeadings(html));
 }
 
 /**

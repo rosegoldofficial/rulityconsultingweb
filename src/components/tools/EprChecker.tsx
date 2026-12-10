@@ -151,7 +151,7 @@ export function EprChecker({ countries, locale }: { countries: CheckerCountry[];
                 <h3 className="display mt-3 text-3xl text-ink">{t.resultTitle(chosen.length, streams.length + (needsAr ? 1 : 0) + (chan.includes('marketplace') ? 1 : 0))}</h3>
                 <div className="mt-8 grid gap-4 lg:grid-cols-2">
                   {chosen.map((c) => (
-                    <div key={c.slug} className="rounded-[24px] border border-ice p-5">
+                    <div key={c.slug} className="bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] rounded-[24px] p-5">
                       <div className="flex items-center justify-between gap-3">
                         <p className="flex items-center gap-3 font-semibold text-ink">
                           <Flag code={c.flag} size={26} /> {c.name}

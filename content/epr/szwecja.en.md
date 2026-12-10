@@ -70,6 +70,6 @@ What are the most important PRO organizations for packaging in Sweden in 2026?
 
 Currently, two main producer responsibility organizations (PRO) for packaging dominate the Swedish market: Näringslivets Producentansvar (NPA) and TMR (TMResponsibility). Both organizations are authorized by Naturvårdsverket. The choice depends on the specific nature of the materials you introduce and the support they offer regarding reporting data to the state system.
 
-**Do you need support with registration in the Swedish market?****Rulity Consulting will help you navigate the verification process and ensure correct reporting.**
+**Do you need support with registration in the Swedish market? Rulity Consulting will help you navigate the verification process and ensure correct reporting.**
 
 [Schedule a Consultation](/en/kontakt/)

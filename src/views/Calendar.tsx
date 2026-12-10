@@ -34,10 +34,10 @@ export function CalendarView({ locale }: { locale: Locale }) {
                 <li key={`${it.date}-${i}`} className="relative pb-10 last:pb-0">
                   <span aria-hidden className="absolute -left-[41px] top-2 size-4 rounded-full border-4 border-white bg-blue ring-2 ring-blue/15 sm:-left-[57px]" />
                   <Reveal>
-                    <div className="rounded-[24px] border border-ice bg-white p-6 transition-shadow hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.5)] sm:p-7">
+                    <div className="rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-6 transition-shadow hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.5)] sm:p-7">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <span className="display text-2xl text-ink">{formatDate(it.date, locale)}</span>
-                        <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink">{it.tag}</span>
+                        <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold tracking-[0.01em] text-ink">{it.tag}</span>
                         <DaysLeft date={it.date} locale={locale} className="ml-auto text-sm font-semibold text-blue" />
                       </div>
                       <h2 className="mt-4 text-xl font-bold text-ink">{it.title}</h2>

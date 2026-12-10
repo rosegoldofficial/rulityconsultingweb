@@ -19,7 +19,7 @@ hero:
   - w Austrii|austria
   - w Szwecji|szwecja
   - w Rumunii|rumunia
-  lead: Obsługujemy sklepy internetowe i sprzedawców na marketplace. Rejestrujemy EPR w **27 krajach UE**, przygotowujemy regulaminy na **30 rynków** i chronimy marki na Amazonie, Allegro, Kauflandzie i eMAG.
+  lead: Rejestrujemy EPR w **27 krajach UE**, przygotowujemy regulaminy na **30 rynków** i chronimy marki na Amazonie, Allegro, Kauflandzie i eMAG.
   cta: Umów bezpłatną konsultację
   ctaSecondary: Sprawdź swój rynek
   cards:
@@ -51,7 +51,7 @@ logosTitle: Zaufały nam marki z e-commerce, sportu i produkcji
 problems:
   kicker: Brzmi znajomo?
   title: Sprzedaż za granicą zatrzymuje się na *formalnościach*, nie na produkcie.
-  lead: To sytuacje, z którymi przychodzą do nas klienci najczęściej. Każdą znamy z praktyki i każdą umiemy rozwiązać.
+  lead: Każdą z tych sytuacji znamy z praktyki i umiemy rozwiązać.
   items:
   - icon: kara
     title: Konto na Amazonie lub Allegro zablokowane
@@ -74,7 +74,7 @@ problems:
 compare:
   kicker: Inaczej niż zwykle
   title: Prawnik, który *nie spowalnia* sprzedaży.
-  lead: Tak wygląda typowa współpraca z prawnikiem i firmą od rejestracji. A tak pracujemy my.
+  lead: Typowa współpraca z prawnikiem i firmą od rejestracji – i nasza.
   beforeLabel: Zwykle
   afterLabel: Z Rulity
   items:
@@ -91,11 +91,11 @@ compare:
 services:
   kicker: Usługi
   title: Trzy obszary, *jeden partner* prawny.
-  lead: Prowadzimy firmy e-commerce od regulaminu pierwszego sklepu po ekspansję na kilkanaście rynków. Wybierz obszar, żeby zobaczyć konkretne usługi.
+  lead: Od regulaminu pierwszego sklepu po ekspansję na kilkanaście rynków.
 map:
   kicker: Rynki
   title: Jeden zespół. *Cała Europa.*
-  lead: Najedź na kraj, żeby zobaczyć, co dla niego przygotowaliśmy. Dla każdego rynku mamy opisaną procedurę rejestracji EPR i lokalne wymogi regulaminu sklepu.
+  lead: Najedź na kraj, żeby zobaczyć procedurę EPR i wymogi regulaminu dla tego rynku.
 process:
   kicker: Jak pracujemy
   title: Od pierwszej rozmowy do *spokojnej sprzedaży.*
@@ -116,7 +116,7 @@ process:
 packages:
   kicker: Pakiety współpracy
   title: Stała obsługa dopasowana do *skali firmy.*
-  lead: Wybierz zakres odpowiadający przychodom i liczbie rynków. Cenę ustalamy po krótkiej rozmowie o Twojej sprzedaży.
+  lead: Zakres dopasowany do przychodów i liczby rynków, cena po krótkiej rozmowie.
 testimonials:
   kicker: Rekomendacje
   title: Klienci o współpracy *na piśmie.*
@@ -133,7 +133,7 @@ knowledge:
 faq:
   kicker: FAQ
   title: Najczęstsze pytania
-  lead: Nie ma tu Twojego pytania? Zadzwoń albo napisz – odpowiadamy rzeczowo i bez prawniczego żargonu.
+  lead: Nie ma tu Twojego pytania? Zadzwoń albo napisz – odpowiemy bez prawniczego żargonu.
   items:
   - q: Czy pierwsza konsultacja jest płatna?
     a: Nie. Pierwsza rozmowa jest bezpłatna. Poznajemy Twój model sprzedaży, rynki i kanały, a potem wskazujemy obowiązki, które dotyczą Twojej firmy, i proponujemy zakres współpracy z wyceną.

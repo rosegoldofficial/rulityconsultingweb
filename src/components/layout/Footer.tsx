@@ -108,7 +108,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
             </ul>
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-[0.14em] text-kicker">{f.manager}</p>
+              <p className="text-xs tracking-[0.01em] text-kicker">{f.manager}</p>
               <p className="mt-2 font-semibold">{CONTACT_PERSON.name}</p>
               <p className="text-sm text-ice">{CONTACT_PERSON.role[locale]}</p>
               <a href={`mailto:${CONTACT_PERSON.email}`} className="mt-2 block text-sm text-white hover:text-kicker">

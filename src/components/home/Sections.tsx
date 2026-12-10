@@ -78,7 +78,7 @@ export function Problems({ locale }: L) {
         <SectionHeading kicker={p.kicker} title={p.title} lead={p.lead} />
         <Stagger className="mask-x -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {p.items.map((it, i) => (
-            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] border border-ice bg-white p-7 md:w-auto transition-all duration-500 hover:-translate-y-1 hover:border-blue/25 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
+            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] bg-transparent py-2 pr-6 md:w-auto transition-all duration-500">
               <div className="flex items-center justify-between">
                 <Icon name={it.icon} size={44} className="text-ink" />
               </div>
@@ -109,7 +109,7 @@ export function MapSection({ locale }: L) {
                 { n: epr.length, label: t.eprGuides, link: href(locale, 'epr'), cta: t.seeCountries },
                 { n: regs.length, label: t.termsMarkets, link: href(locale, 'terms'), cta: t.seeMarkets },
               ].map((c) => (
-                <Link key={c.link} href={c.link} className="spotlight group rounded-2xl border border-ice bg-white p-5 transition-colors hover:border-blue/40">
+                <Link key={c.link} href={c.link} className="spotlight group rounded-2xl bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-5 transition-colors">
                   <p className="text-4xl font-bold tracking-tight text-ink">
                     <CountUp to={c.n} />
                   </p>
@@ -210,7 +210,7 @@ export function Ecosystem({ locale }: L) {
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {getPartners(locale).filter((p) => p.logo).slice(0, 9).map((p) => (
-                <div key={p.slug} className="grid h-20 place-items-center rounded-2xl border border-ice bg-white px-4" title={p.name}>
+                <div key={p.slug} className="grid h-20 place-items-center rounded-2xl bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] px-4" title={p.name}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset(p.logo!)} alt={p.name} className="max-h-9 w-auto max-w-full object-contain" loading="lazy" />
                 </div>
@@ -234,7 +234,7 @@ export function Knowledge({ locale }: L) {
         <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
           {getArticles(locale).slice(0, 3).map((a) => (
             <StaggerItem key={a.slug} as="article">
-              <Link href={href(locale, 'insights', a.slug)} className="group block h-full overflow-hidden rounded-[24px] border border-ice bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.4)]">
+              <Link href={href(locale, 'insights', a.slug)} className="group block h-full overflow-hidden rounded-[24px] bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.4)]">
                 <div className="aspect-[16/10] overflow-hidden bg-ice">
                   {a.image && (
                     // eslint-disable-next-line @next/next/no-img-element

@@ -26,7 +26,7 @@ export function TeamView({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {getTeam(locale).map((m) => (
-              <StaggerItem key={m.slug} className="spotlight group relative overflow-hidden rounded-[28px] border border-ice bg-white">
+              <StaggerItem key={m.slug} className="spotlight group relative overflow-hidden rounded-[28px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)]">
                 <div className="bg-ink-gradient relative aspect-[5/4] overflow-hidden">
                   {m.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -75,7 +75,7 @@ export function TeamView({ locale }: { locale: Locale }) {
           <SectionHeading kicker={p.valuesKicker} title={p.valuesTitle} aside={<Button href={href(locale, 'careers')} variant="ghost">{p.join}</Button>} />
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {p.values.map((v) => (
-              <StaggerItem key={v.t} className="rounded-[24px] border border-ice bg-white p-7">
+              <StaggerItem key={v.t} className="rounded-[24px] bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7">
                 <Icon name={v.icon} size={44} className="text-ink" />
                 <p className="mt-6 text-lg font-bold text-ink">{v.t}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.d}</p>

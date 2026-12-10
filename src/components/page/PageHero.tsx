@@ -30,6 +30,8 @@ export function PageHero({
 }) {
   const t = ui(locale);
   const all = [{ name: t.home, path: href(locale, 'home') }, ...crumbs];
+  // etykieta nad tytułem tylko wtedy, gdy nie powtarza nazwy strony z okruszków
+  const showKicker = !!kicker && !(typeof kicker === 'string' && crumbs.some((c) => c.name.toLowerCase() === kicker.toLowerCase()));
   return (
     <section data-section="page_hero" className={`bg-ink-hero grain relative isolate overflow-hidden rounded-b-[40px] pt-36 text-white md:rounded-b-[56px] ${size === 'lg' ? 'pb-36 lg:pb-44' : 'pb-20 lg:pb-28'}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(all))} />
@@ -56,12 +58,12 @@ export function PageHero({
               ))}
             </nav>
           </div>
-          {kicker && (
+          {showKicker && (
             <div className="anim-rise" style={{ animationDelay: '0.05s' }}>
               <div className="kicker mt-10 flex items-center gap-3 text-kicker">{kicker}</div>
             </div>
           )}
-          <h1 className={`display mt-5 max-w-4xl text-balance ${title.length > 70 ? 'text-[clamp(2rem,3.6vw,3.2rem)]' : title.length > 40 ? 'text-[clamp(2.2rem,4.4vw,3.9rem)]' : 'text-[clamp(2.4rem,5.4vw,4.6rem)]'}`}>
+          <h1 className={`display ${showKicker ? 'mt-5' : 'mt-10'} max-w-4xl text-balance ${title.length > 70 ? 'text-[clamp(2rem,3.6vw,3.2rem)]' : title.length > 40 ? 'text-[clamp(2.2rem,4.4vw,3.9rem)]' : 'text-[clamp(2.4rem,5.4vw,4.6rem)]'}`}>
             <SplitWords text={title} accentClass="text-kicker" />
           </h1>
           {lead && (

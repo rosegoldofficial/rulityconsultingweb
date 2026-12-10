@@ -20,7 +20,7 @@ export function EprMatrix({ locale }: { locale: Locale }) {
         <SectionHeading
           kicker={pl ? 'Matryca pokrycia' : 'Coverage matrix'}
           title={pl ? '27 krajów, *jeden zespół.*' : '27 countries, *one team.*'}
-          lead={pl ? 'Strumienie EPR, które obsługujemy w każdym kraju UE. Kliknij kraj, żeby otworzyć przewodnik.' : 'EPR streams we handle in every EU country. Click a country to open its guide.'}
+          lead={pl ? 'Kliknij kraj, żeby otworzyć przewodnik.' : 'Click a country to open its guide.'}
           aside={<span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">{pl ? 'Dane do weryfikacji' : 'Data under review'}</span>}
         />
         <Reveal className="mask-x mt-12 overflow-x-auto rounded-[24px] border border-ice bg-white">

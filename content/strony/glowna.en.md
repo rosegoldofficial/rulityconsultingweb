@@ -19,7 +19,7 @@ hero:
   - in Austria|austria
   - in Sweden|szwecja
   - in Romania|rumunia
-  lead: We advise online stores and marketplace sellers. We register EPR in **27 EU countries**, draft store terms for **30 markets** and protect brands on Amazon, Allegro, Kaufland and eMAG.
+  lead: We register EPR in **27 EU countries**, draft store terms for **30 markets** and protect brands on Amazon, Allegro, Kaufland and eMAG.
   cta: Book a free consultation
   ctaSecondary: Check your market
   cards:
@@ -51,7 +51,7 @@ logosTitle: Trusted by brands from e-commerce, sport and manufacturing
 problems:
   kicker: Sounds familiar?
   title: Foreign sales stall on *paperwork*, not on the product.
-  lead: These are the situations clients most often bring to us. We know each of them from practice and know how to solve it.
+  lead: We know each of these situations from practice and know how to solve it.
   items:
   - icon: kara
     title: Amazon or Allegro account suspended
@@ -74,7 +74,7 @@ problems:
 compare:
   kicker: Not the usual way
   title: A lawyer who *doesn’t slow down* your sales.
-  lead: This is what working with a typical lawyer and registration provider looks like. And this is how we work.
+  lead: A typical lawyer and registration provider – and how we work instead.
   beforeLabel: Usually
   afterLabel: With Rulity
   items:
@@ -91,11 +91,11 @@ compare:
 services:
   kicker: Services
   title: Three areas, *one legal* partner.
-  lead: We support e-commerce companies from the terms of their first store to expansion into a dozen markets. Choose an area to see specific services.
+  lead: From the terms of your first store to expansion into a dozen markets.
 map:
   kicker: Markets
   title: One team. *All of Europe.*
-  lead: Hover over a country to see what we have prepared for it. For each market we describe the EPR registration procedure and local requirements for store terms.
+  lead: Hover over a country to see its EPR procedure and store terms requirements.
 process:
   kicker: How we work
   title: From the first call to *worry-free sales.*
@@ -116,7 +116,7 @@ process:
 packages:
   kicker: Service packages
   title: Ongoing support matched to *your scale.*
-  lead: Choose the scope that fits your revenue and number of markets. We set the price after a short conversation about your sales.
+  lead: Scope matched to your revenue and number of markets, priced after a short call.
 testimonials:
   kicker: References
   title: Clients on working with us, *in writing.*
@@ -133,7 +133,7 @@ knowledge:
 faq:
   kicker: FAQ
   title: Frequently asked questions
-  lead: Can’t find your question? Call or write – we answer clearly and without legal jargon.
+  lead: Can’t find your question? Call or write – we answer without legal jargon.
   items:
   - q: Is the first consultation free?
     a: Yes. The first call is free. We learn about your sales model, markets and channels, then point out the obligations that apply to your company and propose a scope of work with a quote.

@@ -58,7 +58,7 @@ export function ServicesHub({ locale }: { locale: Locale }) {
             <Stagger className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {servicesByPillar(locale, pl.key).map((s) => (
                 <StaggerItem key={s.slug}>
-                  <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full flex-col rounded-[22px] border border-ice bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
+                  <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full flex-col rounded-[22px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                     <div className="flex items-start justify-between">
                       <Icon name={s.icon} size={40} className="text-ink" />
                       <ArrowUpRight size={18} className="text-ink/25 transition-all duration-500 group-hover:rotate-45 group-hover:text-blue" />
@@ -129,7 +129,7 @@ export function ServiceDetail({ locale, slug }: { locale: Locale; slug: string }
               <p className="kicker text-blue">{t.section.related}</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {related.map((r) => (
-                  <Link key={r.slug} href={href(locale, 'services', r.slug)} className="spotlight group rounded-2xl border border-ice p-5 transition-colors hover:border-blue/40">
+                  <Link key={r.slug} href={href(locale, 'services', r.slug)} className="bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] spotlight group rounded-2xl p-5 transition-colors">
                     <Icon name={r.icon} size={30} className="text-ink" />
                     <p className="mt-4 font-semibold text-ink">{r.name}</p>
                     <ArrowUpRight size={16} className="mt-3 text-blue transition-transform group-hover:rotate-45" />

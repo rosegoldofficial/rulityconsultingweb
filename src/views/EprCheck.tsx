@@ -27,7 +27,7 @@ export function EprCheckView({ locale }: { locale: Locale }) {
         crumbs={[{ name: ui(locale).pages.epr.crumb, path: href(locale, 'epr') }, { name: pl ? 'Sprawdź obowiązki' : 'Check obligations', path: eprCheckPath(locale) }]}
         kicker={pl ? 'Narzędzie · 3 pytania · 1 minuta' : 'Tool · 3 questions · 1 minute'}
         title={pl ? 'Sprawdź, jakie *obowiązki EPR* Cię dotyczą.' : 'Check which *EPR obligations* apply to you.'}
-        lead={pl ? 'Wybierz kraje, produkty i kanał sprzedaży. Pokażemy, co trzeba sprawdzić w każdym kraju, i podlinkujemy przewodnik.' : 'Choose countries, products and sales channel. We will show what to check in each country and link the guide.'}
+        lead={pl ? 'Wybierz kraje, produkty i kanał sprzedaży – pokażemy, co sprawdzić w każdym kraju.' : 'Choose countries, products and sales channel – we will show what to check in each country.'}
       />
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-[1100px] px-6 lg:px-10">

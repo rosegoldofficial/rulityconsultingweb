@@ -70,6 +70,6 @@ Jakie są najważniejsze organizacje PRO dla opakowań w Szwecji w 2026 roku?
 
 Obecnie na rynku szwedzkim dominują dwie główne organizacje odpowiedzialności producenta (PRO) dla opakowań: Näringslivets Producentansvar (NPA) oraz TMR (TMResponsibility). Obie organizacje są autoryzowane przez Naturvårdsverket. Wybór zależy od specyfiki materiałów, które wprowadzasz, oraz oferowanego przez nich wsparcia w zakresie raportowania danych do systemu państwowego.
 
-**Potrzebujesz wsparcia w rejestracji na rynku szwedzkim****? Rulity Consulting pomoże Ci przejść przez proces weryfikacji i zapewni poprawność raportowania.**
+**Potrzebujesz wsparcia w rejestracji na rynku szwedzkim ? Rulity Consulting pomoże Ci przejść przez proces weryfikacji i zapewni poprawność raportowania.**
 
 [Umów konsultację](/kontakt/)

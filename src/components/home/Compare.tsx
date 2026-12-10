@@ -29,7 +29,7 @@ export function Compare({ locale }: { locale: Locale }) {
 
           {/* komputer: dwie kolumny */}
           <div className="mt-14 hidden lg:block">
-            <div className="grid grid-cols-2 gap-6 border-b border-white/15 pb-4 text-sm font-semibold uppercase tracking-[0.14em]">
+            <div className="grid grid-cols-2 gap-6 border-b border-white/15 pb-4 text-sm font-semibold tracking-[0.01em]">
               <span className="text-white/40">{c.beforeLabel}</span>
               <span className="text-kicker">{c.afterLabel}</span>
             </div>

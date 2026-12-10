@@ -14,43 +14,22 @@ Oferujemy kompleksowe wsparcie w zakresie przeciwdziałania naruszeniom praw nas
 
 W zakresie usługi zapewniamy bieżący monitoring i kompleksową analizę zgłoszeń dotyczących ofert naruszających dobra prawne naszych klientów, takie jak:
 
-/wp:post-content wp:paragraph
-
 - zarejestrowane znaki towarowe,
-
 - bezprawne wykorzystywanie przez konkurentów cudzych numerów EAN (GTIN),
-
 - niewłaściwe powiązywanie przez konkurentów swoich ofert w ramach produktyzacji Allegro pod katalogi produktowe naszych klientów (tzw. podpięcia).
-
-/wp:paragraph wp:paragraph
 
 Po każdorazowej ocenie przypadku niezwłocznie podejmujemy interwencje poprzez dedykowane kanały zgłoszeniowe oraz prowadzimy korespondencję z operatorami platform w celu usunięcia naruszeń z ofert konkurentów. W ramach podejmowanych działań zapewniamy również tworzenie i wysyłkę dedykowanych wezwań do zaprzestania naruszeń przez konkurentów.
 
-/wp:paragraph wp:paragraph
-
-**Zakres wsparcia:**
-
-/wp:paragraph wp:list
-
-- wp:list-item
+## Zakres wsparcia:
 
 - regularna weryfikacja ofert konkurentów pod kątem naruszeń prawa,
-
 - identyfikacja i zgłaszanie naruszeń obejmujących nieuprawnione wykorzystanie znaków towarowych, kodów EAN (GTIN) oraz katalogów produktowych naszych klientów,
-
 - prowadzenie korespondencji z operatorami platform oraz konkurentami w celu usunięcia naruszeń,
-
 - sporządzanie przedsądowych wezwań do zaprzestania naruszeń prawa w przypadkach uporczywego działania konkurencji.
-
-/wp:list-item
-
-/wp:list wp:paragraph
 
 Zapraszamy do bezpłatnego kontaktu.
 
-/wp:paragraph
-
-FAQ
+## FAQ
 
 1. Co mogę zrobić, gdy konkurencja „podpina się” pod moją ofertę na Allegro?
 

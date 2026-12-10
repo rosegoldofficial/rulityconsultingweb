@@ -44,13 +44,23 @@
 - **Szkielet formularza CRM:** kształt pól zamiast paska ładowania.
 - **Poprawka kursywy:** pochylone słowa w tytule hero nie są już ucinane na końcu.
 
-### Do decyzji (próbki wysłane)
+### Wdrożone (trzecia runda, punkty 1–3 na całej stronie)
 
-| Punkt | Próbka |
-|---|---|
-| 1. Usunięcie etykiet powtarzających nagłówek | Sekcje „Usługi” i „Brzmi znajomo?” |
-| 2. Leady skrócone do 1 zdania | Te same sekcje |
-| 3. Karty bez ramek (tło papieru / sam tekst) | Usługi w obszarze i „Brzmi znajomo?” |
+- **Etykiety nad nagłówkami sekcji usunięte**; w hero podstron etykieta znika, gdy powtarza okruszek.
+- **Leady skrócone do jednego zdania** (PL i EN, 46 miejsc).
+- **Karty list bez ramek:** tło papieru na białych sekcjach, białe na papierowych, cień po najechaniu.
+
+### Poprawki po przeglądzie (10 grudnia 2026)
+
+- **Squircle tylko tam, gdzie pasuje:** okrągłe przyciski-ikony (do góry, EN, strzałki) i wszystko w pigułce nagłówka znów są okrągłe.
+- **Pigułka nagłówka po przewinięciu** mniej przezroczysta (90%), treść pod spodem już nie prześwituje.
+- **Mapy:** wygaszone krawędzie (Rosja, północ) na wszystkich mapach, nie tylko w hero.
+- **Etykiety bez wersalików** (stopka, karta kraju, kalendarz, tabele, hero) – zgodnie z zasadą z punktu 1.
+- **Licznik dni** w sekcji „Następny termin”: „dni” na linii bazowej liczby.
+- **Odstęp** między banerem narzędzia EPR a sekcją procesu.
+- **Polska typografia:** jednoliterowe spójniki (a, i, o, u, w, z) nie zostają na końcu linii – nagłówki, teksty i treści z panelu.
+- **Pozostałości WordPressa** („/wp:paragraph” itp.) usunięte z 8 plików treści (rejestracja znaku, nieuczciwa konkurencja, regulamin sklepu, polityka prywatności – PL i EN); pogrubione śródtytuły zamienione na nagłówki.
+- **Niewyrenderowane pogrubienia** (`**`) w 4 plikach poprawione; audyt automatyczny sprawdza teraz takie śmieci w tekście każdej strony.
 
 ### Później
 

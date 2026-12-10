@@ -3,7 +3,7 @@ seoTitle: About us – Rulity Consulting, e-commerce law firm in Poznań
 seoDescription: 'Rulity Consulting is a team of lawyers and e-commerce specialists from Poznań. We serve online stores and marketplace sellers in Poland and 27 EU countries.'
 kicker: About us
 title: Law that *works for your sales.*
-lead: 'Rulity Consulting is a team of lawyers and e-commerce specialists based in Poznań. We help online stores and marketplace sellers sell legally in Poland and across Europe.'
+lead: 'A team of lawyers and e-commerce specialists from Poznań helping you sell legally in Poland and across Europe.'
 storyKicker: Who we are
 storyTitle: 'One partner for *law, EPR and expansion*'
 story:

@@ -112,7 +112,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
               <span className="size-2 rounded-full bg-blue" aria-hidden />
               {pl ? 'Stan prawny na dzień' : 'Legal status as of'} <strong className="font-semibold">{formatDate(stateDate, locale)}</strong>
             </p>
-            <div className="flex items-center gap-4 rounded-[24px] border border-ice p-5">
+            <div className="bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] flex items-center gap-4 rounded-[24px] p-5">
               {person ? (
                 <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink font-serif text-xl text-white">{person.initials}</span>
               ) : (
@@ -121,7 +121,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
                 </span>
               )}
               <span>
-                <span className="block text-xs uppercase tracking-[0.14em] text-muted">{pl ? 'Autor' : 'Author'}</span>
+                <span className="block text-xs tracking-[0.01em] text-muted">{pl ? 'Autor' : 'Author'}</span>
                 <span className="block font-semibold text-ink">{person ? person.name : pl ? 'Zespół prawny Rulity Consulting' : 'Rulity Consulting legal team'}</span>
                 <span className="block text-sm text-muted">{person ? person.role : pl ? 'Prawo e-commerce, EPR i ochrona marki' : 'E-commerce law, EPR and brand protection'}</span>
               </span>
@@ -136,7 +136,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
             <h2 className="display text-3xl text-ink md:text-4xl">{pl ? 'Przeczytaj także' : 'Read also'}</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {related.map((r) => (
-                <Link key={r.slug} href={href(locale, 'insights', r.slug)} data-track="related_article" className="spotlight group flex h-full flex-col overflow-hidden rounded-[24px] border border-ice bg-white transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                <Link key={r.slug} href={href(locale, 'insights', r.slug)} data-track="related_article" className="spotlight group flex h-full flex-col overflow-hidden rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] transition-all duration-300 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   {r.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={asset(r.image)} srcSet={mediaSrcSet(r.image)} sizes="(max-width: 768px) 100vw, 420px" alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />

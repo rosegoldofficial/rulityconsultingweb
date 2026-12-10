@@ -10,47 +10,26 @@ image: /media/2024-03-39779.webp
 source: https://rulity.pl/en/rozwiazania/nieuczciwa-konkurencja-e-commerce/
 ---
 
-**We offer comprehensive support in preventing violations of our clients’ rights on marketplace platforms.**
+## We offer comprehensive support in preventing violations of our clients’ rights on marketplace platforms.
 
 As part of this service, we provide ongoing monitoring and thorough analysis of reports concerning offers that infringe upon our clients’ legal rights, such as:
 
-/wp:post-content wp:paragraph
-
 - registered trademarks;
-
 - unlawful use of someone else's EAN (GTIN) numbers by competitors,
-
 - improper linking competitors' offers to our clients’ product listings in Allegro’s product cataloguing system;
-
-/wp:paragraph wp:paragraph
 
 Following each case assessment, we promptly intervene via dedicated reporting channels and conduct correspondence with platform operators to ensure that infringing competitor offers are removed. As part of these actions, we also prepare and send cease-and-desist letters to competitors responsible for the violations.
 
-/wp:paragraph wp:paragraph
-
-**Scope of support:**
-
-/wp:paragraph wp:list
-
-- wp:list-item
+## Scope of support:
 
 - regular review of competitor listings for potential legal infringements;
-
 - identification and reporting of violations involving unauthorized use of trademarks, EAN (GTIN) codes, and our clients’ product catalogues;
-
 - correspondence with platform operators and competitors to ensure removal of infringing content;
-
 - drafting of pre-litigation cease-and-desist letters in cases of persistent competitor misconduct.
-
-/wp:list-item
-
-/wp:list wp:paragraph
 
 You are welcome to contact us free of charge.
 
-/wp:paragraph
-
-FAQ
+## FAQ
 
 1. what can I do when a competitor „taps into” my listing on Allegro?
 

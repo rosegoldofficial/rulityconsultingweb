@@ -58,7 +58,7 @@ export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale 
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {p.items.map((s, i) => (
               <div key={s.slug} className="a-enter" style={{ '--ay': '14px', '--ab': '0px', '--adelay': `${0.05 + i * 0.04}s` } as React.CSSProperties}>
-                <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full gap-4 rounded-[20px] border border-ice bg-white p-5 transition-all duration-300 hover:border-blue/40 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]" data-track="pillar_service">
+                <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full gap-4 rounded-[20px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-5 transition-all duration-300 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]" data-track="pillar_service">
                   <Icon name={s.icon} size={34} className="shrink-0 text-ink" />
                   <span>
                     <span className="flex items-center gap-2 font-semibold text-ink">

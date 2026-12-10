@@ -86,7 +86,7 @@ export function OfferView({ locale }: { locale: Locale }) {
           <SectionHeading kicker={p.areas} title={p.areasTitle} lead={p.areasLead} />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {getPillars(locale).map((pl) => (
-              <Link key={pl.slug} href={href(locale, 'offer', pl.slug)} className="spotlight group flex flex-col rounded-[28px] border border-ice p-8 transition-all hover:-translate-y-1 hover:border-blue/40">
+              <Link key={pl.slug} href={href(locale, 'offer', pl.slug)} className="bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] spotlight group flex flex-col rounded-[28px] p-8 transition-all hover:-translate-y-1">
                 <div className="flex items-center justify-end">
                   <ArrowUpRight size={20} className="text-blue transition-transform group-hover:rotate-45" />
                 </div>
@@ -144,7 +144,7 @@ export function PillarView({ locale, slug }: { locale: Locale; slug: string }) {
           <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
             {servicesByPillar(locale, p.key).map((s) => (
               <StaggerItem key={s.slug}>
-                <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full gap-6 rounded-[24px] border border-ice bg-white p-7 transition-all hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
+                <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full gap-6 rounded-[24px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] p-7 transition-all hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                   <Icon name={s.icon} size={48} className="shrink-0 text-ink" />
                   <div className="flex-1">
                     <p className="text-xl font-bold text-ink">{s.name}</p>

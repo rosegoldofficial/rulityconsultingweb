@@ -1,6 +1,6 @@
 ---
 title: 'Kalendarz zmian w przepisach'
-lead: 'Najważniejsze terminy dla e-commerce w UE: EPR, opakowania, baterie, bezpieczeństwo produktów, VAT i dostępność. Daty do weryfikacji przez prawników przed publikacją.'
+lead: 'Najważniejsze terminy dla e-commerce w UE: EPR, opakowania, baterie, bezpieczeństwo produktów, VAT i dostępność.'
 seoTitle: 'Kalendarz zmian w przepisach e-commerce 2025–2030'
 seoDescription: 'Terminy PPWR, rozporządzenia bateryjnego, GPSR, EPR dla tekstyliów, ViDA i KSeF w jednym miejscu. Sprawdź, co zmienia się dla sklepów i sprzedawców marketplace.'
 verified: false
