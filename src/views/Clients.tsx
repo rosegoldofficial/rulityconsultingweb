@@ -31,15 +31,15 @@ export function ClientsView({ locale }: { locale: Locale }) {
               const inner = (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="mix-blend-multiply max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
-                  <span className="pointer-events-none absolute inset-x-3 bottom-2.5 translate-y-2 text-center text-[0.7rem] font-semibold leading-tight text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <img src={asset(`/clients/${l.file}`)} alt={l.name} width={l.w} height={l.h} className="mix-blend-multiply max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:-translate-y-4 group-hover:scale-[1.02] group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                  <span className="pointer-events-none absolute inset-x-4 bottom-4 translate-y-2 text-center text-[0.7rem] font-semibold leading-tight text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     {l.name}
                     {ref && <span className="block font-medium text-blue">{ref.facts[0]?.value ?? ''} →</span>}
                   </span>
                 </>
               );
               return (
-                <StaggerItem key={l.file} className="group relative grid h-28 place-items-center overflow-hidden rounded-[20px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] px-6 transition-colors hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                <StaggerItem key={l.file} className="group relative grid h-32 place-items-center overflow-hidden rounded-[20px] bg-paper hover:bg-white hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.45)] px-6 transition-colors hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   {ref ? (
                     <Link href={href(locale, 'clients', ref.slug)} className="grid size-full place-items-center" data-track="client_logo_reference">
                       {inner}
