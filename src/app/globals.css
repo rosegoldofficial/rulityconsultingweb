@@ -306,3 +306,10 @@ html.reading .prose-rulity p, html.reading .prose-rulity li { color: var(--color
 /* Gradient w hero dryfuje dopiero po animacji wejścia (płynny start strony) */
 .mesh { contain: strict; }
 .mesh-a, .mesh-b, .mesh-c { animation-delay: 2.2s; }
+
+/* Squircle (superelipsa) na przyciskach i polach: łagodniejsze, „optyczne” zaokrąglenie.
+   Progressive enhancement – przeglądarki bez corner-shape pokazują zwykłe zaokrąglenie. */
+@supports (corner-shape: squircle) {
+  a.rounded-full, button.rounded-full, input.rounded-full, label.rounded-full > input,
+  [role="tablist"].rounded-full, [role="radiogroup"].rounded-full { corner-shape: squircle; }
+}
