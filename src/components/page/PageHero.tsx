@@ -44,7 +44,6 @@ export function PageHero({
             <nav aria-label={t.section.breadcrumbs} className="flex flex-wrap items-center gap-2 text-sm text-ice/80">
               {all.map((c, i) => (
                 <span key={c.path} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden className="text-white/25">/</span>}
                   {i < all.length - 1 ? (
                     <Link href={c.path} className="inline-block py-2 hover:text-white">
                       {c.name}
@@ -54,6 +53,7 @@ export function PageHero({
                       {c.name}
                     </span>
                   )}
+                  {i < all.length - 1 && <span aria-hidden className="text-white/25">/</span>}
                 </span>
               ))}
             </nav>

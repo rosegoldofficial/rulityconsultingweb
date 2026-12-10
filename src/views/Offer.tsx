@@ -41,8 +41,9 @@ export function OfferView({ locale }: { locale: Locale }) {
       <section className="bg-paper-gradient py-24" data-section="package_matrix">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
           <SectionHeading kicker={p.compare} title={matrix.title} />
-          <Reveal className="mt-12 overflow-x-auto rounded-[28px] border border-ice bg-white">
-            <table className="w-full min-w-[760px] text-left">
+          <p className="mt-10 text-sm text-muted md:hidden">{locale === 'pl' ? 'Przesuń tabelę w bok, żeby zobaczyć pakiety →' : 'Swipe the table sideways to see the packages →'}</p>
+          <Reveal className="mt-4 overflow-x-auto rounded-[28px] border border-ice bg-white md:mt-12">
+            <table className="w-full min-w-[640px] text-left md:min-w-[760px]">
               <thead>
                 <tr className="border-b border-ice">
                   <th className="kicker w-[52%] px-7 py-5 text-muted">{p.service}</th>
@@ -58,7 +59,7 @@ export function OfferView({ locale }: { locale: Locale }) {
                   <Fragment key={g.group}>
                     <tr>
                       <td colSpan={4} className="bg-paper px-7 py-3 font-serif text-lg text-ink">
-                        {g.group}
+                        <span className="sticky left-7">{g.group}</span>
                       </td>
                     </tr>
                     {g.rows.map((r) => (

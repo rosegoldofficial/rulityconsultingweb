@@ -1,4 +1,43 @@
-# Audyt strony – 10 grudnia 2026 (po wdrożeniu propozycji)
+# Audyt strony – 10 grudnia 2026, wieczór (po zmianach etykiet, leadów i kart)
+
+## Zakres
+
+- Crawl 298 podstron PL i EN (SEO, linki, duplikaty), hreflang, OG, JSON-LD, kotwice, sitemap.
+- **Nowe:** wyszukiwanie w tekście każdej strony śmieci z importu (znaczniki WordPressa, `**`, `&nbsp;`, `undefined`, `NaN`).
+- **Nowe:** pomiar wewnętrznego marginesu wszystkich kafelków reagujących na najechanie (24 typy stron, komputer i telefon).
+- Przeglądarka: wszystkie 298 podstron na telefonie i co trzecia na komputerze.
+- Lighthouse: 18 typów stron, telefon i komputer; strony odstające zmierzone ponownie.
+- Przegląd wizualny zrzutów całych stron (komputer i telefon).
+
+## Wyniki
+
+| Kontrola | Wynik |
+|---|---|
+| Zepsute linki, błędy JS, nieudane zapytania, poziome przewijanie | 0 |
+| Braki SEO, duplikaty, H1, hreflang, OG, JSON-LD, sitemap | 0 (poza stroną 404) |
+| Śmieci z importu w tekście strony | 0 (było: 8 stron ze znacznikami WordPressa, 4 z `**`) |
+| Kafelki z tekstem przy krawędzi | 0 (było: „Brzmi znajomo?”, logotypy klientów) |
+
+| Lighthouse | Wydajność | Dostępność | Dobre praktyki | LCP |
+|---|---|---|---|---|
+| Komputer (18 stron) | 99–100 | 100 | 100 | 0,2 s |
+| Telefon (18 stron) | 86–95 | 100 | 100 | 2,0–2,2 s |
+
+- Strona główna (74) i „O nas” (73) wypadły w pierwszym przebiegu słabo; ponowny pomiar: 91 i 88–91. To był chwilowy spadek mocy maszyny testowej, nie problem strony.
+- Na telefonie ok. 70% czasu LCP to wyrenderowanie tekstu w hero po animacji wejścia; dalsze przyspieszenie wymagałoby rezygnacji z tej animacji.
+- CLS 0 wszędzie. SEO 69 = celowa blokada indeksowania na podglądzie.
+
+## Poprawione w tym audycie
+
+1. **Okruszki na telefonie:** przy zawijaniu nowa linia zaczynała się od „/”. Separator stoi teraz za elementem.
+2. **Tabela „Zakres usług według pakietów” na telefonie:** podpowiedź „Przesuń tabelę w bok”, węższa tabela, nazwy grup przyklejone do lewej przy przewijaniu.
+3. **Kafelki logotypów klientów:** wyższe, podpis po najechaniu z marginesem.
+4. **Kafelki „Brzmi znajomo?”:** wewnętrzny margines i tło po najechaniu.
+5. Wcześniej tego dnia: pozostałości WordPressa, `**`, squircle w kołach i nagłówku, sieroty typograficzne, wersaliki, mapy – opis w `docs/DETALE.md`.
+
+---
+
+# Wcześniejszy audyt – 10 grudnia 2026 (po wdrożeniu propozycji)
 
 Pełny audyt po dodaniu branż, kalendarza przepisów, karty kraju, matrycy EPR, kalkulatora, bento i nowego menu. Poprzedni audyt (9 grudnia) jest w historii repozytorium.
 
