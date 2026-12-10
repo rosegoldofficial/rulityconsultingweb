@@ -9,6 +9,13 @@ export function HeroRotator({ markets }: { markets: { loc: string; flag: string 
   const [i, setI] = useState(0);
   const [ticked, setTicked] = useState(false);
   const prev = ticked ? (i - 1 + markets.length) % markets.length : null;
+  // Powiadom mapę w hero, który kraj jest teraz w rotatorze (mapa podświetla ten sam kraj).
+  useEffect(() => {
+    const flag = markets[i]?.flag;
+    (window as unknown as { __rcHeroMarket?: string }).__rcHeroMarket = flag;
+    dispatchEvent(new CustomEvent('rc-hero-market', { detail: { flag } }));
+  }, [i, markets]);
+
   useEffect(() => {
     if (reduced()) return;
     const t = setInterval(() => {

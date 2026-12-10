@@ -24,7 +24,7 @@ const PALETTE: Record<Variant, { other: string; eu: string; active: string; hove
  * Kraje z rejestracją EPR są podświetlone; najechanie pokazuje kartę z linkami.
  * Tryb „autoplay” podświetla kolejne kraje (hero).
  */
-export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, autoTip = true, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; autoTip?: boolean; className?: string }) {
+export function EuropeMap({ countries, variant = 'dark', autoplay = false, interactive = true, focus: fixedFocus, autoTip = true, syncHero = false, fadeEdges = false, className = '' }: { countries: MapCountry[]; variant?: Variant; autoplay?: boolean; interactive?: boolean; focus?: number; autoTip?: boolean; syncHero?: boolean; fadeEdges?: boolean; className?: string }) {
   const t = ui(useLocale()).section;
   const c = PALETTE[variant];
   const [reduce, setReduce] = useState(false);
@@ -35,8 +35,21 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
   const router = useRouter();
   const [auto, setAuto] = useState<number | null>(fixedFocus ?? null);
 
+  // Hero: podświetlany kraj = kraj w rotatorze obok tytułu (zdarzenie „rc-hero-market” z HeroRotator).
   useEffect(() => {
-    if (!autoplay || reduce) return;
+    if (!syncHero) return;
+    const apply = (flag?: string) => {
+      const c = countries.find((x) => x.flag === flag);
+      if (c) setAuto(c.mapIdx);
+    };
+    apply((window as unknown as { __rcHeroMarket?: string }).__rcHeroMarket);
+    const on = (e: Event) => apply((e as CustomEvent<{ flag: string }>).detail.flag);
+    addEventListener('rc-hero-market', on);
+    return () => removeEventListener('rc-hero-market', on);
+  }, [syncHero, countries]);
+
+  useEffect(() => {
+    if (!autoplay || reduce || syncHero) return;
     const order = [28, 29, 23, 5, 14, 12, 33, 40, 4, 10, 27, 11, 38, 30, 26, 24];
     let i = 0;
     setAuto(order[0]);
@@ -45,7 +58,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
       setAuto(order[i]);
     }, 2200);
     return () => clearInterval(t);
-  }, [autoplay, reduce]);
+  }, [autoplay, reduce, syncHero]);
 
   const focus = hover ?? auto;
   const focusData = focus !== null ? EUROPE_MAP[focus] : null;
@@ -55,7 +68,23 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
 
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox="60 100 1000 900" className="h-full w-full" role={interactive ? "group" : "img"} aria-label={t.mapAria}>
+      <svg
+        viewBox="60 100 1000 900"
+        className="h-full w-full"
+        role={interactive ? 'group' : 'img'}
+        aria-label={t.mapAria}
+        style={
+          fadeEdges
+            ? {
+                // miękkie wygaszenie prawej i górnej krawędzi (ucięte kontury Rosji i Skandynawii)
+                maskImage: 'linear-gradient(to left, transparent 0%, #000 16%), linear-gradient(to bottom, transparent 0%, #000 12%)',
+                WebkitMaskImage: 'linear-gradient(to left, transparent 0%, #000 16%), linear-gradient(to bottom, transparent 0%, #000 12%)',
+                maskComposite: 'intersect',
+                WebkitMaskComposite: 'source-in',
+              }
+            : undefined
+        }
+      >
         <defs>
           <radialGradient id={`glow-${variant}`}>
             <stop offset="0%" stopColor={c.dot} stopOpacity="0.55" />

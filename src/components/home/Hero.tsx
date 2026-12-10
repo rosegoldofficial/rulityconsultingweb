@@ -81,7 +81,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
 
         <Parallax y={120} className="relative">
           <div className="anim-rise peer" style={{ animationDuration: '1.4s', animationDelay: '0.3s' }}>
-            <LazyMap eager countries={countries} variant="dark" autoplay autoTip={false} className="aspect-[10/9] w-full" />
+            <LazyMap eager countries={countries} variant="dark" syncHero fadeEdges autoTip={false} className="aspect-[10/9] w-full" />
           </div>
 
           {/* pływające karty */}
