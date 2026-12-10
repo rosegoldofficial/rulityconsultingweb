@@ -42,7 +42,7 @@ export function KpiRow({ locale }: L) {
               <p className="mt-6 font-sans text-[clamp(2.6rem,5vw,4rem)] font-bold leading-none tracking-[-0.03em]">
                 <CountUp to={k.value} suffix={k.suffix} />
               </p>
-              <p className={`mt-3 text-sm ${accent ? 'text-white/85' : 'text-muted'}`}>{k.desc}</p>
+              <p className={`mt-3 text-sm ${accent ? 'text-white/80' : 'text-muted'}`}>{k.desc}</p>
             </StaggerItem>
           );
         })}
@@ -78,7 +78,7 @@ export function Problems({ locale }: L) {
         <SectionHeading kicker={p.kicker} title={p.title} lead={p.lead} />
         <Stagger className="mask-x -mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {p.items.map((it, i) => (
-            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] border border-ice bg-white p-7 md:w-auto transition-all duration-500 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
+            <StaggerItem key={it.title} className="spotlight group relative flex w-[82%] shrink-0 snap-start flex-col rounded-[24px] border border-ice bg-white p-7 md:w-auto transition-all duration-500 hover:-translate-y-1 hover:border-blue/25 hover:shadow-[0_30px_60px_-30px_rgb(26_60_88/0.35)]">
               <div className="flex items-center justify-between">
                 <Icon name={it.icon} size={44} className="text-ink" />
               </div>
@@ -168,11 +168,11 @@ export function Process({ locale }: L) {
           {p.steps.map((s, i) => (
             <StaggerItem key={s.title} className="relative">
               <div className="flex items-center gap-4">
-                <span className="relative z-10 grid size-14 place-items-center rounded-full border border-white/20 bg-ink font-serif text-lg text-white">0{i + 1}</span>
+                <span className="relative z-10 grid size-14 place-items-center rounded-full border border-white/15 bg-ink font-serif text-lg text-white">0{i + 1}</span>
                 <Icon name={s.icon} size={30} className="text-white" fill="rgb(147 185 245 / 0.45)" />
               </div>
               <h3 className="mt-7 text-xl font-bold">{s.title}</h3>
-              <p className="mt-3 leading-relaxed text-ice/90">{s.text}</p>
+              <p className="mt-3 leading-relaxed text-ice/80">{s.text}</p>
             </StaggerItem>
           ))}
         </Stagger>
@@ -280,7 +280,7 @@ export function FinalCta({ locale }: L) {
               </Button>
             </div>
           </div>
-          <div className="rounded-[28px] border border-white/15 bg-white/[0.06] p-7 backdrop-blur">
+          <div className="rounded-[28px] border border-white/15 bg-white/5 p-7 backdrop-blur">
             <div className="flex items-center gap-4">
               <span className="grid size-16 place-items-center rounded-full bg-white/10 font-serif text-2xl">MF</span>
               <div>

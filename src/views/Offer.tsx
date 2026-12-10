@@ -68,7 +68,7 @@ export function OfferView({ locale }: { locale: Locale }) {
                           <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.desc}</p>
                         </td>
                         {r.values.map((v, i) => (
-                          <td key={i} className={`px-5 py-5 text-center text-sm font-semibold ${i === 1 ? 'bg-ink/[0.03]' : ''} ${v === '—' ? 'text-muted/50' : 'text-ink'}`}>
+                          <td key={i} className={`px-5 py-5 text-center text-sm font-semibold ${i === 1 ? 'bg-ink/5' : ''} ${v === '—' ? 'text-muted/50' : 'text-ink'}`}>
                             {INCLUDED.includes(v) ? <Icon name="tak" size={22} className="mx-auto text-blue" title={v} /> : v}
                           </td>
                         ))}

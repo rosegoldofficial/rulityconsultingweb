@@ -160,7 +160,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
       {focusData && (epr || reg) && (autoTip || hover !== null) && (
           <div
             key={focus}
-            className={`a-enter absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-md ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/90 text-ink'}`}
+            className={`a-enter absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-md ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/80 text-ink'}`}
             style={{
               left: `${Math.min(70, Math.max(2, ((focusData.cx - 60) / 1000) * 100 + 3))}%`,
               top: `${Math.min(72, Math.max(2, ((focusData.cy - 100) / 900) * 100 - 22))}%`,

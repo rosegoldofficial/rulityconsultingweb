@@ -52,14 +52,14 @@ export function PackageCalculator({ packages, locale, contactHref }: { packages:
   const seg = (opts: readonly string[], val: number, set: (n: number) => void, name: string) => (
     <div className="mt-3 grid grid-cols-3 gap-1 rounded-full border border-ice bg-paper p-1" role="radiogroup" aria-label={name}>
       {opts.map((o, i) => (
-        <button key={o} type="button" role="radio" aria-checked={val === i} onClick={() => set(i)} className="rounded-full px-2 py-2 text-xs font-semibold text-ink/70 sm:px-3 sm:text-sm transition-colors aria-checked:bg-ink aria-checked:text-white">
+        <button key={o} type="button" role="radio" aria-checked={val === i} onClick={() => set(i)} className="rounded-full px-2 py-2 text-xs font-semibold text-ink/80 sm:px-3 sm:text-sm transition-colors aria-checked:bg-ink aria-checked:text-white">
           {o}
         </button>
       ))}
     </div>
   );
   const check = (on: boolean, set: (v: boolean) => void, label: string) => (
-    <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex w-full items-center justify-between gap-4 rounded-2xl border border-ice px-4 py-3 text-left text-sm font-medium text-ink transition-colors hover:border-ink/30 aria-checked:border-blue aria-checked:bg-blue/5">
+    <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex w-full items-center justify-between gap-4 rounded-2xl border border-ice px-4 py-3 text-left text-sm font-medium text-ink transition-colors hover:border-ink/25 aria-checked:border-blue aria-checked:bg-blue/5">
       {label}
       <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? 'bg-blue' : 'bg-ice'}`}>
         <span className={`absolute left-0 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
@@ -98,7 +98,7 @@ export function PackageCalculator({ packages, locale, contactHref }: { packages:
           {check(adviser, setAdviser, t.adviser)}
         </div>
       </div>
-      <div className="bg-ink-gradient grain relative flex flex-col overflow-hidden rounded-[24px] p-7 text-white lg:sticky lg:top-28 lg:self-start">
+      <div className="bg-ink-gradient grain relative flex flex-col overflow-hidden rounded-[12px] p-7 sm:rounded-[16px] lg:rounded-[20px] text-white lg:sticky lg:top-28 lg:self-start">
         <div className="grid-lines absolute inset-0 opacity-50" aria-hidden />
         <div className="relative">
           <p className="kicker text-kicker">{t.rec}</p>

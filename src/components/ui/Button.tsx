@@ -9,7 +9,7 @@ const styles: Record<Variant, string> = {
   ink: 'bg-ink text-white hover:bg-ink-3',
   light: 'bg-white text-ink hover:bg-paper',
   ghost: 'border border-ink/15 text-ink hover:border-ink/40 hover:bg-white',
-  'ghost-light': 'border border-white/30 text-white hover:border-white/70 hover:bg-white/5',
+  'ghost-light': 'border border-white/25 text-white hover:border-white/80 hover:bg-white/5',
 };
 
 export function Button({
@@ -58,9 +58,9 @@ export function Button({
 
 export function Pill({ children, tone = 'light', className = '' }: { children: ReactNode; tone?: 'light' | 'dark' | 'blue'; className?: string }) {
   const t = {
-    light: 'border-ink/10 bg-white/70 text-ink',
-    dark: 'border-white/20 bg-white/5 text-white',
-    blue: 'border-blue/20 bg-blue/5 text-blue',
+    light: 'border-ink/10 bg-white/80 text-ink',
+    dark: 'border-white/15 bg-white/5 text-white',
+    blue: 'border-blue/15 bg-blue/5 text-blue',
   }[tone];
   return <span className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur ${t} ${className}`}>{children}</span>;
 }

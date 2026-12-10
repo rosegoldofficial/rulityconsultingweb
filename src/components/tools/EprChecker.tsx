@@ -70,7 +70,7 @@ export function EprChecker({ countries, locale }: { countries: CheckerCountry[];
   const chosen = countries.filter((c) => sel.includes(c.slug));
   const needsAr = prod.includes('weee') || prod.includes('batteries');
 
-  const opt = (on: boolean) => `flex items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all ${on ? 'border-blue bg-blue/5 text-ink shadow-[0_0_0_1px_var(--color-blue)]' : 'border-ice bg-white text-ink hover:border-ink/30'}`;
+  const opt = (on: boolean) => `flex items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all ${on ? 'border-blue bg-blue/5 text-ink shadow-[0_0_0_1px_var(--color-blue)]' : 'border-ice bg-white text-ink hover:border-ink/25'}`;
   const check = (on: boolean) => (
     <span className={`grid size-5 shrink-0 place-items-center rounded-md border transition-colors ${on ? 'border-blue bg-blue text-white' : 'border-ink/25'}`} aria-hidden>
       {on && <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3.5 8.5 3 3 6-7" /></svg>}

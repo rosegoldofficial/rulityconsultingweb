@@ -25,7 +25,7 @@ export function HeroRotator({ markets }: { markets: { loc: string; flag: string 
     return () => clearInterval(t);
   }, [markets.length]);
   return (
-    <span className="relative inline-flex h-10 min-w-[220px] items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] pl-1.5 pr-4 backdrop-blur" aria-live="polite">
+    <span className="relative inline-flex h-10 min-w-[220px] items-center overflow-hidden rounded-full border border-white/15 bg-white/5 pl-1.5 pr-4 backdrop-blur" aria-live="polite">
       {prev !== null && (
         <span key={`out-${prev}-${i}`} aria-hidden className="rot-out absolute inset-y-0 left-1.5 inline-flex items-center gap-2.5 font-semibold text-white">
           <Flag code={markets[prev].flag} size={28} />

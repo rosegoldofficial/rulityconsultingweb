@@ -35,7 +35,7 @@ export function TeamView({ locale }: { locale: Locale }) {
                     <>
                       <div className="grid-lines absolute inset-0 opacity-70" aria-hidden />
                       <Sygnet variant="white" className="absolute -bottom-10 -right-6 h-56 w-auto rotate-[14.88deg] opacity-10 transition-transform duration-700 group-hover:rotate-[20deg]" />
-                      <span className="absolute left-7 top-7 grid size-24 place-items-center rounded-full border border-white/20 bg-white/10 font-serif text-4xl text-white backdrop-blur">{m.initials}</span>
+                      <span className="absolute left-7 top-7 grid size-24 place-items-center rounded-full border border-white/15 bg-white/10 font-serif text-4xl text-white backdrop-blur">{m.initials}</span>
                       <span className="absolute bottom-6 left-7 text-xs text-kicker">{t.section.photoPlaceholder}</span>
                     </>
                   )}

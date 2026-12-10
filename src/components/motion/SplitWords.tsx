@@ -17,7 +17,7 @@ export function SplitWords({ text, className = '', delay = 0, accentClass = 'tex
           if (!w) return null;
           const idx = i++;
           return (
-            <span key={`${ti}-${wi}`} className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+            <span key={`${ti}-${wi}`} className={`-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom ${accent ? "-mr-[0.14em] pr-[0.14em]" : ""}`}>
               <span className={`anim-word inline-block ${accent ? accentClass : ''}`} style={{ animationDelay: `${(delay + idx * 0.055).toFixed(3)}s` }}>
                 {w}
               </span>

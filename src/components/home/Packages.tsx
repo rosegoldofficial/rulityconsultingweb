@@ -25,7 +25,7 @@ export function Packages({ items, locale, compact = false }: { items: Package[];
           </div>
           <p className={`relative mt-8 font-serif text-[3.4rem] leading-none ${p.featured ? 'text-white' : 'text-ink'}`}>{p.name}</p>
           <p className={`relative mt-3 text-sm ${p.featured ? 'text-ice' : 'text-muted'}`}>{p.audience}</p>
-          <div className={`relative mt-6 flex items-center gap-3 rounded-2xl px-4 py-3 ${p.featured ? 'bg-white/[0.07]' : 'bg-paper'}`}>
+          <div className={`relative mt-6 flex items-center gap-3 rounded-xl px-4 py-3 ${p.featured ? 'bg-white/5' : 'bg-paper'}`}>
             <Icon name="termin" size={22} className={p.featured ? 'text-white' : 'text-ink'} fill={p.featured ? 'rgb(147 185 245 / 0.45)' : undefined} />
             <span className="text-sm">
               {t.section.response} <strong className="font-semibold">{p.response}</strong>

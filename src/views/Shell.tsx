@@ -1,5 +1,6 @@
 import { archivo, sourceSerif } from '@/lib/fonts';
 import { MobileCta } from '@/components/layout/MobileCta';
+import { Toaster } from '@/components/ui/Toaster';
 import { RevealObserver } from '@/components/motion/RevealObserver';
 import { IconSprite } from '@/components/icons/IconSprite';
 import { BackToTop } from '@/components/layout/BackToTop';
@@ -76,6 +77,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
         <main id="tresc">{children}</main>
         <Footer locale={locale} />
         <CookieBanner />
+        <Toaster />
         <Tracker />
       </body>
     </html>

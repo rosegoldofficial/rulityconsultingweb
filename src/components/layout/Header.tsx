@@ -108,7 +108,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-out-expo)] ${hidden && !open ? '-translate-y-full' : 'translate-y-0'}`} onMouseLeave={() => setOpen(null)}>
         <div
           className={`mx-auto mt-3 flex max-w-[1320px] items-center justify-between gap-6 rounded-full px-4 py-2.5 transition-all duration-500 sm:mx-4 lg:mx-auto lg:px-6 ${
-            light ? 'bg-transparent' : 'mx-3 border border-ink/10 bg-white/85 shadow-[0_12px_40px_-20px_rgb(26_60_88/0.35)] backdrop-blur-md'
+            light ? 'bg-transparent' : 'mx-3 border border-ink/10 bg-white/80 shadow-[0_12px_40px_-20px_rgb(26_60_88/0.35)] backdrop-blur-md'
           }`}
         >
           <Link href={home} className="relative z-10 shrink-0" aria-label={`Rulity Consulting – ${t.home}`}>
@@ -122,7 +122,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
                 <div key={item.href} className="relative" onMouseEnter={(e) => { setOpen(item.children ? item.label : null); const r = e.currentTarget.getBoundingClientRect(); setOriginX(r.left + r.width / 2 - Math.max(0, (window.innerWidth - 1320) / 2)); }}>
                   <Link
                     href={item.href}
-                    className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-4 ${light ? 'text-white/85 hover:text-white' : 'text-ink/75 hover:text-ink'} ${active ? (light ? 'text-white' : 'text-ink') : ''}`}
+                    className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-4 ${light ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-ink'} ${active ? (light ? 'text-white' : 'text-ink') : ''}`}
                     aria-expanded={item.children ? open === item.label : undefined}
                     onFocus={() => setOpen(item.children ? item.label : null)}
                   >
@@ -140,7 +140,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={tel(COMPANY.mainPhone)} data-track="header_phone" className={`hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium 2xl:flex ${light ? 'text-white/85 hover:text-white' : 'text-ink/75 hover:text-ink'}`}>
+            <a href={tel(COMPANY.mainPhone)} data-track="header_phone" className={`hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium 2xl:flex ${light ? 'text-white/80 hover:text-white' : 'text-ink/80 hover:text-ink'}`}>
               <Icon name="telefon" size={18} fill={light ? 'rgb(147 185 245 / 0.5)' : undefined} />
               {COMPANY.mainPhone}
             </a>
@@ -162,8 +162,11 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
               aria-expanded={mobile}
               onClick={() => setMobile((v) => !v)}
             >
-              <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-300 ${mobile ? 'rotate-45' : '-translate-y-1'}`} />
-              <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-300 ${mobile ? '-rotate-45' : 'translate-y-1'}`} />
+              {/* zmiana nazwy animacji restartuje krótkie rozmycie przy każdej zamianie ☰ ↔ ✕ (obrót dalej płynnie przechodzi) */}
+              <span aria-hidden className="absolute inset-0 grid place-items-center" style={{ animation: `${mobile ? 'blur-swap-a' : 'blur-swap-b'} 0.35s var(--ease-out-expo)` }}>
+                <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-300 ${mobile ? 'rotate-45' : '-translate-y-1'}`} />
+                <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-300 ${mobile ? '-rotate-45' : 'translate-y-1'}`} />
+              </span>
             </button>
           </div>
         </div>
@@ -231,7 +234,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
                   {COMPANY.email}
                 </a>
               </div>
-              <a href={otherHref} hrefLang={other} lang={other} className={`${langCls} border-white/30 text-white`}>
+              <a href={otherHref} hrefLang={other} lang={other} className={`${langCls} border-white/25 text-white`}>
                 {t.otherLang}
               </a>
             </div>

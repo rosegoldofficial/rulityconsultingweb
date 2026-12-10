@@ -52,7 +52,7 @@ export function CountryHub({ kind, items, intro, hubMd, locale }: { kind: Kind; 
                 <Link href={href(locale, c.route, it.slug)} className="spotlight group flex h-full flex-col rounded-[20px] border border-ice bg-white p-5 transition-all hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                   <div className="flex items-center justify-between">
                     <Flag code={it.flag} size={40} alt={it.country} />
-                    <ArrowUpRight size={16} className="text-ink/30 transition-all group-hover:rotate-45 group-hover:text-blue" />
+                    <ArrowUpRight size={16} className="text-ink/25 transition-all group-hover:rotate-45 group-hover:text-blue" />
                   </div>
                   <p className="mt-5 font-bold text-ink">{it.country}</p>
                   <p className="mt-1 text-xs text-muted">{c.label}</p>

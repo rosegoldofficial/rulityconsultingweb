@@ -39,7 +39,7 @@ export function ClientsView({ locale }: { locale: Locale }) {
                 </>
               );
               return (
-                <StaggerItem key={l.file} className="group relative grid h-28 place-items-center overflow-hidden rounded-[20px] border border-ice bg-white px-6 transition-colors hover:border-blue/30 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
+                <StaggerItem key={l.file} className="group relative grid h-28 place-items-center overflow-hidden rounded-[20px] border border-ice bg-white px-6 transition-colors hover:border-blue/25 hover:shadow-[0_20px_50px_-30px_rgb(26_60_88/0.45)]">
                   {ref ? (
                     <Link href={href(locale, 'clients', ref.slug)} className="grid size-full place-items-center" data-track="client_logo_reference">
                       {inner}
@@ -78,7 +78,7 @@ export function ClientsView({ locale }: { locale: Locale }) {
                 <Link href={href(locale, 'clients', r.slug)} className="spotlight group flex h-full flex-col rounded-[24px] border border-ice bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-full bg-ink font-serif text-lg text-white">{r.company.slice(0, 1)}</span>
-                    <ArrowUpRight size={18} className="text-ink/30 transition-all group-hover:rotate-45 group-hover:text-blue" />
+                    <ArrowUpRight size={18} className="text-ink/25 transition-all group-hover:rotate-45 group-hover:text-blue" />
                   </div>
                   <p className="mt-6 text-lg font-bold text-ink">{r.company}</p>
                   {r.date && <p className="text-xs text-muted">{r.date}</p>}

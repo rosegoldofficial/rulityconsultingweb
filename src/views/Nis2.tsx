@@ -104,7 +104,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
           <div className="mt-12 grid gap-4 lg:grid-cols-4">
             <Reveal className="rounded-[28px] bg-blue p-8 text-white">
               <p className="text-6xl font-bold tracking-tight"><CountUp to={45} suffix="%" /></p>
-              <p className="mt-3 text-white/85">{t.stat1}</p>
+              <p className="mt-3 text-white/80">{t.stat1}</p>
             </Reveal>
             <Reveal delay={0.05} className="rounded-[28px] border border-ice p-8">
               <p className="text-6xl font-bold tracking-tight text-red"><CountUp to={66} suffix="%" /></p>
@@ -156,7 +156,7 @@ export function Nis2View({ locale }: { locale: Locale }) {
           <SectionHeading dark kicker={t.fines} title={t.finesTitle} lead={t.finesLead} />
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {t.fineRows.map((x) => (
-              <Reveal key={x.t} className="rounded-[28px] border border-white/15 bg-white/[0.05] p-8">
+              <Reveal key={x.t} className="rounded-[28px] border border-white/15 bg-white/5 p-8">
                 <p className="kicker text-kicker">{x.t}</p>
                 <div className="mt-6 flex flex-wrap items-end gap-6">
                   <p className="text-6xl font-bold tracking-tight"><CountUp to={x.a} suffix={t.unit} /></p>

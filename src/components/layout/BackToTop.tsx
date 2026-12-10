@@ -35,7 +35,7 @@ export function BackToTop() {
         track('back_to_top');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }}
-      className={`group fixed bottom-6 right-6 z-40 hidden size-14 place-items-center rounded-full border border-ink/10 bg-white/85 text-ink shadow-[0_18px_40px_-18px_rgb(26_60_88/0.55)] backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-ink hover:text-white lg:grid ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
+      className={`group fixed bottom-6 right-6 z-40 hidden size-14 place-items-center rounded-full border border-ink/10 bg-white/80 text-ink shadow-[0_18px_40px_-18px_rgb(26_60_88/0.55)] backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-ink hover:text-white lg:grid ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
     >
       <svg viewBox="0 0 56 56" className="absolute inset-0 size-full -rotate-90" aria-hidden>
         <circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="2" />

@@ -6,7 +6,7 @@ import { Switcher } from '../motion/Switcher';
 import { Sygnet } from '../ui/Logo';
 
 const X = () => (
-  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-white/35" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-white/40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
     <path d="M6 6l12 12M18 6L6 18" />
   </svg>
 );
@@ -30,13 +30,13 @@ export function Compare({ locale }: { locale: Locale }) {
           {/* komputer: dwie kolumny */}
           <div className="mt-14 hidden lg:block">
             <div className="grid grid-cols-2 gap-6 border-b border-white/15 pb-4 text-sm font-semibold uppercase tracking-[0.14em]">
-              <span className="text-white/45">{c.beforeLabel}</span>
+              <span className="text-white/40">{c.beforeLabel}</span>
               <span className="text-kicker">{c.afterLabel}</span>
             </div>
             <Stagger>
               {c.items.map((it) => (
-                <StaggerItem key={it.after} className="group grid grid-cols-2 gap-6 border-b border-white/10 py-6 transition-colors hover:bg-white/[0.03]">
-                  <p className="flex gap-3 text-lg text-white/50 line-through decoration-white/25 decoration-1 transition-colors group-hover:text-white/35">
+                <StaggerItem key={it.after} className="group grid grid-cols-2 gap-6 border-b border-white/10 py-6 transition-colors hover:bg-white/5">
+                  <p className="flex gap-3 text-lg text-white/60 line-through decoration-white/25 decoration-1 transition-colors group-hover:text-white/40">
                     <X /> {it.before}
                   </p>
                   <p className="flex gap-3 text-lg font-semibold text-white transition-transform duration-500 group-hover:translate-x-1">
@@ -59,7 +59,7 @@ export function Compare({ locale }: { locale: Locale }) {
             {[0, 1].map((k) => (
               <ul key={k} data-sw-panel={k} data-on={k === 0 ? '' : undefined} className="a-enter mt-6 space-y-4" style={{ '--ab': '0px', '--ay': '12px' } as React.CSSProperties}>
                 {c.items.map((it) => (
-                  <li key={it.after} className={`flex gap-3 rounded-2xl border p-4 ${k === 0 ? 'border-white/10 text-white/55' : 'border-kicker/30 bg-white/5 font-semibold text-white'}`}>
+                  <li key={it.after} className={`flex gap-3 rounded-2xl border p-4 ${k === 0 ? 'border-white/10 text-white/60' : 'border-kicker/25 bg-white/5 font-semibold text-white'}`}>
                     {k === 0 ? <X /> : <V />} {k === 0 ? it.before : it.after}
                   </li>
                 ))}

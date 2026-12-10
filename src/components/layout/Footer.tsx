@@ -53,7 +53,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <p className="mt-6 max-w-sm text-ice">{f.about}</p>
             <div className="mt-6 flex gap-2">
               {SOCIAL.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full border border-white/15 text-white transition-colors hover:border-white/50 hover:bg-white/10">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full border border-white/15 text-white transition-colors hover:border-white/60 hover:bg-white/10">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                     {SOCIAL_ICON[s.label]}
                   </svg>
@@ -107,7 +107,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 </span>
               </li>
             </ul>
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
               <p className="text-xs uppercase tracking-[0.14em] text-kicker">{f.manager}</p>
               <p className="mt-2 font-semibold">{CONTACT_PERSON.name}</p>
               <p className="text-sm text-ice">{CONTACT_PERSON.role[locale]}</p>

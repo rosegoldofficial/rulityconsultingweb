@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
           <p className="mt-4 text-ice">This page doesn’t exist.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={`${BASE_PATH}/`} className="rounded-full bg-white px-6 py-3 font-semibold text-ink">Strona główna</a>
-            <a href={`${BASE_PATH}/en/`} className="rounded-full border border-white/30 px-6 py-3 font-semibold text-white">Home (EN)</a>
+            <a href={`${BASE_PATH}/en/`} className="rounded-full border border-white/25 px-6 py-3 font-semibold text-white">Home (EN)</a>
           </div>
         </div>
       </body>

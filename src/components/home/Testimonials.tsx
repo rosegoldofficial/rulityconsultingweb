@@ -46,7 +46,7 @@ export function Testimonials({ items, locale }: { items: Pick<Reference, 'slug' 
             data-sw-tab={k}
             data-on={k === 0 ? '' : undefined}
             aria-current={k === 0}
-            className="group relative overflow-hidden rounded-2xl border border-ice bg-white px-5 py-4 text-left text-ink transition-colors hover:border-ink/30 data-on:border-ink data-on:bg-ink data-on:text-white"
+            className="group relative overflow-hidden rounded-2xl border border-ice bg-white px-5 py-4 text-left text-ink transition-colors hover:border-ink/25 data-on:border-ink data-on:bg-ink data-on:text-white"
           >
             <span className="block text-sm font-semibold">{it.company}</span>
             <span className="block text-xs text-muted group-data-on:text-ice">{it.facts[0]?.value}</span>

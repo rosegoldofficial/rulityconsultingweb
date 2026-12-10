@@ -32,7 +32,7 @@ export function CalendarView({ locale }: { locale: Locale }) {
               const link = calendarLink(locale, it.link);
               return (
                 <li key={`${it.date}-${i}`} className="relative pb-10 last:pb-0">
-                  <span aria-hidden className="absolute -left-[41px] top-2 size-4 rounded-full border-4 border-white bg-blue ring-2 ring-blue/20 sm:-left-[57px]" />
+                  <span aria-hidden className="absolute -left-[41px] top-2 size-4 rounded-full border-4 border-white bg-blue ring-2 ring-blue/15 sm:-left-[57px]" />
                   <Reveal>
                     <div className="rounded-[24px] border border-ice bg-white p-6 transition-shadow hover:shadow-[0_24px_60px_-36px_rgb(26_60_88/0.5)] sm:p-7">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

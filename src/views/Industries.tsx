@@ -45,9 +45,9 @@ export function IndustriesView({ locale }: { locale: Locale }) {
                     <span className="grid size-14 place-items-center rounded-2xl bg-paper text-ink">
                       <Icon name={it.icon} size={30} />
                     </span>
-                    <ArrowUpRight size={20} className="text-ink/30 transition-all group-hover:rotate-45 group-hover:text-blue" />
+                    <ArrowUpRight size={20} className="text-ink/25 transition-all group-hover:rotate-45 group-hover:text-blue" />
                   </div>
-                  <p className="mt-8 text-2xl font-bold tracking-[-0.02em] text-ink">{it.name}</p>
+                  <p className="mt-8 text-2xl font-bold text-ink">{it.name}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{it.lead}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {it.obligations.slice(0, 3).map((o) => (
@@ -182,7 +182,7 @@ export function IndustryView({ locale, slug }: { locale: Locale; slug: string })
         <div className="mx-auto flex max-w-[1320px] flex-wrap gap-2 px-6 lg:px-10">
           <span className="mr-2 self-center text-sm text-muted">{pl ? 'Inne branże:' : 'Other industries:'}</span>
           {others.map((o) => (
-            <Link key={o.slug} href={href(locale, 'industries', o.slug)} className="inline-flex items-center gap-2 rounded-full border border-ice px-4 py-2 text-sm font-semibold text-ink hover:border-ink/30">
+            <Link key={o.slug} href={href(locale, 'industries', o.slug)} className="inline-flex items-center gap-2 rounded-full border border-ice px-4 py-2 text-sm font-semibold text-ink hover:border-ink/25">
               <Icon name={o.icon} size={16} /> {o.name}
             </Link>
           ))}

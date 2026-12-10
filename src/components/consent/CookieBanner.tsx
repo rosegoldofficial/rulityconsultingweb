@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePresence } from '../motion/usePresence';
-import { useCallback, useEffect, useState } from 'react';
+import { toast } from '../ui/Toaster';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ALL_GRANTED,
   REQUIRED,
@@ -32,6 +33,8 @@ export function CookieBanner() {
   const [modal, setModal] = useState(false);
   const [state, setState] = useState<ConsentState>(DEFAULT_STATE);
   const [expanded, setExpanded] = useState<ConsentCategory | null>(null);
+  const [drag, setDrag] = useState(0);
+  const dragStart = useRef<number | null>(null);
 
   const apply = useCallback((rec: ConsentRecord, isNew: boolean) => {
     window.gtag?.('consent', 'update', toGoogleConsent(rec.state));
@@ -74,6 +77,7 @@ export function CookieBanner() {
     setBanner(false);
     setModal(false);
     apply(rec, true);
+    toast(locale === 'pl' ? 'Zapisano ustawienia cookies' : 'Cookie settings saved');
   };
 
   const bannerP = usePresence(banner && !modal, 400);
@@ -128,22 +132,43 @@ export function CookieBanner() {
               aria-modal="true"
               aria-labelledby="cookie-title"
               data-lenis-prevent
-              className={`flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl ${modalP.closing ? 'a-leave' : 'a-enter'}`}
-              style={{ '--ay': '40px', '--ly': '40px', '--ab': '0px' } as React.CSSProperties}
+              className={`flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl ${modalP.closing ? 'a-leave' : 'a-enter'}`}
+              style={{ '--ay': '40px', '--ly': '40px', '--ab': '0px', transform: drag ? `translateY(${drag}px)` : undefined, transition: drag ? 'none' : 'transform 0.3s var(--ease-out-expo)' } as React.CSSProperties}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-ink-gradient flex items-start justify-between gap-4 px-7 py-6 text-white">
+              {/* bottom sheet na telefonie: uchwyt + przeciągnięcie w dół zamyka okno */}
+              <div
+                className="bg-ink-gradient relative touch-none px-7 pb-6 pt-3 text-white sm:touch-auto sm:pt-6"
+                onPointerDown={(e) => {
+                  if (window.matchMedia('(min-width: 640px)').matches || (e.target as HTMLElement).closest('button')) return;
+                  dragStart.current = e.clientY;
+                  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  if (dragStart.current === null) return;
+                  setDrag(Math.max(0, e.clientY - dragStart.current));
+                }}
+                onPointerUp={() => {
+                  if (dragStart.current === null) return;
+                  dragStart.current = null;
+                  if (drag > 110) setModal(false);
+                  setDrag(0);
+                }}
+              >
+                <span aria-hidden className="mx-auto mb-4 block h-1.5 w-10 rounded-full bg-white/40 sm:hidden" />
+              <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="kicker text-kicker">{t.settingsKicker}</p>
                   <h2 id="cookie-title" className="display mt-2 text-3xl">
                     {t.settingsTitle}
                   </h2>
                 </div>
-                <button type="button" aria-label={t.close} onClick={() => setModal(false)} className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10">
+                <button type="button" aria-label={t.close} onClick={() => setModal(false)} className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 hover:bg-white/10">
                   <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                     <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" />
                   </svg>
                 </button>
+              </div>
               </div>
 
               <div className="flex-1 space-y-3 overflow-y-auto px-7 py-6">

@@ -66,7 +66,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
             <p className="kicker text-kicker">{a.factsTitle}</p>
             <Stagger className="mt-10 grid grid-cols-2 auto-rows-[minmax(150px,auto)] gap-3 md:grid-cols-4 md:gap-4">
-              <StaggerItem className="col-span-2 flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.06] p-7 md:row-span-2">
+              <StaggerItem className="col-span-2 flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/5 p-7 md:row-span-2">
                 <div>
                   <p className="display text-[clamp(4rem,8vw,7rem)] leading-none">
                     <CountUp to={facts[0].v} />
@@ -82,7 +82,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                 </div>
               </StaggerItem>
               {facts.slice(1).map((f) => (
-                <StaggerItem key={f.l} className="flex flex-col justify-end rounded-[24px] border border-white/10 bg-white/[0.06] p-5 md:rounded-[28px] md:p-7">
+                <StaggerItem key={f.l} className="flex flex-col justify-end rounded-[24px] border border-white/10 bg-white/5 p-5 md:rounded-[28px] md:p-7">
                   <p className="display text-4xl md:text-5xl">
                     <CountUp to={f.v} />
                   </p>
@@ -120,7 +120,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                       <Icon name={p.icon} size={30} />
                     </span>
                   </div>
-                  <p className="mt-8 text-2xl font-bold tracking-[-0.02em] text-ink">{p.name}</p>
+                  <p className="mt-8 text-2xl font-bold text-ink">{p.name}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.lead}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue">{pl ? 'Zobacz obszar' : 'See area'} →</span>
                 </Link>

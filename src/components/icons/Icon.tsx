@@ -31,7 +31,8 @@ export function Icon({ name, size = 24, className, fill, title }: Props) {
 export function Arrow({ className = '', size = 18 }: { className?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      {/* optyczne wyśrodkowanie: grot strzałki „waży” więcej, więc całość lekko w lewo */}
+      <path transform="translate(-0.6 0)" d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -39,7 +40,7 @@ export function Arrow({ className = '', size = 18 }: { className?: string; size?
 export function ArrowUpRight({ className = '', size = 18 }: { className?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path transform="translate(-0.6 0.6)" d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -34,7 +34,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:px-10">
         <Parallax y={-60}>
           <div className="anim-rise">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-semibold backdrop-blur">
               <span className="rounded-full bg-blue px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.14em]">{data.badge}</span>
               {data.tagline}
             </span>
@@ -54,7 +54,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
 
           <p
             style={{ animationDelay: '0.6s' }}
-            className="anim-lift mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice/90 md:text-lg"
+            className="anim-lift mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice/80 md:text-lg"
           >
             <Rich text={data.lead} strong="font-semibold text-white" />
           </p>
@@ -86,7 +86,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
           {/* pływające karty */}
           <FloatCard className="left-0 top-[6%] hidden sm:block" delay={1.2}>
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-white/10">
+              <span className="grid size-10 place-items-center rounded-lg bg-white/10">
                 <Icon name="recykling" size={22} className="text-white" fill="rgb(147 185 245 / 0.5)" />
               </span>
               <div>
@@ -97,7 +97,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
           </FloatCard>
           <FloatCard className="bottom-[16%] right-0 hidden sm:block" delay={1.45} float={7}>
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-blue">
+              <span className="grid size-10 place-items-center rounded-lg bg-blue">
                 <Icon name="termin" size={22} className="text-white" fill="rgb(255 255 255 / 0.35)" />
               </span>
               <div>

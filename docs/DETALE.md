@@ -32,23 +32,30 @@
 - **Hero:** bez karty z cytatem i bez siatki linii.
 - **Mega menu:** rozwija się od pozycji wskazanej w menu (origin-aware).
 
-### Zostało do decyzji / omówienia
+### Wdrożone (druga runda, punkty 4–11)
 
-| Punkt | Dlaczego czeka | Nakład |
-|---|---|---|
-| **Ograniczenie etykiet** tam, gdzie powtarzają nagłówek | Wymaga decyzji, które etykiety zostają (styl już nie krzyczy wersalikami) | S |
-| **Skrócenie leadów sekcji do 1 zdania** | Zmiana treści – do akceptacji redakcji | M |
-| **Mniej ramek i separatorów** w listach kart (np. usługi w obszarze) | Zmiana charakteru strony – warto zobaczyć próbkę | M |
-| **Tokeny przezroczystości** (~50 wariantów → 6–8) | Porządek w kodzie, mała zmiana wizualna | M |
-| **Concentric radius** – dopasowanie zaokrągleń elementów wewnątrz kart | Przegląd wszystkich kart | M |
-| **Ujemny kerning** tylko przy dużych nagłówkach | Kosmetyka | S |
-| **Optyczne wyśrodkowanie strzałek** w okrągłych przyciskach | Kosmetyka | S |
-| **Hamburger → ✕ z rozmyciem** | Kosmetyka | S |
-| **Toast** (kopiowanie linku, zapis zgód) | Nowy komponent | S |
-| **Bottom sheet z uchwytem** dla ustawień cookies na telefonie | Nowy komponent | S |
-| **Szkielet formularza** CRM zamiast paska ładowania | Nowy komponent | S |
-| **Shared element transition** – zdjęcie z karty artykułu przechodzi w nagłówek | Większa zmiana przejść | M |
-| **Paginacja / „Pokaż więcej”** w Wiedzy | Potrzebne przy > 30 publikacjach | S |
+- **Tokeny przezroczystości:** jedna skala 5 / 10 / 15 / 25 / 40 / 60 / 80 zamiast ok. 45 wartości.
+- **Concentric radius:** mniejsze zaokrąglenia elementów wewnątrz kart (kalkulator, pakiety, karty w hero).
+- **Optyczne wyśrodkowanie:** strzałki → i ↗ lekko przesunięte, żeby w okrągłych przyciskach wyglądały na wyśrodkowane.
+- **Hamburger ↔ ✕:** obrót z krótkim rozmyciem.
+- **Ujemny kerning:** tylko w dużych nagłówkach.
+- **Toast:** komunikat „Link skopiowany do schowka” i „Zapisano ustawienia cookies”.
+- **Ustawienia cookies na telefonie:** wysuwany panel (bottom sheet) z uchwytem, zamykany przeciągnięciem w dół.
+- **Szkielet formularza CRM:** kształt pól zamiast paska ładowania.
+- **Poprawka kursywy:** pochylone słowa w tytule hero nie są już ucinane na końcu.
+
+### Do decyzji (próbki wysłane)
+
+| Punkt | Próbka |
+|---|---|
+| 1. Usunięcie etykiet powtarzających nagłówek | Sekcje „Usługi” i „Brzmi znajomo?” |
+| 2. Leady skrócone do 1 zdania | Te same sekcje |
+| 3. Karty bez ramek (tło papieru / sam tekst) | Usługi w obszarze i „Brzmi znajomo?” |
+
+### Później
+
+- Przejście zdjęcia z karty artykułu w nagłówek artykułu (shared element transition) – M.
+- „Pokaż więcej” w Wiedzy przy > 30 publikacjach – S.
 
 ## 1. Sygnały „AI design slop” – co mamy i co zrobić
 

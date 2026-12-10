@@ -67,7 +67,7 @@ export function NextDeadline({ items, locale, href, initial }: { items: DL[]; lo
           {later.length > 0 && (
             <div className="mt-10 grid gap-3 border-t border-white/15 pt-6 sm:grid-cols-2">
               {later.map((l) => (
-                <a key={l.date + l.title} href={href} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.08]">
+                <a key={l.date + l.title} href={href} className="group rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10">
                   <span className="text-xs text-kicker">
                     {l.dateLabel} · <DaysLeft date={l.date} locale={locale} />
                   </span>

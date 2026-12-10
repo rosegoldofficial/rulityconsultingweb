@@ -37,8 +37,33 @@ export function ContactForm() {
       <p className="mt-3 text-sm leading-relaxed text-muted">{t.lead}</p>
       <div className="relative mt-6 -mx-2">
         {!loaded && (
-          <div className="absolute inset-0 grid place-items-center rounded-2xl bg-paper/60 text-sm text-muted" aria-hidden>
-            <span className="h-1 w-24 animate-[shimmer_1.4s_linear_infinite] rounded-full bg-[linear-gradient(90deg,transparent,var(--color-blue),transparent)] bg-[length:200%_100%]" />
+          // szkielet formularza (kształt pól CRM) zamiast paska ładowania
+          <div className="absolute inset-0 z-10 space-y-5 rounded-xl bg-white px-2 pt-2 sm:px-16" aria-hidden>
+            {[0, 1].map((i) => (
+              <div key={i}>
+                <div className="skeleton h-3 w-28 rounded" />
+                <div className="skeleton mt-3 h-10 rounded-lg" />
+              </div>
+            ))}
+            <div className="grid grid-cols-2 gap-4">
+              {[0, 1].map((i) => (
+                <div key={i}>
+                  <div className="skeleton h-3 w-20 rounded" />
+                  <div className="skeleton mt-3 h-10 rounded-lg" />
+                </div>
+              ))}
+            </div>
+            <div>
+              <div className="skeleton h-3 w-36 rounded" />
+              <div className="skeleton mt-3 h-24 rounded-lg" />
+            </div>
+            {[0, 1].map((i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="skeleton size-4 rounded" />
+                <div className="skeleton h-3 w-64 max-w-[70%] rounded" />
+              </div>
+            ))}
+            <div className="skeleton mx-auto h-11 w-36 rounded-full" />
           </div>
         )}
         <iframe
@@ -47,7 +72,7 @@ export function ContactForm() {
           title={t.iframeTitle}
           loading="lazy"
           onLoad={() => {
-            setLoaded(true);
+            setTimeout(() => setLoaded(true), 500);
             track('form_view', { form_name: 'contact', form_provider: 'rulity_crm' });
           }}
           className="block h-[960px] w-full border-0 sm:h-[700px]"

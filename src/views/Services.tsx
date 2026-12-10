@@ -61,7 +61,7 @@ export function ServicesHub({ locale }: { locale: Locale }) {
                   <Link href={href(locale, 'services', s.slug)} className="spotlight group flex h-full flex-col rounded-[22px] border border-ice bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-[0_24px_60px_-34px_rgb(26_60_88/0.5)]">
                     <div className="flex items-start justify-between">
                       <Icon name={s.icon} size={40} className="text-ink" />
-                      <ArrowUpRight size={18} className="text-ink/30 transition-all duration-500 group-hover:rotate-45 group-hover:text-blue" />
+                      <ArrowUpRight size={18} className="text-ink/25 transition-all duration-500 group-hover:rotate-45 group-hover:text-blue" />
                     </div>
                     <p className="mt-6 text-lg font-bold text-ink">{s.name}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{s.excerpt}</p>

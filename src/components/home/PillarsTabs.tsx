@@ -27,8 +27,8 @@ export function PillarsTabs({ pillars, locale }: { pillars: P[]; locale: Locale 
             className="group relative flex w-full items-center gap-5 border-t border-ice py-6 text-left transition-colors hover:border-ink/40 data-on:border-ink"
           >
             <span className="a-line absolute -top-px left-0 hidden h-[2px] w-full bg-blue group-data-on:block" />
-            <span className="flex-1 text-2xl font-bold tracking-[-0.02em] text-muted transition-colors group-hover:text-ink group-data-on:text-ink md:text-[1.7rem]">{pl.name}</span>
-            <ArrowUpRight size={22} className="text-ink/30 transition-all duration-500 group-data-on:rotate-45 group-data-on:text-blue" />
+            <span className="flex-1 text-2xl font-bold text-muted transition-colors group-hover:text-ink group-data-on:text-ink md:text-[1.7rem]">{pl.name}</span>
+            <ArrowUpRight size={22} className="text-ink/25 transition-all duration-500 group-data-on:rotate-45 group-data-on:text-blue" />
           </button>
         ))}
         </div>

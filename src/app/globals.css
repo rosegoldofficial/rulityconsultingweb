@@ -331,3 +331,11 @@ p, li, dd { text-wrap: pretty; }
 .mega-in { animation: mega-in 0.32s var(--ease-out-expo) both; }
 /* Etykiety (dawniej wersalikami) zaczynają się wielką literą */
 .kicker::first-letter { text-transform: uppercase; }
+
+@keyframes blur-swap-a { 0% { filter: blur(0); } 40% { filter: blur(2px); } 100% { filter: blur(0); } }
+@keyframes blur-swap-b { 0% { filter: blur(0); } 40% { filter: blur(2px); } 100% { filter: blur(0); } }
+/* Ujemny kerning tylko w dużych nagłówkach; mniejsze teksty szeryfowe bez ściskania */
+.display:is(.text-xl, .text-2xl, .text-3xl, .text-lg) { letter-spacing: -0.005em; }
+
+/* Szkielet ładowania */
+.skeleton { background: linear-gradient(90deg, rgb(26 60 88 / 0.06) 0%, rgb(26 60 88 / 0.12) 50%, rgb(26 60 88 / 0.06) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
