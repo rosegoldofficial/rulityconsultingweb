@@ -120,7 +120,7 @@ export function Hero({ data, countries, locale }: { data: HeroData; countries: M
 function FloatCard({ children, className = '', delay = 1, float = 6 }: { children: React.ReactNode; className?: string; delay?: number; float?: number }) {
   return (
     <div style={{ animationDelay: `${delay}s` }} className={`anim-pop absolute z-10 transition-opacity duration-300 peer-hover:pointer-events-none peer-hover:opacity-0 peer-focus-within:opacity-0 ${className}`}>
-      <div className="rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-white shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] backdrop-blur-xl" style={{ animation: `float ${float}s ease-in-out infinite` }}>
+      <div className="rounded-2xl border border-white/15 bg-[rgb(20_48_74/0.72)] px-4 py-3.5 text-white shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] backdrop-blur-sm will-change-transform" style={{ animation: `float ${float}s ease-in-out infinite` }}>
         {children}
       </div>
     </div>

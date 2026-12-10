@@ -9,7 +9,7 @@ type Tag = 'div' | 'section' | 'li' | 'span' | 'article' | 'ul' | 'ol';
 
 export function Reveal({ children, delay = 0, y = 28, className, as = 'div', blur = true }: { children: ReactNode; delay?: number; y?: number; className?: string; as?: Tag; blur?: boolean }) {
   const Comp = as;
-  const style = { '--rd': `${delay}s`, '--ry': `${y}px`, '--rb': blur ? '8px' : '0px' } as CSSProperties;
+  const style = { '--rd': `${delay}s`, '--ry': `${y}px`, '--rb': blur ? '4px' : '0px' } as CSSProperties;
   return (
     <Comp data-reveal="" className={className} style={style}>
       {children}

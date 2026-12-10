@@ -92,8 +92,7 @@ body {
   content: '';
   position: absolute; inset: 0;
   pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
+  opacity: 0.045;
   background-image: url("../../public/brand/noise.png"); background-size: 128px 128px;
 }
 
@@ -235,11 +234,12 @@ body {
 
 /* Reveal / Stagger (RevealObserver): ukrywanie tylko z JS i bez „ogranicz ruch”.
    Po zakończeniu wejścia (data-done) elementy wracają do własnych przejść (hover kart). */
+html.js [data-reveal]:not([data-done]), html.js [data-stagger]:not([data-done]) > [data-si] { will-change: transform, opacity, filter; }
 html.js [data-reveal]:not([data-done]) { transition: opacity 0.9s var(--ease-out-expo) var(--rd, 0s), transform 0.9s var(--ease-out-expo) var(--rd, 0s), filter 0.9s var(--ease-out-expo) var(--rd, 0s); }
 html.js [data-stagger]:not([data-done]) > [data-si] { transition: opacity 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms), transform 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms), filter 0.8s var(--ease-out-expo) calc(var(--si, 0) * 80ms); }
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(var(--ry, 28px)); filter: blur(var(--rb, 8px)); }
-  html.js [data-stagger]:not([data-in]) > [data-si] { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  html.js [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(var(--ry, 28px)); filter: blur(var(--rb, 4px)); }
+  html.js [data-stagger]:not([data-in]) > [data-si] { opacity: 0; transform: translateY(24px); filter: blur(3px); }
 }
 
 /* Rotator rynków w hero */
@@ -301,3 +301,8 @@ html.reading .prose-rulity p, html.reading .prose-rulity li { color: var(--color
   html.print-card .country-card { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
   html.print-card .country-card button { display: none; }
 }
+
+@keyframes pulse-ring-html { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; } }
+/* Gradient w hero dryfuje dopiero po animacji wejścia (płynny start strony) */
+.mesh { contain: strict; }
+.mesh-a, .mesh-b, .mesh-c { animation-delay: 2.2s; }

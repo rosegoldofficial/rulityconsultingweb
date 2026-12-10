@@ -107,7 +107,7 @@ export function Header({ locale, pillars, industries }: { locale: Locale; pillar
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-out-expo)] ${hidden && !open ? '-translate-y-full' : 'translate-y-0'}`} onMouseLeave={() => setOpen(null)}>
         <div
           className={`mx-auto mt-3 flex max-w-[1320px] items-center justify-between gap-6 rounded-full px-4 py-2.5 transition-all duration-500 sm:mx-4 lg:mx-auto lg:px-6 ${
-            light ? 'bg-transparent' : 'mx-3 border border-ink/10 bg-white/80 shadow-[0_12px_40px_-20px_rgb(26_60_88/0.35)] backdrop-blur-xl'
+            light ? 'bg-transparent' : 'mx-3 border border-ink/10 bg-white/85 shadow-[0_12px_40px_-20px_rgb(26_60_88/0.35)] backdrop-blur-md'
           }`}
         >
           <Link href={home} className="relative z-10 shrink-0" aria-label={`Rulity Consulting – ${t.home}`}>

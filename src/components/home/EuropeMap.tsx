@@ -103,7 +103,7 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
               fill={fill}
               stroke={c.stroke}
               strokeWidth={1.5}
-              style={{ cursor: interactive && isActive ? 'pointer' : 'default', transition: 'fill 0.45s ease', animation: `a-fade 0.8s ease ${(0.2 + (i % 12) * 0.04).toFixed(2)}s both` }}
+              style={{ cursor: interactive && isActive ? 'pointer' : 'default', transition: 'fill 0.45s ease' }}
               onMouseEnter={() => interactive && isActive && setHover(i)}
               onMouseLeave={() => interactive && setHover(null)}
               onClick={() => interactive && isActive && track('map_country_click', { country: byIdx.get(i)?.name ?? m.name })}
@@ -138,18 +138,29 @@ export function EuropeMap({ countries, variant = 'dark', autoplay = false, inter
             <g key={`d-${i}`} pointerEvents="none">
               {isFocus && <circle cx={m.cx} cy={m.cy} r={46} fill={`url(#glow-${variant})`} />}
               <circle cx={m.cx} cy={m.cy} r={isFocus ? 5.5 : 3} fill={isFocus ? (variant === 'dark' ? '#fff' : '#1a3c58') : c.dot} opacity={isFocus ? 1 : 0.85} />
-              {isFocus && !reduce && (
-                <circle cx={m.cx} cy={m.cy} r={6} fill="none" stroke={variant === 'dark' ? '#fff' : '#2563eb'} strokeWidth={1.5} style={{ transformOrigin: `${m.cx}px ${m.cy}px`, animation: 'pulse-ring 1.8s var(--ease-out-expo) infinite' }} />
-              )}
             </g>
           );
         })}
       </svg>
 
+      {/* pulsujący pierścień jako osobna warstwa HTML (animacja na GPU, bez przerysowywania całej mapy SVG) */}
+      {focusData && !reduce && (
+        <span
+          key={`pulse-${focus}`}
+          aria-hidden
+          className="pointer-events-none absolute size-[1.3%] min-h-2 min-w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] will-change-transform"
+          style={{
+            left: `${((focusData.cx - 60) / 1000) * 100}%`,
+            top: `${((focusData.cy - 100) / 900) * 100}%`,
+            borderColor: variant === 'dark' ? '#fff' : '#2563eb',
+            animation: 'pulse-ring-html 1.8s var(--ease-out-expo) infinite',
+          }}
+        />
+      )}
       {focusData && (epr || reg) && (autoTip || hover !== null) && (
           <div
             key={focus}
-            className={`a-enter absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-xl ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/90 text-ink'}`}
+            className={`a-enter absolute z-10 w-[230px] rounded-2xl border p-4 shadow-2xl backdrop-blur-md ${variant === 'dark' ? 'border-white/15 bg-ink-3/80 text-white' : 'border-ink/10 bg-white/90 text-ink'}`}
             style={{
               left: `${Math.min(70, Math.max(2, ((focusData.cx - 60) / 1000) * 100 + 3))}%`,
               top: `${Math.min(72, Math.max(2, ((focusData.cy - 100) / 900) * 100 - 22))}%`,

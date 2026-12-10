@@ -16,9 +16,11 @@ export function CountUp({ to, duration = 1.8, prefix = '', suffix = '', classNam
       if (!e.isIntersecting) return;
       io.disconnect();
       const t0 = performance.now();
+      const num = el.querySelector<HTMLSpanElement>('[data-n]');
       const tick = (t: number) => {
         const p = Math.min(1, (t - t0) / (duration * 1000));
-        setVal(Math.round(ease(p) * to));
+        // bezpośrednio w DOM – bez ponownego renderowania komponentu w każdej klatce
+        if (num) num.textContent = Math.round(ease(p) * to).toLocaleString('pl-PL');
         if (p < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -32,7 +34,7 @@ export function CountUp({ to, duration = 1.8, prefix = '', suffix = '', classNam
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {val.toLocaleString('pl-PL')}
+      <span data-n="">{val.toLocaleString('pl-PL')}</span>
       {suffix}
     </span>
   );
